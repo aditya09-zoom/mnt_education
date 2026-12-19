@@ -1,0 +1,1153 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  GraduationCap,
+  ChevronDown,
+  ChevronRight,
+  ArrowRight,
+  Menu,
+  X,
+  MapPin,
+  Scale,
+  Sparkles,
+  Building2,
+  Cpu,
+  Stethoscope,
+  Briefcase,
+  Calculator,
+  Code2,
+  SlidersHorizontal,
+  type LucideIcon,
+} from "lucide-react";
+import { navLinks } from "../lib/data";
+
+interface StreamCategory {
+  id: string;
+  label: string;
+  shortLabel: string;
+  streamParam?: string;
+  icon: LucideIcon;
+  description: string;
+}
+
+interface CityItem {
+  name: string;
+  state: string;
+  badge?: string;
+}
+
+interface FeaturedCollegeLink {
+  label: string;
+  city: string;
+  stateLabel: string;
+  stream: string;
+  href: string;
+}
+
+const topCollegeStreams: StreamCategory[] = [
+  {
+    id: "law",
+    label: "Top Law Colleges",
+    shortLabel: "Law",
+    streamParam: "Law",
+    icon: Scale,
+    description:
+      "BA LL.B, BBA LL.B, 3-Year LL.B & LL.M colleges with CLAT & fee insights",
+  },
+  {
+    id: "engineering",
+    label: "Top Engineering Colleges",
+    shortLabel: "Engineering",
+    streamParam: "Engineering",
+    icon: Cpu,
+    description: "B.Tech, B.E & M.Tech institutes across UP & Delhi NCR",
+  },
+  {
+    id: "medical",
+    label: "Top Medical Colleges",
+    shortLabel: "Medical",
+    streamParam: "Medical",
+    icon: Stethoscope,
+    description: "MBBS, BDS & allied health science colleges with admission details",
+  },
+  {
+    id: "management",
+    label: "Top Management Colleges",
+    shortLabel: "Management",
+    streamParam: "Management",
+    icon: Briefcase,
+    description: "MBA, PGDM & BBA business schools with placement records",
+  },
+  {
+    id: "commerce",
+    label: "Top Commerce Colleges",
+    shortLabel: "Commerce",
+    streamParam: "Commerce",
+    icon: Calculator,
+    description: "B.Com, M.Com & finance degree colleges by city and fees",
+  },
+  {
+    id: "it-computer",
+    label: "Top IT & Computer Colleges",
+    shortLabel: "IT & Computer",
+    streamParam: "IT & Computer",
+    icon: Code2,
+    description: "BCA, MCA & computer application institutes across top cities",
+  },
+  {
+    id: "all-up",
+    label: "All Top Colleges in UP",
+    shortLabel: "All UP Colleges",
+    icon: Sparkles,
+    description: "Explore all published colleges across Noida, Greater Noida & Uttar Pradesh",
+  },
+];
+
+const collegeCities: CityItem[] = [
+  { name: "Greater Noida", state: "Uttar Pradesh", badge: "UP Hub" },
+  { name: "Noida", state: "Uttar Pradesh", badge: "UP Hub" },
+  { name: "Ghaziabad", state: "Uttar Pradesh" },
+  { name: "Lucknow", state: "Uttar Pradesh" },
+  { name: "Varanasi", state: "Uttar Pradesh" },
+  { name: "Kanpur", state: "Uttar Pradesh" },
+  { name: "Prayagraj", state: "Uttar Pradesh" },
+  { name: "Meerut", state: "Uttar Pradesh" },
+  { name: "Agra", state: "Uttar Pradesh" },
+  { name: "Delhi", state: "Delhi", badge: "NCR" },
+  { name: "Gurugram", state: "Haryana", badge: "NCR" },
+  { name: "Faridabad", state: "Haryana", badge: "NCR" },
+];
+
+const popularStreamFilterCities: CityItem[] = [
+  { name: "Greater Noida", state: "Uttar Pradesh" },
+  { name: "Noida", state: "Uttar Pradesh" },
+  { name: "Ghaziabad", state: "Uttar Pradesh" },
+  { name: "Lucknow", state: "Uttar Pradesh" },
+  { name: "Varanasi", state: "Uttar Pradesh" },
+  { name: "Kanpur", state: "Uttar Pradesh" },
+  { name: "Delhi", state: "Delhi" },
+];
+
+const featuredCollegeLinks: FeaturedCollegeLink[] = [
+  {
+    label: "School of Law, Galgotias University",
+    city: "Greater Noida",
+    stateLabel: "Greater Noida, UP",
+    stream: "Law",
+    href: "/colleges/school-of-law-galgotias-university-greater-noida",
+  },
+  {
+    label: "Lloyd Law College",
+    city: "Greater Noida",
+    stateLabel: "Greater Noida, UP",
+    stream: "Law",
+    href: "/colleges/lloyd-law-college-greater-noida",
+  },
+  {
+    label: "School of Law, Bennett University",
+    city: "Greater Noida",
+    stateLabel: "Greater Noida, UP",
+    stream: "Law",
+    href: "/colleges/school-of-law-bennett-university-greater-noida",
+  },
+  {
+    label: "Amity Law School, Amity University",
+    city: "Noida",
+    stateLabel: "Noida, UP",
+    stream: "Law",
+    href: "/colleges/amity-law-school-amity-university-noida",
+  },
+  {
+    label: "School of Law & Legal Affairs, NIU",
+    city: "Greater Noida",
+    stateLabel: "Greater Noida, UP",
+    stream: "Law",
+    href: "/colleges/school-of-law-and-legal-affairs-noida-international-university-greater-noida",
+  },
+];
+
+type PrimaryCategory = "top-colleges" | "by-city" | "featured";
+
+const navHrefMap: Record<string, string> = {
+  Exams: "/#home-exams",
+  Courses: "/#streams",
+  Resources: "/#home-updates",
+  Counselling: "/#home-cta",
+};
+
+function buildCollegeHref(params: Record<string, string | undefined>) {
+  const sp = new URLSearchParams();
+  for (const [key, val] of Object.entries(params)) {
+    if (val) sp.set(key, val);
+  }
+  const qs = sp.toString();
+  return qs ? `/colleges?${qs}` : "/colleges";
+}
+
+export function Logo({ light = false }: { light?: boolean }) {
+  return (
+    <Link href="/" className="flex items-center gap-2 text-xl font-extrabold">
+      <GraduationCap className={light ? "text-white" : "text-navy"} size={30} />
+      <span className={light ? "text-white" : "text-navy"}>
+        Campus<span className={light ? "" : "text-brand"}>Guide</span>
+      </span>
+    </Link>
+  );
+}
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopCollegesOpen, setDesktopCollegesOpen] = useState(false);
+  const [primaryCategory, setPrimaryCategory] =
+    useState<PrimaryCategory>("top-colleges");
+  const [selectedStreamId, setSelectedStreamId] = useState<string>("law");
+  const [selectedCityName, setSelectedCityName] =
+    useState<string>("Greater Noida");
+
+  // Mobile nested accordion state
+  const [mobileCollegesOpen, setMobileCollegesOpen] = useState(false);
+  const [mobileTopCollegesOpen, setMobileTopCollegesOpen] = useState(true);
+  const [mobileByCityOpen, setMobileByCityOpen] = useState(false);
+  const [mobileExpandedCity, setMobileExpandedCity] = useState<string | null>(
+    "Greater Noida"
+  );
+
+  const dropdownWrapperRef = useRef<HTMLLIElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const hoverPinnedRef = useRef(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const isCollegesRoute = pathname?.startsWith("/colleges");
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, []);
+
+  useEffect(() => {
+    clearCloseTimer();
+    setDesktopCollegesOpen(false);
+    setMobileOpen(false);
+    hoverPinnedRef.current = false;
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!desktopCollegesOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        dropdownWrapperRef.current &&
+        !dropdownWrapperRef.current.contains(e.target as Node)
+      ) {
+        clearCloseTimer();
+        setDesktopCollegesOpen(false);
+        hoverPinnedRef.current = false;
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        clearCloseTimer();
+        setDesktopCollegesOpen(false);
+        hoverPinnedRef.current = false;
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [desktopCollegesOpen]);
+
+  const closeDesktopDropdown = () => {
+    clearCloseTimer();
+    setDesktopCollegesOpen(false);
+    hoverPinnedRef.current = false;
+  };
+
+  const activeStream =
+    topCollegeStreams.find((s) => s.id === selectedStreamId) ??
+    topCollegeStreams[0];
+  const activeCity =
+    collegeCities.find((c) => c.name === selectedCityName) ?? collegeCities[0];
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+      <nav
+        className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        aria-label="Main"
+      >
+        <Logo />
+
+        {/* Desktop Navigation */}
+        <ul className="hidden h-full items-center gap-8 text-sm font-medium lg:flex">
+          {navLinks.map((l) => {
+            if (l === "Colleges") {
+              return (
+                <li
+                  key={l}
+                  ref={dropdownWrapperRef}
+                  className="flex h-full items-center lg:static"
+                  onPointerEnter={(e) => {
+                    clearCloseTimer();
+                    if (
+                      e.pointerType !== "touch" &&
+                      window.matchMedia("(hover: hover)").matches
+                    ) {
+                      setDesktopCollegesOpen(true);
+                    }
+                  }}
+                  onPointerLeave={(e) => {
+                    if (
+                      e.pointerType !== "touch" &&
+                      !hoverPinnedRef.current
+                    ) {
+                      clearCloseTimer();
+                      closeTimerRef.current = setTimeout(() => {
+                        setDesktopCollegesOpen(false);
+                      }, 160);
+                    }
+                  }}
+                  onBlur={(e) => {
+                    const nextTarget = e.relatedTarget as Node | null;
+                    if (
+                      nextTarget &&
+                      dropdownWrapperRef.current &&
+                      !dropdownWrapperRef.current.contains(nextTarget)
+                    ) {
+                      closeDesktopDropdown();
+                    }
+                  }}
+                >
+                  <button
+                    ref={triggerRef}
+                    type="button"
+                    aria-expanded={desktopCollegesOpen}
+                    aria-controls="desktop-colleges-dropdown"
+                    onClick={() => {
+                      clearCloseTimer();
+                      if (!desktopCollegesOpen) {
+                        hoverPinnedRef.current = true;
+                        setDesktopCollegesOpen(true);
+                      } else if (!hoverPinnedRef.current) {
+                        // Opened via hover: clicking pins it open instead of snapping shut
+                        hoverPinnedRef.current = true;
+                      } else {
+                        hoverPinnedRef.current = false;
+                        setDesktopCollegesOpen(false);
+                      }
+                    }}
+                    className={`flex h-full items-center gap-1 px-1 transition hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${
+                      isCollegesRoute || desktopCollegesOpen
+                        ? "font-semibold text-brand"
+                        : "text-navy"
+                    }`}
+                  >
+                    <span>Colleges</span>
+                    <ChevronDown
+                      size={14}
+                      aria-hidden="true"
+                      className={`transition-transform duration-150 ${
+                        desktopCollegesOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {desktopCollegesOpen && (
+                    <div
+                      id="desktop-colleges-dropdown"
+                      className="absolute left-1/2 top-full z-50 w-[min(68rem,calc(100vw-2rem))] -translate-x-1/2 pt-1.5"
+                    >
+                      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+                        <div className="grid grid-cols-12">
+                          {/* Column 1: Primary Categories (Top Colleges / By City / Featured) */}
+                          <div className="col-span-3 flex flex-col justify-between border-r border-slate-100 bg-slate-50/80 p-4">
+                            <div>
+                              <p className="mb-2.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                                Browse Colleges
+                              </p>
+                              <ul className="space-y-1">
+                                <li>
+                                  <button
+                                    type="button"
+                                    onMouseEnter={() =>
+                                      setPrimaryCategory("top-colleges")
+                                    }
+                                    onClick={() =>
+                                      setPrimaryCategory("top-colleges")
+                                    }
+                                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
+                                      primaryCategory === "top-colleges"
+                                        ? "bg-white text-brand shadow-sm ring-1 ring-slate-200/80"
+                                        : "text-navy hover:bg-white/80 hover:text-brand"
+                                    }`}
+                                  >
+                                    <span className="flex items-center gap-2.5">
+                                      <Sparkles
+                                        size={16}
+                                        className="shrink-0 text-brand"
+                                        aria-hidden="true"
+                                      />
+                                      <span>Top Colleges</span>
+                                    </span>
+                                    <ChevronRight
+                                      size={15}
+                                      className={
+                                        primaryCategory === "top-colleges"
+                                          ? "text-brand"
+                                          : "text-slate-400"
+                                      }
+                                      aria-hidden="true"
+                                    />
+                                  </button>
+                                </li>
+
+                                <li>
+                                  <button
+                                    type="button"
+                                    onMouseEnter={() =>
+                                      setPrimaryCategory("by-city")
+                                    }
+                                    onClick={() =>
+                                      setPrimaryCategory("by-city")
+                                    }
+                                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
+                                      primaryCategory === "by-city"
+                                        ? "bg-white text-brand shadow-sm ring-1 ring-slate-200/80"
+                                        : "text-navy hover:bg-white/80 hover:text-brand"
+                                    }`}
+                                  >
+                                    <span className="flex items-center gap-2.5">
+                                      <MapPin
+                                        size={16}
+                                        className="shrink-0 text-brand"
+                                        aria-hidden="true"
+                                      />
+                                      <span>By City</span>
+                                    </span>
+                                    <ChevronRight
+                                      size={15}
+                                      className={
+                                        primaryCategory === "by-city"
+                                          ? "text-brand"
+                                          : "text-slate-400"
+                                      }
+                                      aria-hidden="true"
+                                    />
+                                  </button>
+                                </li>
+
+                                <li>
+                                  <button
+                                    type="button"
+                                    onMouseEnter={() =>
+                                      setPrimaryCategory("featured")
+                                    }
+                                    onClick={() =>
+                                      setPrimaryCategory("featured")
+                                    }
+                                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
+                                      primaryCategory === "featured"
+                                        ? "bg-white text-brand shadow-sm ring-1 ring-slate-200/80"
+                                        : "text-navy hover:bg-white/80 hover:text-brand"
+                                    }`}
+                                  >
+                                    <span className="flex items-center gap-2.5">
+                                      <Building2
+                                        size={16}
+                                        className="shrink-0 text-brand"
+                                        aria-hidden="true"
+                                      />
+                                      <span>Featured &amp; Filters</span>
+                                    </span>
+                                    <ChevronRight
+                                      size={15}
+                                      className={
+                                        primaryCategory === "featured"
+                                          ? "text-brand"
+                                          : "text-slate-400"
+                                      }
+                                      aria-hidden="true"
+                                    />
+                                  </button>
+                                </li>
+                              </ul>
+                            </div>
+
+                            <div className="mt-6 space-y-2 border-t border-slate-200/80 pt-3">
+                              <Link
+                                href="/colleges"
+                                onClick={closeDesktopDropdown}
+                                className="flex items-center justify-between rounded-xl bg-navy px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-brand"
+                              >
+                                <span>Colleges Discovery Hub</span>
+                                <ArrowRight size={13} aria-hidden="true" />
+                              </Link>
+                              <Link
+                                href="/colleges?state=Uttar%20Pradesh&view=all"
+                                onClick={closeDesktopDropdown}
+                                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-navy transition hover:border-brand hover:text-brand"
+                              >
+                                <span>All Colleges in UP</span>
+                                <ArrowRight size={12} aria-hidden="true" />
+                              </Link>
+                            </div>
+                          </div>
+
+                          {/* Column 2: Sub-Dropdown List (Streams OR Cities OR Filters) */}
+                          <div className="col-span-4 border-r border-slate-100 p-4">
+                            {primaryCategory === "top-colleges" && (
+                              <div>
+                                <p className="mb-2.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                                  Top Colleges by Stream
+                                </p>
+                                <ul className="space-y-1">
+                                  {topCollegeStreams.map((stream) => {
+                                    const Icon = stream.icon;
+                                    const isActive =
+                                      selectedStreamId === stream.id;
+                                    return (
+                                      <li key={stream.id}>
+                                        <Link
+                                          href={buildCollegeHref({
+                                            state: "Uttar Pradesh",
+                                            stream: stream.streamParam,
+                                            view: stream.streamParam
+                                              ? undefined
+                                              : "all",
+                                          })}
+                                          onMouseEnter={() =>
+                                            setSelectedStreamId(stream.id)
+                                          }
+                                          onFocus={() =>
+                                            setSelectedStreamId(stream.id)
+                                          }
+                                          onClick={closeDesktopDropdown}
+                                          className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                                            isActive
+                                              ? "bg-tint text-brand"
+                                              : "text-navy hover:bg-slate-50 hover:text-brand"
+                                          }`}
+                                        >
+                                          <span className="flex items-center gap-2.5">
+                                            <Icon
+                                              size={15}
+                                              aria-hidden="true"
+                                              className={
+                                                isActive
+                                                  ? "text-brand"
+                                                  : "text-slate-500"
+                                              }
+                                            />
+                                            <span>{stream.label}</span>
+                                          </span>
+                                          <ChevronRight
+                                            size={13}
+                                            aria-hidden="true"
+                                            className={
+                                              isActive
+                                                ? "text-brand"
+                                                : "text-slate-400"
+                                            }
+                                          />
+                                        </Link>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              </div>
+                            )}
+
+                            {primaryCategory === "by-city" && (
+                              <div>
+                                <p className="mb-2.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                                  Select City (UP &amp; NCR)
+                                </p>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  {collegeCities.map((city) => {
+                                    const isActive =
+                                      selectedCityName === city.name;
+                                    return (
+                                      <Link
+                                        key={city.name}
+                                        href={buildCollegeHref({
+                                          state: city.state,
+                                          city: city.name,
+                                        })}
+                                        onMouseEnter={() =>
+                                          setSelectedCityName(city.name)
+                                        }
+                                        onFocus={() =>
+                                          setSelectedCityName(city.name)
+                                        }
+                                        onClick={closeDesktopDropdown}
+                                        className={`flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
+                                          isActive
+                                            ? "bg-tint text-brand"
+                                            : "text-navy hover:bg-slate-50 hover:text-brand"
+                                        }`}
+                                      >
+                                        <span className="truncate">
+                                          {city.name}
+                                        </span>
+                                        <ChevronRight
+                                          size={12}
+                                          aria-hidden="true"
+                                          className="shrink-0 text-slate-400"
+                                        />
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+
+                            {primaryCategory === "featured" && (
+                              <div>
+                                <p className="mb-2.5 px-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                                  Quick Discovery Filters
+                                </p>
+                                <ul className="space-y-1">
+                                  {[
+                                    {
+                                      label: "Featured Colleges in UP",
+                                      href: "/colleges?state=Uttar%20Pradesh&featured=true",
+                                    },
+                                    {
+                                      label: "Private Colleges in UP",
+                                      href: "/colleges?state=Uttar%20Pradesh&type=PRIVATE",
+                                    },
+                                    {
+                                      label: "Universities in UP",
+                                      href: "/colleges?state=Uttar%20Pradesh&type=UNIVERSITY",
+                                    },
+                                    {
+                                      label: "Lowest Annual Fees First",
+                                      href: "/colleges?state=Uttar%20Pradesh&sort=fee_asc",
+                                    },
+                                    {
+                                      label: "Highest Placement Packages",
+                                      href: "/colleges?state=Uttar%20Pradesh&sort=package_desc",
+                                    },
+                                    {
+                                      label: "Colleges with Placement Data",
+                                      href: "/colleges?state=Uttar%20Pradesh&placement=available",
+                                    },
+                                  ].map((item) => (
+                                    <li key={item.href}>
+                                      <Link
+                                        href={item.href}
+                                        onClick={closeDesktopDropdown}
+                                        className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-navy transition hover:bg-tint hover:text-brand"
+                                      >
+                                        <span className="flex items-center gap-2">
+                                          <SlidersHorizontal
+                                            size={13}
+                                            className="text-brand"
+                                            aria-hidden="true"
+                                          />
+                                          <span>{item.label}</span>
+                                        </span>
+                                        <ChevronRight
+                                          size={13}
+                                          className="text-slate-400"
+                                          aria-hidden="true"
+                                        />
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Column 3: Nested Sub-Options for Selected Stream / City */}
+                          <div className="col-span-5 flex flex-col justify-between p-5">
+                            {primaryCategory === "top-colleges" && (
+                              <div>
+                                <div className="mb-4 flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                                  <div>
+                                    <span className="inline-block rounded-full bg-tint px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand">
+                                      Top Colleges • {activeStream.shortLabel}
+                                    </span>
+                                    <h3 className="mt-1 text-base font-extrabold text-navy">
+                                      {activeStream.label}
+                                    </h3>
+                                    <p className="mt-0.5 text-xs text-slate-500">
+                                      {activeStream.description}
+                                    </p>
+                                  </div>
+                                  <Link
+                                    href={buildCollegeHref({
+                                      state: "Uttar Pradesh",
+                                      stream: activeStream.streamParam,
+                                      view: activeStream.streamParam
+                                        ? undefined
+                                        : "all",
+                                    })}
+                                    onClick={closeDesktopDropdown}
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand"
+                                  >
+                                    View All
+                                    <ArrowRight size={12} aria-hidden="true" />
+                                  </Link>
+                                </div>
+
+                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                  {activeStream.streamParam
+                                    ? `${activeStream.shortLabel} Colleges by City`
+                                    : "Top Cities in UP & NCR"}
+                                </p>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  {popularStreamFilterCities.map((city) => (
+                                    <Link
+                                      key={city.name}
+                                      href={buildCollegeHref({
+                                        state: city.state,
+                                        city: city.name,
+                                        stream: activeStream.streamParam,
+                                      })}
+                                      onClick={closeDesktopDropdown}
+                                      className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-navy transition hover:bg-tint hover:text-brand"
+                                    >
+                                      <MapPin
+                                        size={12}
+                                        className="shrink-0 text-brand"
+                                        aria-hidden="true"
+                                      />
+                                      <span className="truncate">
+                                        {activeStream.streamParam
+                                          ? `${activeStream.shortLabel} in ${city.name}`
+                                          : `Colleges in ${city.name}`}
+                                      </span>
+                                    </Link>
+                                  ))}
+                                </div>
+
+                                {(activeStream.id === "law" ||
+                                  activeStream.id === "all-up") && (
+                                  <div className="mt-4 border-t border-slate-100 pt-3">
+                                    <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                      Featured Institutions in UP
+                                    </p>
+                                    <ul className="space-y-1">
+                                      {featuredCollegeLinks
+                                        .slice(0, 3)
+                                        .map((col) => (
+                                          <li key={col.href}>
+                                            <Link
+                                              href={col.href}
+                                              onClick={closeDesktopDropdown}
+                                              className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-navy transition hover:bg-tint hover:text-brand"
+                                            >
+                                              <span className="truncate">
+                                                {col.label}
+                                              </span>
+                                              <span className="ml-2 shrink-0 text-[11px] font-normal text-slate-500">
+                                                {col.city}
+                                              </span>
+                                            </Link>
+                                          </li>
+                                        ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {primaryCategory === "by-city" && (
+                              <div>
+                                <div className="mb-4 flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                                  <div>
+                                    <span className="inline-block rounded-full bg-tint px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand">
+                                      By City • {activeCity.state}
+                                    </span>
+                                    <h3 className="mt-1 text-base font-extrabold text-navy">
+                                      Top Colleges in {activeCity.name}
+                                    </h3>
+                                    <p className="mt-0.5 text-xs text-slate-500">
+                                      Choose a stream or ownership filter inside{" "}
+                                      {activeCity.name}
+                                    </p>
+                                  </div>
+                                  <Link
+                                    href={buildCollegeHref({
+                                      state: activeCity.state,
+                                      city: activeCity.name,
+                                    })}
+                                    onClick={closeDesktopDropdown}
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand"
+                                  >
+                                    All {activeCity.name}
+                                    <ArrowRight size={12} aria-hidden="true" />
+                                  </Link>
+                                </div>
+
+                                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                  Streams in {activeCity.name}
+                                </p>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  {topCollegeStreams
+                                    .filter((s) => Boolean(s.streamParam))
+                                    .map((stream) => {
+                                      const Icon = stream.icon;
+                                      return (
+                                        <Link
+                                          key={stream.id}
+                                          href={buildCollegeHref({
+                                            state: activeCity.state,
+                                            city: activeCity.name,
+                                            stream: stream.streamParam,
+                                          })}
+                                          onClick={closeDesktopDropdown}
+                                          className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-navy transition hover:bg-tint hover:text-brand"
+                                        >
+                                          <Icon
+                                            size={12}
+                                            className="shrink-0 text-brand"
+                                            aria-hidden="true"
+                                          />
+                                          <span className="truncate">
+                                            {stream.shortLabel} in{" "}
+                                            {activeCity.name}
+                                          </span>
+                                        </Link>
+                                      );
+                                    })}
+                                </div>
+
+                                {featuredCollegeLinks.some(
+                                  (c) => c.city === activeCity.name
+                                ) && (
+                                  <div className="mt-4 border-t border-slate-100 pt-3">
+                                    <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                      Featured in {activeCity.name}
+                                    </p>
+                                    <ul className="space-y-1">
+                                      {featuredCollegeLinks
+                                        .filter((c) => c.city === activeCity.name)
+                                        .slice(0, 3)
+                                        .map((col) => (
+                                          <li key={col.href}>
+                                            <Link
+                                              href={col.href}
+                                              onClick={closeDesktopDropdown}
+                                              className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold text-navy transition hover:bg-tint hover:text-brand"
+                                            >
+                                              <span className="truncate">
+                                                {col.label}
+                                              </span>
+                                              <span className="ml-2 shrink-0 text-[11px] font-normal text-slate-500">
+                                                {col.stream}
+                                              </span>
+                                            </Link>
+                                          </li>
+                                        ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {primaryCategory === "featured" && (
+                              <div>
+                                <div className="mb-4 border-b border-slate-100 pb-3">
+                                  <span className="inline-block rounded-full bg-tint px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand">
+                                    Published Campuses
+                                  </span>
+                                  <h3 className="mt-1 text-base font-extrabold text-navy">
+                                    Featured Colleges in Uttar Pradesh
+                                  </h3>
+                                </div>
+                                <ul className="space-y-1.5">
+                                  {featuredCollegeLinks.map((col) => (
+                                    <li key={col.href}>
+                                      <Link
+                                        href={col.href}
+                                        onClick={closeDesktopDropdown}
+                                        className="block rounded-xl px-3 py-2 transition hover:bg-tint"
+                                      >
+                                        <span className="block text-xs font-bold text-navy hover:text-brand">
+                                          {col.label}
+                                        </span>
+                                        <span className="block text-[11px] text-slate-500">
+                                          {col.stateLabel} • {col.stream}
+                                        </span>
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {/* Footer Quick Chips */}
+                            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                <span className="font-bold text-navy">Popular:</span>
+                                <Link
+                                  href="/colleges?state=Uttar%20Pradesh&city=Greater%20Noida&stream=Law"
+                                  onClick={closeDesktopDropdown}
+                                  className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-navy hover:bg-tint hover:text-brand"
+                                >
+                                  Law in Greater Noida
+                                </Link>
+                                <Link
+                                  href="/colleges?state=Uttar%20Pradesh&city=Noida"
+                                  onClick={closeDesktopDropdown}
+                                  className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-navy hover:bg-tint hover:text-brand"
+                                >
+                                  Noida Colleges
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            }
+
+            return (
+              <li key={l}>
+                <Link
+                  href={navHrefMap[l] ?? "/colleges"}
+                  className="flex items-center gap-1 py-2 text-navy transition hover:text-brand"
+                >
+                  {l}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <Link
+          href="/#home-cta"
+          className="hidden min-h-[44px] items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand lg:inline-flex"
+        >
+          Get Free Counselling <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+
+        <button
+          type="button"
+          className="grid h-11 w-11 place-items-center rounded-lg text-navy transition hover:bg-slate-100 lg:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          {mobileOpen ? <X /> : <Menu />}
+        </button>
+      </nav>
+
+      {/* Mobile Navigation */}
+      {mobileOpen && (
+        <ul className="max-h-[82vh] space-y-1 overflow-y-auto border-t border-slate-100 bg-white px-4 py-3 lg:hidden">
+          {navLinks.map((l) => {
+            if (l === "Colleges") {
+              return (
+                <li key={l} className="border-b border-slate-100 pb-1">
+                  <button
+                    type="button"
+                    aria-expanded={mobileCollegesOpen}
+                    aria-controls="mobile-colleges-submenu"
+                    onClick={() => setMobileCollegesOpen((v) => !v)}
+                    className="flex w-full items-center justify-between py-2 text-base font-medium text-navy"
+                  >
+                    <span>Colleges</span>
+                    <ChevronDown
+                      size={16}
+                      aria-hidden="true"
+                      className={`transition-transform ${
+                        mobileCollegesOpen ? "rotate-180 text-brand" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileCollegesOpen && (
+                    <div
+                      id="mobile-colleges-submenu"
+                      className="mb-2 space-y-2 rounded-xl bg-slate-50 p-3"
+                    >
+                      <Link
+                        href="/colleges"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-xs font-bold text-navy shadow-sm"
+                      >
+                        <span>Colleges Discovery Hub</span>
+                        <ArrowRight
+                          size={13}
+                          className="text-brand"
+                          aria-hidden="true"
+                        />
+                      </Link>
+
+                      {/* Mobile Nested Dropdown: Top Colleges */}
+                      <div className="rounded-lg bg-white p-2">
+                        <button
+                          type="button"
+                          aria-expanded={mobileTopCollegesOpen}
+                          aria-controls="mobile-top-colleges-list"
+                          onClick={() => setMobileTopCollegesOpen((v) => !v)}
+                          className="flex w-full items-center justify-between px-1 py-1 text-xs font-extrabold uppercase tracking-wider text-navy"
+                        >
+                          <span>Top Colleges</span>
+                          <ChevronDown
+                            size={14}
+                            aria-hidden="true"
+                            className={`transition-transform ${
+                              mobileTopCollegesOpen ? "rotate-180 text-brand" : ""
+                            }`}
+                          />
+                        </button>
+                        {mobileTopCollegesOpen && (
+                          <ul
+                            id="mobile-top-colleges-list"
+                            className="mt-1.5 space-y-1"
+                          >
+                            {topCollegeStreams.map((stream) => (
+                              <li key={stream.id}>
+                                <Link
+                                  href={buildCollegeHref({
+                                    state: "Uttar Pradesh",
+                                    stream: stream.streamParam,
+                                  })}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="block rounded-lg px-2 py-1.5 text-sm font-medium text-navy hover:bg-tint hover:text-brand"
+                                >
+                                  {stream.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+
+                      {/* Mobile Nested Dropdown: By City */}
+                      <div className="rounded-lg bg-white p-2">
+                        <button
+                          type="button"
+                          aria-expanded={mobileByCityOpen}
+                          aria-controls="mobile-by-city-list"
+                          onClick={() => setMobileByCityOpen((v) => !v)}
+                          className="flex w-full items-center justify-between px-1 py-1 text-xs font-extrabold uppercase tracking-wider text-navy"
+                        >
+                          <span>By City</span>
+                          <ChevronDown
+                            size={14}
+                            aria-hidden="true"
+                            className={`transition-transform ${
+                              mobileByCityOpen ? "rotate-180 text-brand" : ""
+                            }`}
+                          />
+                        </button>
+                        {mobileByCityOpen && (
+                          <ul
+                            id="mobile-by-city-list"
+                            className="mt-1.5 space-y-1"
+                          >
+                            {collegeCities.map((city) => {
+                              const expanded = mobileExpandedCity === city.name;
+                              return (
+                                <li
+                                  key={city.name}
+                                  className="rounded-lg border border-slate-100"
+                                >
+                                  <button
+                                    type="button"
+                                    aria-expanded={expanded}
+                                    onClick={() =>
+                                      setMobileExpandedCity(
+                                        expanded ? null : city.name
+                                      )
+                                    }
+                                    className="flex w-full items-center justify-between px-2.5 py-2 text-left text-xs font-semibold text-navy"
+                                  >
+                                    <span>
+                                      {city.name}{" "}
+                                      <span className="font-normal text-slate-400">
+                                        ({city.state})
+                                      </span>
+                                    </span>
+                                    <ChevronDown
+                                      size={13}
+                                      aria-hidden="true"
+                                      className={`transition-transform ${
+                                        expanded ? "rotate-180 text-brand" : ""
+                                      }`}
+                                    />
+                                  </button>
+                                  {expanded && (
+                                    <div className="flex flex-wrap gap-1.5 border-t border-slate-100 bg-slate-50 px-2.5 py-2">
+                                      <Link
+                                        href={buildCollegeHref({
+                                          state: city.state,
+                                          city: city.name,
+                                        })}
+                                        onClick={() => setMobileOpen(false)}
+                                        className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-brand shadow-sm"
+                                      >
+                                        All Colleges
+                                      </Link>
+                                      {[
+                                        "Law",
+                                        "Engineering",
+                                        "Medical",
+                                        "Management",
+                                      ].map((s) => (
+                                        <Link
+                                          key={s}
+                                          href={buildCollegeHref({
+                                            state: city.state,
+                                            city: city.name,
+                                            stream: s,
+                                          })}
+                                          onClick={() => setMobileOpen(false)}
+                                          className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-navy shadow-sm"
+                                        >
+                                          {s}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            }
+
+            return (
+              <li key={l}>
+                <Link
+                  href={navHrefMap[l] ?? "/colleges"}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-[44px] items-center text-base font-medium text-navy hover:text-brand"
+                >
+                  {l}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </header>
+  );
+}
