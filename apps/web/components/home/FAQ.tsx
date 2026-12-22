@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { faqs } from "../../lib/data";
 import { Button, Label } from "../ui";
+import { SplitHeading } from "../animations/SplitHeading";
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
@@ -11,17 +12,18 @@ export default function FAQ() {
   return (
     <section
       aria-labelledby="home-faq-heading"
-      className="border-y border-slate-100 bg-slate-50/70 py-14"
+      className="border-t border-slate-100 bg-white py-14"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <Label tone="blue">Got questions?</Label>
-          <h2
+          <Label>Got questions?</Label>
+          <SplitHeading
+            as="h2"
             id="home-faq-heading"
-            className="mt-3 text-balance text-2xl font-extrabold text-navy sm:text-3xl"
-          >
-            Frequently asked questions
-          </h2>
+            greenText="Frequently Asked"
+            blackText="Questions"
+            className="mt-3 text-2xl sm:text-3xl"
+          />
         </div>
 
         <ul className="mt-9 space-y-3">
@@ -30,16 +32,22 @@ export default function FAQ() {
             return (
               <li
                 key={f.q}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-mmt-green/35"
               >
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-navy transition hover:text-brand sm:text-base"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-mmt-black transition hover:text-mmt-green sm:text-base"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? null : i)}
                 >
                   <span>{f.q}</span>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-tint text-brand">
+                  <span
+                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition ${
+                      isOpen
+                        ? "bg-mmt-green text-white"
+                        : "border border-mmt-green/20 bg-mmt-tint text-mmt-green"
+                    }`}
+                  >
                     {isOpen ? <Minus size={15} /> : <Plus size={15} />}
                   </span>
                 </button>
@@ -60,7 +68,9 @@ export default function FAQ() {
         </ul>
 
         <div className="mt-9 text-center">
-          <Button href="/colleges#college-faq-heading">View All FAQs</Button>
+          <Button href="/colleges#college-faq-heading" variant="secondary">
+            View All FAQs
+          </Button>
         </div>
       </div>
     </section>

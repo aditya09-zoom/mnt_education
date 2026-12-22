@@ -6,6 +6,8 @@ import { ArrowRight, MapPin } from 'lucide-react';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { CollegeCard } from './CollegeCard';
+import { SplitHeading } from '../animations/SplitHeading';
+import { Label } from '../ui';
 
 interface CityBucket {
   city: 'Greater Noida' | 'Noida';
@@ -21,20 +23,20 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
   return (
     <section
       aria-labelledby="top-cities-heading"
-      className="border-t border-slate-200/80 bg-slate-50/60 py-12"
+      className="border-t border-slate-200/80 bg-white py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-              Explore by City
-            </p>
-            <h2
+            <Label>Explore by City</Label>
+            <SplitHeading
+              as="h2"
               id="top-cities-heading"
-              className="mt-1 text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-3xl"
-            >
-              Top Colleges in Uttar Pradesh
-            </h2>
+              greenText="Top Colleges"
+              blackText="in Uttar Pradesh"
+              align="left"
+              className="mt-2.5 text-2xl sm:text-3xl"
+            />
           </div>
 
           {/* City Tabs */}
@@ -54,18 +56,18 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setSelectedCity(b.city)}
-                  className={`relative inline-flex shrink-0 items-center gap-2 rounded-t-xl px-4 py-2.5 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${
+                  className={`relative inline-flex shrink-0 items-center gap-2 rounded-t-xl px-4 py-2.5 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green ${
                     selected
-                      ? 'border-b-[3px] border-brand bg-white text-brand shadow-sm'
-                      : 'text-slate-600 hover:bg-white/70 hover:text-navy'
+                      ? 'border-b-[3px] border-mmt-green bg-mmt-neutral text-mmt-green shadow-sm'
+                      : 'text-slate-600 hover:bg-mmt-neutral/60 hover:text-mmt-black'
                   }`}
                 >
-                  <MapPin size={14} aria-hidden="true" />
+                  <MapPin size={14} className={selected ? 'text-mmt-gold' : ''} aria-hidden="true" />
                   <span>{b.city}</span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                       selected
-                        ? 'bg-tint text-brand'
+                        ? 'bg-mmt-tint text-mmt-green'
                         : 'bg-slate-200/80 text-slate-700'
                     }`}
                   >
@@ -95,28 +97,28 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
                 hidden={!isSelected}
                 tabIndex={isSelected ? 0 : undefined}
               >
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+                <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-lg font-bold text-navy sm:text-xl">
+                      <h3 className="text-lg font-bold text-mmt-green sm:text-xl">
                         Colleges in {b.city}
                       </h3>
-                      <p className="text-xs text-slate-500 sm:text-sm">
+                      <p className="text-xs text-slate-600 sm:text-sm">
                         {b.total} published {b.total === 1 ? 'college' : 'colleges'} in{' '}
                         {b.city}, Uttar Pradesh
                       </p>
                     </div>
                     <Link
                       href={viewAllHref}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-tint px-4 py-2 text-xs font-bold text-brand transition hover:bg-brand hover:text-white sm:text-sm"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-mmt-green/35 bg-white px-4 py-2 text-xs font-bold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white sm:text-sm"
                     >
-                      View All Colleges
+                      <span>View All Colleges</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
 
                   {b.items.length === 0 ? (
-                    <p className="rounded-xl bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+                    <p className="rounded-xl bg-mmt-neutral px-4 py-8 text-center text-sm text-slate-500">
                       No published colleges are currently listed for {b.city}.
                     </p>
                   ) : (

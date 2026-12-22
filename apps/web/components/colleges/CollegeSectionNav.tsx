@@ -53,8 +53,8 @@ export function CollegeSectionNav({ sections }: { sections: SectionNavItem[] }) 
               onClick={() => setActiveId(s.id)}
               className={`relative shrink-0 whitespace-nowrap border-b-[3px] px-3.5 py-3.5 text-xs font-bold transition sm:text-sm ${
                 isActive
-                  ? 'border-brand text-brand'
-                  : 'border-transparent text-slate-600 hover:text-navy'
+                  ? 'border-mmt-green text-mmt-green'
+                  : 'border-transparent text-slate-600 hover:text-mmt-black'
               }`}
             >
               {s.label}

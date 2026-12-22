@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Plus,
+  Upload,
   Download,
   Edit,
   Trash2,
@@ -30,6 +31,7 @@ interface CollegeRow {
   slug: string;
   code: string | null;
   logo_url: string | null;
+  cover_image_url: string | null;
   college_type: string;
   established_year: number | null;
   is_featured: boolean;
@@ -266,6 +268,24 @@ export default function CollegesListPage() {
       ),
     },
     {
+      key: 'cover_image_url',
+      header: 'Hero Photo',
+      render: (r) =>
+        r.cover_image_url ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+            <CheckCircle2 className="h-3 w-3" />
+            Verified
+          </span>
+        ) : (
+          <Link
+            href={`/admin/colleges/${r.id}/edit`}
+            className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"
+          >
+            Missing Photo
+          </Link>
+        ),
+    },
+    {
       key: 'courses',
       header: 'Courses',
       render: (r) => (
@@ -379,6 +399,12 @@ export default function CollegesListPage() {
             >
               <Download className="h-3.5 w-3.5" /> Export CSV
             </button>
+            <Link
+              href="/admin/colleges/import"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border bg-white px-3.5 py-2 text-xs font-semibold text-brand-navy hover:bg-brand-bg"
+            >
+              <Upload className="h-3.5 w-3.5" /> Bulk Import
+            </Link>
             <Link
               href="/admin/colleges/create"
               className="inline-flex items-center gap-1.5 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"

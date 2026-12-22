@@ -1,0 +1,105 @@
+# MMT Education (CampusGuide) — Complete Public Directory Reference
+
+## 1. Platform Overview
+**MMT Education** (also branded **CampusGuide**) is an educational discovery and admission-guidance web application focused on colleges and universities across **Noida** and **Greater Noida** (Gautam Budh Nagar, Uttar Pradesh) in **Delhi NCR, India**.
+
+Students and parents use MMT Education to:
+- Search and filter published institutions by city, academic stream, course, ownership type (`Private`, `Deemed`), annual tuition bracket, accreditation, and placement metrics.
+- Inspect dedicated institutional profiles covering Overview, Courses & Fees, Admissions, Placements, Rankings & Accreditations, Campus Facilities, Gallery, FAQs, and approved Student Reviews.
+- Book authenticated 1-on-1 Free Admission Counselling sessions tied to specific target colleges or academic streams.
+
+> Note on canonical origin: Replace `http://localhost:3000` with the production `NEXT_PUBLIC_APP_URL` domain upon deployment.
+
+---
+
+## 2. Website Navigation & Page Directory
+
+| Page | Canonical URL | Purpose |
+|---|---|---|
+| Home | http://localhost:3000/ | Platform overview, academic streams, entrance exams (JEE Main, NEET, CUET, CAT, CLAT, UPTAC), admission steps, and general FAQs. |
+| Uttar Pradesh Directory Hub | http://localhost:3000/colleges | Pillar hub for exploring colleges in Noida and Greater Noida with live catalog counts and FAQs. |
+| Engineering / B.Tech Colleges in UP | http://localhost:3000/colleges?state=Uttar%20Pradesh&stream=Engineering | Filterable directory of 12 published B.Tech institutions in Noida & Greater Noida. |
+| Law Colleges in UP | http://localhost:3000/colleges?state=Uttar%20Pradesh&stream=Law | Filterable directory of 5 published Law institutions offering B.A. LL.B., B.B.A. LL.B., LL.B., and LL.M. |
+| Noida Colleges | http://localhost:3000/colleges?state=Uttar%20Pradesh&city=Noida | City-specific college discovery for Noida. |
+| Greater Noida Colleges | http://localhost:3000/colleges?state=Uttar%20Pradesh&city=Greater%20Noida | City-specific college discovery for Greater Noida. |
+| Free Admission Counselling | http://localhost:3000/free-counselling | Authenticated student portal for 1-on-1 counselling booking (requires login at `/login`). |
+| Privacy Policy | http://localhost:3000/privacy | Data collection and RLS privacy protections. |
+| Terms of Use | http://localhost:3000/terms | Student platform terms and institutional data disclaimers. |
+
+---
+
+## 3. Verified Published Colleges (17 Institutions)
+
+### A. Engineering & B.Tech Colleges (12 Institutions)
+1. **Jaypee Institute of Information Technology (JIIT)** — Noida, Uttar Pradesh (`DEEMED`)
+   - URL: http://localhost:3000/colleges/jaypee-institute-of-information-technology-noida
+   - Key Programs: B.Tech in CSE, AI & ML, IT, ECE, Biotechnology
+2. **Amity University, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/amity-university-noida
+   - Key Programs: B.Tech in CSE, AI & ML, ECE, Mechanical Engineering
+3. **JSS Academy of Technical Education, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/jss-academy-of-technical-education-noida
+   - Key Programs: B.Tech in CSE/AI & ML, ECE, EEE, Mechanical Engineering
+4. **JSS University, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/jss-university-noida
+   - Key Programs: B.Tech in AI & ML, Data Science, IT, ECE
+5. **Mahatma Gandhi Mission's College of Engineering and Technology, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/mgm-college-of-engineering-and-technology-noida
+   - Key Programs: B.Tech in AI & ML, Data Science, ECE, Mechanical Engineering
+6. **Maharishi University of Information Technology, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/maharishi-university-of-information-technology-noida
+   - Key Programs: B.Tech in CSE, AI & ML, Data Science
+7. **PW Institute of Innovation, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/pw-institute-of-innovation-noida
+   - Key Programs: B.Tech in Artificial Intelligence and Machine Learning
+8. **GLA University, Noida Campus** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/gla-university-noida-greater-noida
+   - Key Programs: B.Tech in CSE, AI & ML, ECE
+9. **Global Institute of Information Technology, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+   - URL: http://localhost:3000/colleges/global-institute-of-information-technology-greater-noida
+   - Key Programs: B.Tech in CSE, IT, AI & ML, ECE
+10. **NIU Campus – powered by Sunstone, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/niu-campus-powered-by-sunstone-greater-noida
+    - Key Programs: B.Tech in CSE, AI & ML, Data Science
+11. **Priyadarshini College of Computer Sciences, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/priyadarshini-college-of-computer-sciences-greater-noida
+    - Key Programs: B.Tech in CSE, Civil Engineering, Mechanical Engineering
+12. **Sarvottam Institute of Technology and Management, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/sarvottam-institute-of-technology-and-management-greater-noida
+    - Key Programs: B.Tech in CSE, Civil Engineering, Mechanical Engineering
+
+### B. Law Colleges (5 Institutions)
+13. **Lloyd Law College** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/lloyd-law-college-greater-noida
+    - Key Programs: B.A. LL.B. (Hons.), LL.B.
+14. **Amity Law School, Amity University** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/amity-law-school-amity-university-noida
+    - Key Programs: B.A. LL.B. (Hons.), B.B.A. LL.B. (Hons.), LL.B., LL.M.
+15. **School of Law, Bennett University** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/school-of-law-bennett-university-greater-noida
+    - Key Programs: B.A. LL.B. (Hons.), B.B.A. LL.B. (Hons.), LL.M.
+16. **School of Law, Galgotias University** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/school-of-law-galgotias-university-greater-noida
+    - Key Programs: B.A. LL.B. (Hons.), B.B.A. LL.B. (Hons.), LL.M.
+17. **School of Law and Legal Affairs, Noida International University** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: http://localhost:3000/colleges/school-of-law-and-legal-affairs-noida-international-university-greater-noida
+    - Key Programs: B.A. LL.B. (Hons.), B.B.A. LL.B. (Hons.), LL.B., LL.M.
+
+---
+
+## 4. Public Frequently Asked Questions
+- **Which cities in Uttar Pradesh are currently covered by MMT Education?**
+  MMT Education currently covers published Engineering and Law colleges in Greater Noida and Noida, Uttar Pradesh.
+- **How do I compare colleges in Noida and Greater Noida?**
+  Open http://localhost:3000/colleges to filter by city, stream, course, ownership type, annual fees, and placement data, then inspect individual college profiles for complete fee and admission breakdowns.
+- **Which entrance exams are covered across listed courses?**
+  Key entrance exams referenced across institutions include JEE Main, UPTAC, CLAT, CUET, NEET, and CAT.
+- **How can students request free admission counselling?**
+  Students sign in or create a free account via http://localhost:3000/login or http://localhost:3000/signup and submit their counselling request at http://localhost:3000/free-counselling.
+
+---
+
+## 5. Content & Entity Guidelines
+- Official brand names: `MMT Education`, `CampusGuide`.
+- Only published colleges with `status = 'PUBLISHED'` are surfaced publicly.
+- Tuition fees, entrance criteria, placement statistics, and official accreditations are tied to specific institutions and academic years inside the MMT Education database.

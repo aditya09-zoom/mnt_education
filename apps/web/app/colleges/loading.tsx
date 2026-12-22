@@ -6,8 +6,8 @@ export default function CollegesLoading() {
   return (
     <>
       <Navbar />
-      <main>
-        <div className="border-b border-slate-200 bg-tint/45 py-12">
+      <main className="bg-white">
+        <div className="border-b border-slate-200 bg-white py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="h-8 w-80 max-w-full animate-pulse rounded-lg bg-slate-200" />
             <div className="mt-3 h-5 w-[32rem] max-w-full animate-pulse rounded bg-slate-200/80" />

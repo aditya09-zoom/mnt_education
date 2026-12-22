@@ -29,6 +29,7 @@ const cityLinks = [
 ];
 
 const companyLinks = [
+  { label: "Free Counselling", href: "/free-counselling" },
   { label: "Explore Streams", href: "/#streams" },
   { label: "College Selection FAQs", href: "/colleges#college-faq-heading" },
   { label: "Amity Law School, Noida", href: "/colleges/amity-law-school-amity-university-noida" },
@@ -44,18 +45,22 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200/20 bg-navy text-white">
+    <footer className="border-t border-slate-200 bg-white text-mmt-black">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="h-[2px] w-24 bg-mmt-gold" aria-hidden="true" />
+      </div>
+
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
         {/* Brand Column */}
         <div className="lg:col-span-4">
-          <Logo light />
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/80">
-            CampusGuide by <strong className="font-semibold text-white">MNT Education</strong> —
-            your trusted platform for college discovery, course &amp; fee comparisons,
-            and admission guidance across Uttar Pradesh and Delhi NCR.
+          <Logo />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
+            <strong className="font-semibold text-mmt-black">MMT Education</strong> — your
+            trusted platform for college discovery, course &amp; fee comparisons, and
+            admission guidance across Uttar Pradesh and Delhi NCR.
           </p>
-          <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-gold">
-            <MapPin size={13} aria-hidden="true" />
+          <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-mmt-gold/35 bg-mmt-neutral px-3 py-1 text-xs font-semibold text-mmt-green">
+            <MapPin size={13} className="text-mmt-gold" aria-hidden="true" />
             Covering Noida &amp; Greater Noida, Uttar Pradesh
           </p>
 
@@ -65,7 +70,7 @@ export default function Footer() {
                 key={s.label}
                 href="/colleges"
                 aria-label={s.label}
-                className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-xs font-bold text-white transition hover:bg-gold hover:text-navy"
+                className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-xs font-bold text-mmt-green transition hover:-translate-y-0.5 hover:border-mmt-gold hover:bg-mmt-green hover:text-white"
               >
                 {s.short}
               </Link>
@@ -75,15 +80,16 @@ export default function Footer() {
 
         {/* Discover Column */}
         <div className="lg:col-span-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-gold">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-mmt-green">
             Discover Colleges
           </h3>
-          <ul className="mt-3.5 space-y-2.5 text-sm text-white/80">
+          <span className="mt-2 block h-0.5 w-8 bg-mmt-gold" aria-hidden="true" />
+          <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
             {discoverLinks.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1 transition hover:text-white"
+                  className="inline-flex items-center gap-1 transition hover:text-mmt-green"
                 >
                   <span>{item.label}</span>
                 </Link>
@@ -94,15 +100,16 @@ export default function Footer() {
 
         {/* By City & Top Colleges */}
         <div className="lg:col-span-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-gold">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-mmt-green">
             Popular Cities &amp; Colleges
           </h3>
-          <ul className="mt-3.5 space-y-2.5 text-sm text-white/80">
+          <span className="mt-2 block h-0.5 w-8 bg-mmt-gold" aria-hidden="true" />
+          <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
             {cityLinks.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1 transition hover:text-white"
+                  className="inline-flex items-center gap-1 transition hover:text-mmt-green"
                 >
                   <span>{item.label}</span>
                 </Link>
@@ -113,18 +120,19 @@ export default function Footer() {
 
         {/* Resources Column */}
         <div className="lg:col-span-2">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-gold">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-mmt-green">
             Quick Links
           </h3>
-          <ul className="mt-3.5 space-y-2.5 text-sm text-white/80">
+          <span className="mt-2 block h-0.5 w-8 bg-mmt-gold" aria-hidden="true" />
+          <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
             {companyLinks.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1 transition hover:text-white"
+                  className="inline-flex items-center gap-1 transition hover:text-mmt-green"
                 >
                   <span>{item.label}</span>
-                  <ArrowUpRight size={12} className="opacity-60" aria-hidden="true" />
+                  <ArrowUpRight size={12} className="text-mmt-gold" aria-hidden="true" />
                 </Link>
               </li>
             ))}
@@ -132,10 +140,18 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/70 sm:flex-row sm:px-6 lg:px-8">
-          <p>© 2026 MNT Education • CampusGuide. All rights reserved.</p>
-          <p>Independent College Discovery Platform • Uttar Pradesh &amp; Delhi NCR</p>
+      <div className="border-t border-slate-100">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+          <p>© 2026 MMT Education. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="transition hover:text-mmt-green">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition hover:text-mmt-green">
+              Terms of Use
+            </Link>
+            <span>Independent College Discovery Platform • Uttar Pradesh &amp; Delhi NCR</span>
+          </div>
         </div>
       </div>
     </footer>

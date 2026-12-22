@@ -1,4 +1,6 @@
 import { ChevronDown } from 'lucide-react';
+import { SplitHeading } from '../../animations/SplitHeading';
+import { Label } from '../../ui';
 
 export interface CollegeFaqItem {
   question: string;
@@ -12,9 +14,9 @@ export const COLLEGE_LANDING_FAQS: CollegeFaqItem[] = [
       'Use the search bar above or open the Explore Colleges directory to filter published colleges in Uttar Pradesh by city, stream, course, ownership type, annual fees, and accreditation.',
   },
   {
-    question: 'Which cities in Uttar Pradesh are currently covered by CampusGuide?',
+    question: 'Which cities in Uttar Pradesh are currently covered by MMT Education?',
     answer:
-      'CampusGuide currently covers published colleges in Greater Noida and Noida in Uttar Pradesh.',
+      'MMT Education currently covers published colleges in Greater Noida and Noida in Uttar Pradesh.',
   },
   {
     question: 'How do I compare colleges in Noida and Greater Noida?',
@@ -34,7 +36,7 @@ export const COLLEGE_LANDING_FAQS: CollegeFaqItem[] = [
   {
     question: 'Where can I find placement information?',
     answer:
-      'When verified placement records are available for a college, CampusGuide displays average packages on listing cards and detailed year-wise placement packages, placement rates, and top recruiters in the Placements section of the college profile.',
+      'When verified placement records are available for a college, MMT Education displays average packages on listing cards and detailed year-wise placement packages, placement rates, and top recruiters in the Placements section of the college profile.',
   },
   {
     question: 'How do I find colleges offering a specific course?',
@@ -42,7 +44,7 @@ export const COLLEGE_LANDING_FAQS: CollegeFaqItem[] = [
       'Select your preferred stream or course in the search bar or inside the Stream and Course filters on the filtered college listing page to view matching institutions.',
   },
   {
-    question: 'Does CampusGuide provide individual college profiles?',
+    question: 'Does MMT Education provide individual college profiles?',
     answer:
       'Yes. Clicking View College Details on any college card opens its dedicated profile page with Overview, Courses & Fees, Admissions, Placements, Rankings, Facilities, Gallery, and Reviews sections where data is available.',
   },
@@ -57,33 +59,32 @@ export function CollegesFaqSection() {
   return (
     <section
       aria-labelledby="college-faq-heading"
-      className="border-t border-slate-200/80 bg-slate-50/70 py-14"
+      className="border-t border-slate-100 bg-white py-14"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-            Helpful Answers
-          </p>
-          <h2
+          <Label tone="gold">Helpful Answers</Label>
+          <SplitHeading
+            as="h2"
             id="college-faq-heading"
-            className="mt-1.5 text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-3xl"
-          >
-            Frequently Asked Questions About College Selection
-          </h2>
+            greenText="Frequently Asked Questions"
+            blackText="About College Selection"
+            className="mt-3 text-2xl sm:text-3xl"
+          />
         </div>
 
         <div className="mt-8 space-y-3">
           {COLLEGE_LANDING_FAQS.map((faq) => (
             <details
               key={faq.question}
-              className="group rounded-2xl border border-slate-200 bg-white shadow-sm"
+              className="group rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-mmt-green/35"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-navy transition hover:text-brand sm:text-base [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-mmt-black transition hover:text-mmt-green sm:text-base [&::-webkit-details-marker]:hidden">
                 <span>{faq.question}</span>
                 <ChevronDown
                   size={18}
                   aria-hidden="true"
-                  className="shrink-0 text-brand transition-transform duration-200 group-open:rotate-180"
+                  className="shrink-0 text-mmt-green transition-transform duration-200 group-open:rotate-180"
                 />
               </summary>
               <div className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">

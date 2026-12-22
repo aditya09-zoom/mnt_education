@@ -2,35 +2,42 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
+import { SplitHeading } from '../../animations/SplitHeading';
 
 export function CollegesFinalCta() {
   return (
-    <section aria-labelledby="final-cta-heading" className="bg-white py-14">
+    <section aria-labelledby="final-cta-heading" className="border-t border-slate-100 bg-white py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-navy px-6 py-10 text-white shadow-sm sm:flex-row sm:items-center sm:px-10 sm:py-12">
+        <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl border border-mmt-green/20 bg-white px-6 py-10 shadow-md sm:flex-row sm:items-center sm:px-10 sm:py-12">
+          <div
+            className="absolute inset-x-0 top-0 h-1 bg-mmt-gold"
+            aria-hidden="true"
+          />
           <div className="max-w-2xl">
-            <h2
+            <SplitHeading
+              as="h2"
               id="final-cta-heading"
-              className="text-balance text-2xl font-extrabold tracking-tight sm:text-3xl"
-            >
-              Your College Search Starts Here
-            </h2>
-            <p className="mt-2.5 text-pretty text-sm leading-relaxed text-white/80 sm:text-base">
+              greenText="Your College Search"
+              blackText="Starts Here"
+              align="left"
+              className="text-2xl sm:text-3xl"
+            />
+            <p className="mt-3.5 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
               Explore colleges, discover courses and find the information you need to
-              make your next academic decision.
+              make your next academic decision with MMT Education.
             </p>
             <div className="mt-6">
               <Link
                 href={buildCollegesUrl({ state: ALLOWED_STATE })}
-                className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
               >
-                Explore Colleges
-                <ArrowRight size={15} aria-hidden="true" />
+                <span>Explore Colleges</span>
+                <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <div className="hidden h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-white p-2 shadow-md md:block">
+          <div className="hidden h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm md:block">
             <Image
               src="/images/icons/graduation-books.jpg"
               alt=""

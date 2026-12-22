@@ -632,7 +632,10 @@ export function CollegeForm({
             )}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <FormField label="College Logo">
+            <FormField
+              label="College Logo"
+              hint="Square emblem or institutional logo shown in clean white badge container."
+            >
               <ImageUploader
                 value={form.basic.logo_url}
                 onChange={(url) => updateBasic('logo_url', url)}
@@ -641,13 +644,17 @@ export function CollegeForm({
                 label="Upload College Logo"
               />
             </FormField>
-            <FormField label="Cover Image">
+            <FormField
+              label="College Campus / Hero Image"
+              hint="Landscape campus photograph (16:10 or 4:3, min 1200px wide) shown in the college detail hero."
+            >
               <ImageUploader
                 value={form.basic.cover_image_url}
                 onChange={(url) => updateBasic('cover_image_url', url)}
                 bucket="college-images"
                 folder="covers"
-                label="Upload Cover Image"
+                label="Upload Campus / Hero Image"
+                previewVariant="landscape"
               />
             </FormField>
           </div>

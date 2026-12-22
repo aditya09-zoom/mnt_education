@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  GraduationCap,
   ChevronDown,
   ChevronRight,
   ArrowRight,
@@ -175,7 +175,7 @@ const navHrefMap: Record<string, string> = {
   Exams: "/#home-exams",
   Courses: "/#streams",
   Resources: "/#home-updates",
-  Counselling: "/#home-cta",
+  Counselling: "/free-counselling",
 };
 
 function buildCollegeHref(params: Record<string, string | undefined>) {
@@ -189,11 +189,21 @@ function buildCollegeHref(params: Record<string, string | undefined>) {
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2 text-xl font-extrabold">
-      <GraduationCap className={light ? "text-white" : "text-navy"} size={30} />
-      <span className={light ? "text-white" : "text-navy"}>
-        Campus<span className={light ? "" : "text-brand"}>Guide</span>
-      </span>
+    <Link
+      href="/"
+      aria-label="MMT Education Home"
+      className={`inline-flex shrink-0 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mmt-green ${
+        light ? "rounded-xl bg-white px-3 py-1.5 shadow-sm" : ""
+      }`}
+    >
+      <Image
+        src="/images/logo/mmt-logo.png"
+        alt="MMT Education"
+        width={176}
+        height={53}
+        priority
+        className="h-9 w-auto object-contain sm:h-11"
+      />
     </Link>
   );
 }
@@ -285,7 +295,8 @@ export default function Navbar() {
     collegeCities.find((c) => c.name === selectedCityName) ?? collegeCities[0];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <div className="h-[2px] w-full bg-gradient-to-r from-mmt-green via-mmt-gold to-mmt-green" aria-hidden="true" />
       <nav
         className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
         aria-label="Main"
@@ -491,7 +502,7 @@ export default function Navbar() {
                               <Link
                                 href="/colleges"
                                 onClick={closeDesktopDropdown}
-                                className="flex items-center justify-between rounded-xl bg-navy px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-brand"
+                                className="flex items-center justify-between rounded-xl bg-mmt-green px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-mmt-forest"
                               >
                                 <span>Colleges Discovery Hub</span>
                                 <ArrowRight size={13} aria-hidden="true" />
@@ -699,7 +710,7 @@ export default function Navbar() {
                                         : "all",
                                     })}
                                     onClick={closeDesktopDropdown}
-                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand"
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mmt-green px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-mmt-forest"
                                   >
                                     View All
                                     <ArrowRight size={12} aria-hidden="true" />
@@ -789,7 +800,7 @@ export default function Navbar() {
                                       city: activeCity.name,
                                     })}
                                     onClick={closeDesktopDropdown}
-                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand"
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mmt-green px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-mmt-forest"
                                   >
                                     All {activeCity.name}
                                     <ArrowRight size={12} aria-hidden="true" />
@@ -936,10 +947,11 @@ export default function Navbar() {
         </ul>
 
         <Link
-          href="/#home-cta"
-          className="hidden min-h-[44px] items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand lg:inline-flex"
+          href="/free-counselling"
+          className="hidden min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest hover:shadow-md lg:inline-flex"
         >
-          Get Free Counselling <ArrowRight size={14} aria-hidden="true" />
+          <span>Get Free Counselling</span>
+          <ArrowRight size={14} className="text-mmt-gold-soft" aria-hidden="true" />
         </Link>
 
         <button
@@ -1146,6 +1158,16 @@ export default function Navbar() {
               </li>
             );
           })}
+          <li className="pt-2">
+            <Link
+              href="/free-counselling"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-mmt-forest"
+            >
+              <span>Get Free Counselling</span>
+              <ArrowRight size={14} className="text-mmt-gold-soft" aria-hidden="true" />
+            </Link>
+          </li>
         </ul>
       )}
     </header>

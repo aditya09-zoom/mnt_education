@@ -168,6 +168,27 @@ export default async function CollegeDetailPage({
           <p className="text-brand-navy font-medium">
             {[loc?.city, loc?.state, loc?.pin_code].filter(Boolean).join(', ') || '—'}
           </p>
+          <div className="pt-2 space-y-2 border-t border-brand-border">
+            <span className="text-brand-secondary block font-medium">Campus / Hero Image</span>
+            {college.cover_image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={college.cover_image_url}
+                alt={`Campus of ${college.name}`}
+                className="h-28 w-full rounded-lg object-cover border border-brand-border"
+              />
+            ) : (
+              <div className="rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2.5 text-amber-800">
+                Missing hero photograph —{' '}
+                <Link
+                  href={`/admin/colleges/${college.id}/edit`}
+                  className="font-semibold underline"
+                >
+                  upload in Edit College
+                </Link>
+              </div>
+            )}
+          </div>
           <div className="pt-2 space-y-1 border-t border-brand-border">
             <p>
               <span className="text-brand-secondary">Email:</span>{' '}

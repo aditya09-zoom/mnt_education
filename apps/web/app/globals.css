@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --mmt-green: #064b35;
+  --mmt-forest: #063b2b;
+  --mmt-logo-green: #144029;
+  --mmt-gold: #d6a23a;
+  --mmt-gold-soft: #e9c46a;
+  --mmt-black: #111111;
+  --mmt-white: #ffffff;
+  --mmt-neutral: #f7f8f6;
+  --mmt-tint: #eef5f1;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -15,7 +27,173 @@
   }
 
   body {
-    @apply bg-white text-base leading-normal text-navy antialiased;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
+
+  ::selection {
+    background-color: #064b35;
+    color: #ffffff;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MMT Signature 3D Scroll-Triggered Heading Reveal
+   -------------------------------------------------------------------------- */
+.mmt-heading-perspective {
+  perspective: 960px;
+  perspective-origin: 50% 50%;
+}
+
+.mmt-word {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  will-change: transform, opacity, filter;
+}
+
+.mmt-char {
+  display: inline-block;
+  transform-origin: 50% 80%;
+}
+
+.mmt-gold-rule {
+  display: block;
+  height: 3px;
+  width: 3.25rem;
+  border-radius: 9999px;
+  background-color: var(--mmt-gold);
+  transform-origin: left center;
+}
+
+.mmt-gold-rule--center {
+  margin-inline: auto;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mmt-heading-pending .mmt-word {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) rotateX(-11deg);
+    filter: blur(4px);
+  }
+
+  .mmt-heading-visible .mmt-word {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+    filter: blur(0);
+    transition:
+      opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--word-index, 0) * 42ms);
+  }
+
+  .mmt-heading-pending .mmt-gold-rule {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .mmt-heading-visible .mmt-gold-rule {
+    opacity: 1;
+    transform: scaleX(1);
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease-out;
+    transition-delay: calc(var(--rule-delay, 220) * 1ms);
+  }
+
+  @media (max-width: 767px) {
+    .mmt-heading-pending .mmt-word {
+      transform: translate3d(0, 16px, 0) rotateX(-6deg);
+      filter: blur(2px);
+    }
+
+    .mmt-heading-visible .mmt-word {
+      transition-duration: 0.48s;
+      transition-delay: calc(var(--word-index, 0) * 32ms);
+    }
+  }
+
+  @keyframes mmt-hero-word-in {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) rotateX(-11deg);
+      filter: blur(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(0deg);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes mmt-gold-rule-in {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  .mmt-heading-immediate .mmt-word {
+    animation: mmt-hero-word-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--word-index, 0) * 45ms);
+  }
+
+  .mmt-heading-immediate .mmt-gold-rule {
+    animation: mmt-gold-rule-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--rule-delay, 260) * 1ms);
+  }
+
+  @media (max-width: 767px) {
+    .mmt-heading-immediate .mmt-word {
+      animation-duration: 0.48s;
+      animation-delay: calc(var(--word-index, 0) * 32ms);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmt-heading-pending .mmt-word,
+  .mmt-heading-visible .mmt-word {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .mmt-heading-pending .mmt-gold-rule,
+  .mmt-heading-visible .mmt-gold-rule {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MMT Brand Interactive Surfaces
+   -------------------------------------------------------------------------- */
+.mmt-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(226 232 240 / 0.9);
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+
+.mmt-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgb(6 75 53 / 0.35);
+  box-shadow: 0 4px 12px -2px rgb(6 59 43 / 0.08);
 }

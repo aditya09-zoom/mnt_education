@@ -101,6 +101,13 @@ export interface CollegeReviewItem {
   course_name: string | null;
 }
 
+export interface CollegeFaqSummary {
+  id: string;
+  question: string;
+  answer: string;
+  category: string;
+}
+
 export interface CollegeRatingStats {
   average_rating: number | null;
   review_count: number;
@@ -149,6 +156,7 @@ export interface CollegeDetail extends CollegeListItem {
   facilities: CollegeFacilitySummary[];
   gallery: CollegeGalleryItem[];
   reviews: CollegeReviewItem[];
+  faqs: CollegeFaqSummary[];
   seo: {
     meta_title: string | null;
     meta_description: string | null;

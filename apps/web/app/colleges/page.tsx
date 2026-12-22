@@ -31,10 +31,16 @@ import {
   getTopCollegesByCity,
   queryColleges,
 } from '@/lib/colleges/queries';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildPageMetadata } from '@/lib/seo/metadata';
+import {
+  buildBreadcrumbSchema,
+  buildCollegeCollectionSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from '@/lib/seo/schema';
 
 export const dynamic = 'force-dynamic';
-
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
 export async function generateMetadata({
   searchParams,
@@ -45,61 +51,68 @@ export async function generateMetadata({
   const isListing = hasActiveListingQuery(rawParams);
 
   if (!isListing) {
-    const title = 'Best Colleges in Uttar Pradesh | Explore Colleges – CampusGuide';
-    const description =
-      'Discover colleges in Noida and Greater Noida, Uttar Pradesh with MNT Education CampusGuide. Explore courses, fees, admissions, placements and important college information.';
-    const canonical = `${APP_URL}/colleges`;
-
-    return {
-      title,
-      description,
+    return buildPageMetadata({
+      title: 'Best Colleges in Uttar Pradesh | Explore Colleges – MMT Education',
+      description:
+        'Discover colleges in Noida and Greater Noida, Uttar Pradesh with MMT Education. Explore courses, fees, admissions, placements and important college information.',
+      path: '/colleges',
       keywords: [
-        'mnt education',
-        'MNT Education',
+        'MMT Education',
         'CampusGuide',
         'best colleges in Uttar Pradesh',
         'colleges in Noida',
         'colleges in Greater Noida',
       ],
-      alternates: { canonical },
-      openGraph: {
-        title,
-        description,
-        url: canonical,
-        siteName: 'MNT Education – CampusGuide',
-        type: 'website',
-      },
-    };
+    });
   }
 
   const parsed = parseCollegeSearchParams(rawParams);
-  const parts: string[] = ['Best'];
-  if (parsed.stream) parts.push(parsed.stream);
-  parts.push('Colleges in');
-  if (parsed.city) {
-    parts.push(`${parsed.city}, Uttar Pradesh`);
-  } else {
-    parts.push('Uttar Pradesh');
-  }
+  const stateLabel = parsed.state || 'Uttar Pradesh';
+  const locLabel = parsed.city ? `${parsed.city}, ${stateLabel}` : stateLabel;
+  const pageSuffix = parsed.page && parsed.page > 1 ? ` (Page ${parsed.page})` : '';
 
-  const title = `${parts.join(' ')} – Rankings, Fees, Courses & Admissions | CampusGuide`;
-  const description = `Browse and filter published${parsed.stream ? ` ${parsed.stream}` : ''} colleges in ${parsed.city ? `${parsed.city}, ` : 'Noida and Greater Noida, '}Uttar Pradesh with MNT Education CampusGuide. Compare courses, annual fees, admissions, and placements.`;
-  const canonicalPath = buildCollegesUrl(parsed, '/colleges', { forceListing: true });
-  const canonical = `${APP_URL}${canonicalPath}`;
+  const titleParts: string[] = [];
+  if (parsed.stream) titleParts.push(parsed.stream);
+  titleParts.push('Colleges in', locLabel);
 
-  return {
+  const title = `${titleParts.join(' ')}${pageSuffix} | MMT Education`;
+  const description = `Explore verified${parsed.stream ? ` ${parsed.stream.toLowerCase()}` : ''} colleges in ${locLabel}, compare available courses, admission details, and tuition information on MMT Education${pageSuffix ? ` – page ${parsed.page}` : ''}.`;
+
+  const hasSecondaryFilters = Boolean(
+    parsed.q ||
+      parsed.fee ||
+      parsed.placement ||
+      parsed.accreditation ||
+      parsed.featured ||
+      parsed.course ||
+      (parsed.type && parsed.type.length > 0) ||
+      (parsed.sort && parsed.sort !== 'featured') ||
+      (parsed.page && parsed.page > 1)
+  );
+
+  // Canonicalize clean indexable combinations (e.g. state + stream / state + city)
+  const canonicalParams = hasSecondaryFilters
+    ? { state: parsed.state, city: parsed.city, stream: parsed.stream }
+    : parsed;
+  const canonicalPath = buildCollegesUrl(canonicalParams, '/colleges', {
+    forceListing: true,
+  });
+
+  return buildPageMetadata({
     title,
     description,
-    keywords: ['mnt education', 'MNT Education', 'CampusGuide', 'Uttar Pradesh colleges'],
-    alternates: { canonical },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: 'MNT Education – CampusGuide',
-      type: 'website',
+    path: canonicalPath,
+    keywords: [
+      'MMT Education',
+      'CampusGuide',
+      ...(parsed.stream ? [`${parsed.stream} colleges in ${locLabel}`] : []),
+      `colleges in ${locLabel}`,
+    ],
+    robots: {
+      index: !hasSecondaryFilters,
+      follow: true,
     },
-  };
+  });
 }
 
 export default async function CollegesPage({
@@ -123,43 +136,26 @@ export default async function CollegesPage({
     const availableCoursesCount = filterOptions.courses.length;
     const coveredCitiesCount = filterOptions.cities.length;
 
-    const breadcrumbJsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${APP_URL}/` },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Colleges in Uttar Pradesh',
-          item: `${APP_URL}/colleges`,
-        },
-      ],
-    };
+    const breadcrumbJsonLd = buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Colleges in Uttar Pradesh', path: '/colleges' },
+    ]);
 
-    const faqJsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: COLLEGE_LANDING_FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    };
+    const webPageJsonLd = buildWebPageSchema({
+      name: 'Best Colleges in Uttar Pradesh | MMT Education',
+      description:
+        'Discover published colleges in Noida and Greater Noida, Uttar Pradesh with MMT Education. Compare courses, annual fees, admissions, and placements.',
+      path: '/colleges',
+      pageType: 'CollectionPage',
+    });
+
+    const faqJsonLd = buildFaqSchema(COLLEGE_LANDING_FAQS);
 
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
+        <JsonLd data={breadcrumbJsonLd} />
+        <JsonLd data={webPageJsonLd} />
+        <JsonLd data={faqJsonLd} />
         <Navbar />
         <main>
           <Breadcrumbs
@@ -216,51 +212,88 @@ export default async function CollegesPage({
       getTopCollegesByCity(ALLOWED_CITIES[1], 6),
     ]);
 
+  const stateLabel = parsedParams.state || 'Uttar Pradesh';
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
-    { label: 'Colleges in Uttar Pradesh', href: '/colleges' },
+    { label: `Colleges in ${stateLabel}`, href: '/colleges' },
+    ...(parsedParams.stream
+      ? [
+          {
+            label: `${parsedParams.stream} Colleges`,
+            href: parsedParams.city
+              ? buildCollegesUrl({
+                  state: stateLabel,
+                  stream: parsedParams.stream,
+                })
+              : undefined,
+          },
+        ]
+      : []),
     ...(parsedParams.city
       ? [{ label: parsedParams.city }]
-      : [{ label: 'Explore Colleges' }]),
+      : !parsedParams.stream
+        ? [{ label: 'Explore Colleges' }]
+        : []),
   ];
 
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${APP_URL}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Colleges in Uttar Pradesh',
-        item: `${APP_URL}/colleges`,
-      },
-      ...(parsedParams.city
-        ? [
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: parsedParams.city,
-              item: `${APP_URL}/colleges?state=Uttar+Pradesh&city=${encodeURIComponent(
-                parsedParams.city
-              )}`,
-            },
-          ]
-        : []),
-    ],
-  };
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: `Colleges in ${stateLabel}`, path: '/colleges' },
+    ...(parsedParams.stream
+      ? [
+          {
+            name: `${parsedParams.stream} Colleges`,
+            path: buildCollegesUrl({
+              state: stateLabel,
+              stream: parsedParams.stream,
+            }),
+          },
+        ]
+      : []),
+    ...(parsedParams.city
+      ? [
+          {
+            name: parsedParams.city,
+            path: buildCollegesUrl({
+              state: stateLabel,
+              stream: parsedParams.stream,
+              city: parsedParams.city,
+            }),
+          },
+        ]
+      : []),
+  ]);
+
+  const listingCanonicalPath = buildCollegesUrl(
+    {
+      state: parsedParams.state,
+      city: parsedParams.city,
+      stream: parsedParams.stream,
+    },
+    '/colleges',
+    { forceListing: true }
+  );
+
+  const itemListJsonLd = buildCollegeCollectionSchema({
+    name: `${parsedParams.stream ? `${parsedParams.stream} ` : ''}Colleges in ${
+      parsedParams.city ? `${parsedParams.city}, ${stateLabel}` : stateLabel
+    }`,
+    description: `Browse ${listingResult.total} published ${
+      parsedParams.stream ? `${parsedParams.stream} ` : ''
+    }colleges in ${
+      parsedParams.city ? `${parsedParams.city}, ${stateLabel}` : stateLabel
+    } on MMT Education.`,
+    path: listingCanonicalPath,
+    items: listingResult.items,
+    total: listingResult.total,
+    page: listingResult.page,
+    limit: listingResult.limit,
+  });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={itemListJsonLd} />
       <Navbar />
       <main>
         <Breadcrumbs items={breadcrumbItems} />
@@ -269,6 +302,7 @@ export default async function CollegesPage({
         <CollegesHero
           initialParams={parsedParams}
           filterOptions={filterOptions}
+          totalCount={listingResult.total}
         />
 
         {/* Best Colleges in Uttar Pradesh (Filterable Listing) */}

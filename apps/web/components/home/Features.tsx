@@ -1,13 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Building2, IndianRupee, Award, MapPin, CalendarCheck, FileCheck2, Compass, Layers } from "lucide-react";
+import {
+  Check,
+  Building2,
+  IndianRupee,
+  Award,
+  MapPin,
+  CalendarCheck,
+  FileCheck2,
+  Compass,
+  Layers,
+} from "lucide-react";
 import { exams } from "../../lib/data";
 import { Label, Button } from "../ui";
+import { SplitHeading } from "../animations/SplitHeading";
 
-const sectionBase = "py-16";
+const sectionBase = "border-t border-slate-100 bg-white py-16";
 const innerWrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-const h2 =
-  "mt-3 text-balance text-2xl font-extrabold leading-tight text-navy sm:text-3xl";
 
 export function Explore() {
   const highlights = [
@@ -34,15 +43,18 @@ export function Explore() {
   ];
 
   return (
-    <section
-      className={`${sectionBase} border-y border-slate-100 bg-slate-50/60`}
-    >
+    <section className={sectionBase}>
       <div className={innerWrap}>
         {/* Centered Heading */}
         <div className="mx-auto max-w-2xl text-center">
           <Label>Discover more</Label>
-          <h2 className={h2}>Explore colleges with clarity</h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <SplitHeading
+            as="h2"
+            greenText="Explore Colleges"
+            blackText="With Total Clarity"
+            className="mt-3 text-2xl sm:text-3xl"
+          />
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Every institution profile brings verified academics, fees, admissions, and
             campus outcomes into one organized view.
           </p>
@@ -50,7 +62,7 @@ export function Explore() {
 
         {/* Image Left | Content Right */}
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-md lg:col-span-6">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-sm lg:col-span-6">
             <Image
               src="/images/colleges-hero-campus.jpg"
               alt="Modern college campus building"
@@ -61,8 +73,9 @@ export function Explore() {
           </div>
 
           <div className="lg:col-span-6">
-            <h3 className="text-xl font-bold text-navy sm:text-2xl">
-              Verified college insights in one organized view
+            <h3 className="text-xl font-bold text-mmt-black sm:text-2xl">
+              <span className="text-mmt-green">Verified college insights</span> in one
+              organized view
             </h3>
             <p className="mt-3 text-pretty text-base leading-relaxed text-slate-600">
               Get complete details on fees, courses, placements, and accreditation of top
@@ -80,13 +93,17 @@ export function Explore() {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
+                    className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md"
                   >
-                    <div className="flex items-center gap-2 text-sm font-bold text-navy">
-                      <Icon size={16} className="shrink-0 text-brand" aria-hidden="true" />
+                    <div className="flex items-center gap-2 text-sm font-bold text-mmt-green">
+                      <Icon
+                        size={16}
+                        className="shrink-0 text-mmt-gold"
+                        aria-hidden="true"
+                      />
                       <span>{item.title}</span>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                       {item.desc}
                     </p>
                   </div>
@@ -113,13 +130,18 @@ export function Exams() {
   ];
 
   return (
-    <section id="home-exams" className={`${sectionBase} bg-white`}>
+    <section id="home-exams" className={sectionBase}>
       <div className={innerWrap}>
         {/* Centered Heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <Label tone="gray">Entrance exams</Label>
-          <h2 className={h2}>Prepare smarter for entrance exams</h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <Label tone="gold">Entrance exams</Label>
+          <SplitHeading
+            as="h2"
+            greenText="Prepare Smarter"
+            blackText="For Entrance Exams"
+            className="mt-3 text-2xl sm:text-3xl"
+          />
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Understand which entrance test opens doors to your preferred Law,
             Engineering, Medical, or Management campus.
           </p>
@@ -128,8 +150,9 @@ export function Exams() {
         {/* Content Left | Image Right */}
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="order-2 lg:order-1 lg:col-span-6">
-            <h3 className="text-xl font-bold text-navy sm:text-2xl">
-              Track accepted exams &amp; eligibility requirements
+            <h3 className="text-xl font-bold text-mmt-black sm:text-2xl">
+              <span className="text-mmt-green">Track accepted exams</span> &amp;
+              eligibility requirements
             </h3>
             <p className="mt-3 text-pretty text-base leading-relaxed text-slate-600">
               Different colleges accept different national, state, and university-level
@@ -141,10 +164,10 @@ export function Exams() {
               {prepChecklist.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-sm font-medium text-navy"
+                  className="flex items-start gap-2.5 text-sm font-medium text-mmt-black"
                 >
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white">
-                    <Check size={11} aria-hidden="true" />
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mmt-green text-white">
+                    <Check size={11} className="text-mmt-gold-soft" aria-hidden="true" />
                   </span>
                   <span>{point}</span>
                 </li>
@@ -152,7 +175,7 @@ export function Exams() {
             </ul>
 
             <div className="mt-6">
-              <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+              <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                 Popular Entrance Tests Covered
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -160,7 +183,7 @@ export function Exams() {
                   <li key={e}>
                     <Link
                       href={`/colleges?state=Uttar%20Pradesh&q=${encodeURIComponent(e)}`}
-                      className="inline-block rounded-full bg-tint px-4 py-1.5 text-sm font-semibold text-navy transition hover:bg-brand hover:text-white"
+                      className="inline-block rounded-full border border-mmt-green/20 bg-mmt-tint px-4 py-1.5 text-sm font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white"
                     >
                       {e}
                     </Link>
@@ -170,13 +193,13 @@ export function Exams() {
             </div>
           </div>
 
-          <div className="order-1 overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-md lg:order-2 lg:col-span-6">
+          <div className="order-1 overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-sm lg:order-2 lg:col-span-6">
             <Image
               src="/images/colleges-hero-student.jpg"
               alt="Student preparing for entrance exams"
               width={864}
               height={1152}
-              className="h-[300px] w-full rounded-2xl bg-slate-50/60 object-contain object-top pt-2 sm:h-[360px] lg:h-[420px]"
+              className="h-[300px] w-full rounded-2xl bg-mmt-neutral object-contain object-top pt-2 sm:h-[360px] lg:h-[420px]"
             />
           </div>
         </div>
@@ -212,15 +235,18 @@ export function Predictor() {
   ];
 
   return (
-    <section
-      className={`${sectionBase} border-y border-slate-100 bg-slate-50/60`}
-    >
+    <section className={sectionBase}>
       <div className={innerWrap}>
         {/* Centered Heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <Label tone="blue">Smart shortlisting</Label>
-          <h2 className={h2}>Shortlist colleges that match your goals</h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <Label>Smart shortlisting</Label>
+          <SplitHeading
+            as="h2"
+            greenText="Shortlist Colleges"
+            blackText="That Match Your Goals"
+            className="mt-3 text-2xl sm:text-3xl"
+          />
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Filter published colleges side by side using location, annual fees,
             placements, and recognized degrees.
           </p>
@@ -228,19 +254,20 @@ export function Predictor() {
 
         {/* Image Left | Content Right */}
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-md lg:col-span-6">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-sm lg:col-span-6">
             <Image
               src="/images/icons/compare-cards.jpg"
               alt="Compare shortlisted colleges side by side"
               width={1024}
               height={1024}
-              className="h-[300px] w-full rounded-2xl bg-tint/35 object-contain p-4 sm:h-[360px] lg:h-[420px]"
+              className="h-[300px] w-full rounded-2xl bg-mmt-neutral object-contain p-4 sm:h-[360px] lg:h-[420px]"
             />
           </div>
 
           <div className="lg:col-span-6">
-            <h3 className="text-xl font-bold text-navy sm:text-2xl">
-              Compare programs, fees, and locations easily
+            <h3 className="text-xl font-bold text-mmt-black sm:text-2xl">
+              <span className="text-mmt-green">Compare programs,</span> fees, and
+              locations easily
             </h3>
             <p className="mt-3 text-pretty text-base leading-relaxed text-slate-600">
               Filter published institutions by city, academic stream, ownership type, and
@@ -254,13 +281,13 @@ export function Predictor() {
                 return (
                   <div
                     key={tool.title}
-                    className="flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
+                    className="flex items-start gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md"
                   >
-                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-tint text-brand">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mmt-tint text-mmt-green">
                       <Icon size={18} aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-navy">{tool.title}</h4>
+                      <h4 className="text-sm font-bold text-mmt-green">{tool.title}</h4>
                       <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
                         {tool.desc}
                       </p>
@@ -301,13 +328,18 @@ export function Counselling() {
   ];
 
   return (
-    <section className={`${sectionBase} bg-white`}>
+    <section className={sectionBase}>
       <div className={innerWrap}>
         {/* Centered Heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <Label>Expert guidance</Label>
-          <h2 className={h2}>Get expert counselling &amp; clear answers</h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <Label tone="gold">Expert guidance</Label>
+          <SplitHeading
+            as="h2"
+            greenText="Get Expert Counselling"
+            blackText="& Clear Answers"
+            className="mt-3 text-2xl sm:text-3xl"
+          />
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             From selecting your stream to checking required documents and deadlines, get
             structured admission support at every stage.
           </p>
@@ -316,8 +348,9 @@ export function Counselling() {
         {/* Content Left | Image Right */}
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="order-2 lg:order-1 lg:col-span-6">
-            <h3 className="text-xl font-bold text-navy sm:text-2xl">
-              Make informed admission choices step by step
+            <h3 className="text-xl font-bold text-mmt-black sm:text-2xl">
+              <span className="text-mmt-green">Make informed admission</span> choices
+              step by step
             </h3>
             <p className="mt-3 text-pretty text-base leading-relaxed text-slate-600">
               Navigate college applications, seat allotment rounds, and campus comparisons
@@ -330,13 +363,13 @@ export function Counselling() {
                 return (
                   <div
                     key={step.title}
-                    className="flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4"
+                    className="flex items-start gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md"
                   >
-                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-brand shadow-sm">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-mmt-gold/30 bg-mmt-tint text-mmt-green">
                       <Icon size={18} aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-navy">{step.title}</h4>
+                      <h4 className="text-sm font-bold text-mmt-green">{step.title}</h4>
                       <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
                         {step.desc}
                       </p>
@@ -347,20 +380,20 @@ export function Counselling() {
             </div>
           </div>
 
-          <div className="order-1 overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-md lg:order-2 lg:col-span-6">
+          <div className="order-1 overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-sm lg:order-2 lg:col-span-6">
             <Image
               src="/images/icons/admissions-checklist.jpg"
               alt="Admission counselling and application checklist"
               width={1024}
               height={1024}
-              className="h-[300px] w-full rounded-2xl bg-tint/35 object-contain p-4 sm:h-[360px] lg:h-[420px]"
+              className="h-[300px] w-full rounded-2xl bg-mmt-neutral object-contain p-4 sm:h-[360px] lg:h-[420px]"
             />
           </div>
         </div>
 
         {/* Centered CTA Button */}
         <div className="mt-10 text-center">
-          <Button href="/colleges">Book Free Counselling</Button>
+          <Button href="/free-counselling">Book Free Counselling</Button>
         </div>
       </div>
     </section>

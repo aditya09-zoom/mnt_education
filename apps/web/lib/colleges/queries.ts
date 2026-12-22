@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { createPublicSupabaseClient, isSupabaseServerConfigured } from '@/lib/supabase/server';
 import type { CollegeType, StudyMode } from '@shared/types/database';
 import {
@@ -12,6 +14,7 @@ import type {
   CollegeCourseSummary,
   CollegeDetail,
   CollegeFacilitySummary,
+  CollegeFaqSummary,
   CollegeFilterOptions,
   CollegeFilterParams,
   CollegeGalleryItem,
@@ -34,6 +37,22 @@ function intersectSets(sets: Set<string>[]): string[] | null {
     }
   }
   return result;
+}
+
+function resolveLocalCollegeLogo(rawLogo: unknown): string | null {
+  if (typeof rawLogo !== 'string') return null;
+  const trimmed = rawLogo.trim();
+  if (!trimmed.startsWith('/colleges/logos/')) return null;
+
+  const cleanPath = trimmed.split('?')[0].split('#')[0];
+  const relPath = cleanPath.replace(/^\/+/, '');
+  const candidateInWeb = path.join(process.cwd(), 'public', relPath);
+  const candidateFromRoot = path.join(process.cwd(), 'apps', 'web', 'public', relPath);
+
+  if (fs.existsSync(candidateInWeb) || fs.existsSync(candidateFromRoot)) {
+    return cleanPath;
+  }
+  return null;
 }
 
 function sanitizeIlike(val: string): string {
@@ -215,7 +234,7 @@ function mapCollegeRowToListItem(
     name: String(row.name ?? ''),
     slug: String(row.slug ?? ''),
     code: row.code ? String(row.code) : null,
-    logo_url: row.logo_url ? String(row.logo_url) : null,
+    logo_url: resolveLocalCollegeLogo(row.logo_url),
     cover_image_url: row.cover_image_url ? String(row.cover_image_url) : null,
     college_type: row.college_type as CollegeType,
     category: row.category ? String(row.category) : null,
@@ -895,11 +914,15 @@ export async function getTopCollegesByCity(
  */
 export async function getRecommendedColleges(options?: {
   excludeCollegeId?: string;
+  preferredStreams?: string[];
   limit?: number;
 }): Promise<CollegeListItem[]> {
   if (!isSupabaseServerConfigured()) return [];
 
   const limit = Math.max(1, Math.min(12, options?.limit ?? 6));
+  const preferredSet = new Set(
+    (options?.preferredStreams ?? []).map((s) => s.trim().toLowerCase()).filter(Boolean)
+  );
 
   try {
     const supabase = createPublicSupabaseClient();
@@ -915,17 +938,29 @@ export async function getRecommendedColleges(options?: {
       query = query.neq('id', options.excludeCollegeId);
     }
 
+    const fetchLimit = preferredSet.size > 0 ? Math.max(limit * 3, 24) : limit;
     const { data, error } = await query
       .order('is_featured', { ascending: false })
       .order('featured_rank', { ascending: true, nullsFirst: false })
       .order('name', { ascending: true })
-      .range(0, limit - 1);
+      .range(0, fetchLimit - 1);
 
     if (error || !data) return [];
 
     const rows = data as Array<Record<string, unknown>>;
     const ratingMap = await fetchRatingStatsMap(rows.map((r) => String(r.id)));
-    return rows.map((r) => mapCollegeRowToListItem(r, ratingMap));
+    const mapped = rows.map((r) => mapCollegeRowToListItem(r, ratingMap));
+
+    if (preferredSet.size > 0) {
+      mapped.sort((a, b) => {
+        const aMatch = a.courses.some((c) => preferredSet.has(c.stream.toLowerCase())) ? 1 : 0;
+        const bMatch = b.courses.some((c) => preferredSet.has(c.stream.toLowerCase())) ? 1 : 0;
+        if (bMatch !== aMatch) return bMatch - aMatch;
+        return 0;
+      });
+    }
+
+    return mapped.slice(0, limit);
   } catch {
     return [];
   }
@@ -961,6 +996,7 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       facilitiesRes,
       galleryRes,
       reviewsRes,
+      faqsRes,
       ratingRes,
       seoRes,
     ] = await Promise.all([
@@ -1007,6 +1043,12 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
         .eq('college_id', collegeId)
         .eq('status', 'APPROVED')
         .order('created_at', { ascending: false }),
+      supabase
+        .from('faqs')
+        .select('id, question, answer, category')
+        .eq('college_id', collegeId)
+        .eq('is_active', true)
+        .order('display_order', { ascending: true }),
       supabase
         .from('college_rating_stats')
         .select('average_rating, review_count')
@@ -1074,6 +1116,13 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       };
     });
 
+    const faqs: CollegeFaqSummary[] = (faqsRes.data ?? []).map((f) => ({
+      id: String(f.id),
+      question: String(f.question),
+      answer: String(f.answer),
+      category: String(f.category ?? 'General'),
+    }));
+
     const reviewCount = Number(ratingRes.data?.review_count ?? 0);
     const rating: CollegeRatingStats =
       reviewCount > 0 && ratingRes.data?.average_rating != null
@@ -1091,7 +1140,7 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       name: String(college.name),
       slug: String(college.slug),
       code: college.code ?? null,
-      logo_url: college.logo_url ?? null,
+      logo_url: resolveLocalCollegeLogo(college.logo_url),
       cover_image_url: college.cover_image_url ?? null,
       college_type: college.college_type,
       category: college.category ?? null,
@@ -1128,6 +1177,7 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       facilities,
       gallery,
       reviews,
+      faqs,
       seo: seoRes.data
         ? {
             meta_title: seoRes.data.meta_title ?? null,

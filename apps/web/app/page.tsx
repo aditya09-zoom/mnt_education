@@ -10,79 +10,52 @@ import Stories from "../components/home/Stories";
 import FAQ from "../components/home/FAQ";
 import Cta from "../components/home/Cta";
 import { faqs } from "../lib/data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import {
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+} from "@/lib/seo/schema";
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+const HOME_TITLE =
+  "MMT Education | Find Best Colleges in Uttar Pradesh & Delhi NCR";
+const HOME_DESCRIPTION =
+  "Explore verified colleges in Noida, Greater Noida, and Uttar Pradesh with MMT Education. Compare courses, annual fees, admissions, and placement packages.";
 
-export const metadata: Metadata = {
-  title:
-    "MNT Education – CampusGuide | Find Best Colleges in Uttar Pradesh & Delhi NCR",
-  description:
-    "Explore verified colleges in Noida, Greater Noida, and Uttar Pradesh with MNT Education CampusGuide. Compare courses, annual fees, admissions, and placement packages.",
-  alternates: {
-    canonical: `${APP_URL}/`,
-  },
-  openGraph: {
-    title:
-      "MNT Education – CampusGuide | Find Best Colleges in Uttar Pradesh & Delhi NCR",
-    description:
-      "Compare colleges, courses, annual fees, entrance exams, and placements across Uttar Pradesh and Delhi NCR on MNT Education CampusGuide.",
-    url: `${APP_URL}/`,
-    siteName: "MNT Education – CampusGuide",
-    type: "website",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  keywords: [
+    "MMT Education",
+    "CampusGuide",
+    "best colleges in Uttar Pradesh",
+    "B.Tech colleges in Noida",
+    "colleges in Greater Noida",
+    "law colleges in Noida Greater Noida",
+  ],
+});
 
 export default function HomePage() {
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: "MNT Education – CampusGuide",
-    alternateName: ["MNT Education", "mnt education", "CampusGuide"],
-    url: `${APP_URL}/`,
-    description:
-      "College discovery and admission guidance platform helping students compare colleges, fees, courses, and placements in Uttar Pradesh and Delhi NCR.",
-    areaServed: ["Uttar Pradesh", "Greater Noida", "Noida", "Delhi NCR"],
-  };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "MNT Education – CampusGuide",
-    url: `${APP_URL}/`,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${APP_URL}/colleges?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
+  const organizationJsonLd = buildOrganizationSchema();
+  const websiteJsonLd = buildWebSiteSchema();
+  const webPageJsonLd = buildWebPageSchema({
+    name: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+  });
+  const faqJsonLd = buildFaqSchema(
+    faqs.map((item) => ({ question: item.q, answer: item.a }))
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={organizationJsonLd} />
+      <JsonLd data={websiteJsonLd} />
+      <JsonLd data={webPageJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <Navbar />
       <main>
         <Hero />

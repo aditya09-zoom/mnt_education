@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -21,6 +22,8 @@ import {
   GraduationCap,
   FileText,
   ArrowLeft,
+  ChevronDown,
+  HelpCircle,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -31,6 +34,17 @@ import {
 } from '@/components/colleges/CollegeSectionNav';
 import { getCollegeBySlug, getRecommendedColleges } from '@/lib/colleges/queries';
 import { RecommendedCollegesSection } from '@/components/colleges/RecommendedCollegesSection';
+import { SplitHeading } from '@/components/animations/SplitHeading';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { RelatedPages } from '@/components/seo/RelatedPages';
+import { buildPageMetadata } from '@/lib/seo/metadata';
+import { getCollegeDetailInternalLinks } from '@/lib/seo/internalLinks';
+import {
+  buildBreadcrumbSchema,
+  buildCollegeDetailSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from '@/lib/seo/schema';
 import {
   formatCollegeType,
   formatDateReadable,
@@ -43,8 +57,6 @@ import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 
 export const dynamic = 'force-dynamic';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-
 export async function generateMetadata({
   params,
 }: {
@@ -55,8 +67,9 @@ export async function generateMetadata({
 
   if (!college) {
     return {
-      title: 'College Not Found | CampusGuide',
+      title: 'College Not Found | MMT Education CampusGuide',
       description: 'The requested college profile could not be found.',
+      robots: { index: false, follow: true },
     };
   }
 
@@ -64,40 +77,50 @@ export async function generateMetadata({
   const state = college.location?.state;
   const locationLabel = [city, state].filter(Boolean).join(', ');
 
-  const defaultTitle = `${college.name}${city ? `, ${city}` : ''} – Courses, Fees, Admissions & Placements | CampusGuide`;
+  const defaultTitle = `${college.name}${city ? `, ${city}` : ''} – Courses, Fees, Admissions & Placements | MMT Education`;
   const title = college.seo?.meta_title || defaultTitle;
 
   const fallbackDesc =
     college.short_description ||
     stripHtml(college.about_college || college.full_description).slice(0, 155) ||
-    `Explore ${college.name}${locationLabel ? ` in ${locationLabel}` : ''}: courses, annual fees, admissions, placements, rankings, and campus facilities on CampusGuide.`;
+    `Explore ${college.name}${locationLabel ? ` in ${locationLabel}` : ''}: courses, annual fees, admissions, placements, rankings, and campus facilities on MMT Education.`;
   const description = college.seo?.meta_description || fallbackDesc;
 
-  const canonical = college.seo?.canonical_url || `${APP_URL}/colleges/${college.slug}`;
+  const canonical = college.seo?.canonical_url || `/colleges/${college.slug}`;
   const ogImage =
     college.seo?.og_image_url || college.cover_image_url || college.logo_url || undefined;
 
-  return {
+  const baseMeta = buildPageMetadata({
     title,
     description,
-    alternates: {
-      canonical,
-    },
+    path: `/colleges/${college.slug}`,
+    keywords: [
+      college.name,
+      ...(city ? [`${college.name} ${city}`] : []),
+      ...college.courses.slice(0, 3).map((c) => `${college.name} ${c.name}`),
+      'MMT Education',
+    ],
+    ogImage,
     robots: college.seo
       ? {
           index: college.seo.robots_index,
           follow: college.seo.robots_follow,
         }
       : undefined,
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: 'CampusGuide',
-      type: 'website',
-      ...(ogImage ? { images: [{ url: ogImage, alt: college.name }] } : {}),
-    },
-  };
+  });
+
+  if (canonical.startsWith('http://') || canonical.startsWith('https://')) {
+    return {
+      ...baseMeta,
+      alternates: { canonical },
+      openGraph: {
+        ...baseMeta.openGraph,
+        url: canonical,
+      },
+    };
+  }
+
+  return baseMeta;
 }
 
 export default async function CollegeDetailPage({
@@ -112,8 +135,10 @@ export default async function CollegeDetailPage({
     notFound();
   }
 
+  const preferredStreams = [...new Set(college.courses.map((c) => c.stream).filter(Boolean))];
   const recommendedColleges = await getRecommendedColleges({
     excludeCollegeId: college.id,
+    preferredStreams,
     limit: 3,
   });
 
@@ -142,6 +167,7 @@ export default async function CollegeDetailPage({
     college.rankings.length > 0 || Boolean(college.accreditation);
   const hasFacilities = college.facilities.length > 0;
   const hasGallery = college.gallery.length > 0;
+  const hasFaqs = college.faqs.length > 0;
 
   const sections: SectionNavItem[] = [
     ...(hasOverview ? [{ id: 'overview', label: 'Overview' }] : []),
@@ -151,6 +177,7 @@ export default async function CollegeDetailPage({
     ...(hasRankings ? [{ id: 'rankings', label: 'Rankings' }] : []),
     ...(hasFacilities ? [{ id: 'facilities', label: 'Facilities' }] : []),
     ...(hasGallery ? [{ id: 'gallery', label: 'Gallery' }] : []),
+    ...(hasFaqs ? [{ id: 'faqs', label: 'FAQs' }] : []),
     { id: 'reviews', label: 'Reviews' },
   ];
 
@@ -171,77 +198,48 @@ export default async function CollegeDetailPage({
     { label: college.name },
   ];
 
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${APP_URL}/` },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Colleges in Uttar Pradesh',
-        item: `${APP_URL}/colleges`,
-      },
-      ...(city
-        ? [
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: city,
-              item: `${APP_URL}${buildCollegesUrl({
-                state: state || ALLOWED_STATE,
-                city,
-              })}`,
-            },
-          ]
-        : []),
-      {
-        '@type': 'ListItem',
-        position: city ? 4 : 3,
-        name: college.name,
-        item: `${APP_URL}/colleges/${college.slug}`,
-      },
-    ],
-  };
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Colleges in Uttar Pradesh', path: '/colleges' },
+    ...(city
+      ? [
+          {
+            name: city,
+            path: buildCollegesUrl({
+              state: state || ALLOWED_STATE,
+              city,
+            }),
+          },
+        ]
+      : []),
+    {
+      name: college.name,
+      path: `/colleges/${college.slug}`,
+    },
+  ]);
 
-  const orgJsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'CollegeOrUniversity',
-    name: college.name,
-    url: `${APP_URL}/colleges/${college.slug}`,
-    ...(college.official_website ? { sameAs: [college.official_website] } : {}),
-    ...(college.logo_url ? { logo: college.logo_url } : {}),
-    ...(college.established_year
-      ? { foundingDate: String(college.established_year) }
-      : {}),
-    ...(college.location
-      ? {
-          address: {
-            '@type': 'PostalAddress',
-            ...(college.location.full_address
-              ? { streetAddress: college.location.full_address }
-              : {}),
-            addressLocality: college.location.city,
-            addressRegion: college.location.state,
-            ...(college.location.pin_code
-              ? { postalCode: college.location.pin_code }
-              : {}),
-            addressCountry: college.location.country || 'India',
-          },
-        }
-      : {}),
-    ...(hasVerifiedRating
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: college.rating.average_rating,
-            reviewCount: college.rating.review_count,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : {}),
-  };
+  const webPageJsonLd = buildWebPageSchema({
+    name: `${college.name}${city ? `, ${city}` : ''} – Courses, Fees, Admissions & Placements | MMT Education`,
+    description:
+      college.short_description ||
+      stripHtml(college.about_college || college.full_description).slice(0, 155) ||
+      `Explore ${college.name}${locationLine ? ` in ${locationLine}` : ''}: courses, fees, admissions, and placements.`,
+    path: `/colleges/${college.slug}`,
+  });
+
+  const orgJsonLd = buildCollegeDetailSchema(college);
+  const faqJsonLd = hasFaqs
+    ? buildFaqSchema(
+        college.faqs.map((f) => ({ question: f.question, answer: f.answer }))
+      )
+    : null;
+  const internalSiloLinks = getCollegeDetailInternalLinks({
+    collegeName: college.name,
+    collegeSlug: college.slug,
+    city,
+    state,
+    streams: preferredStreams,
+  });
 
   const startingFeeText = formatFeeAmount(
     college.starting_annual_fee,
@@ -249,149 +247,225 @@ export default async function CollegeDetailPage({
   );
   const avgPkgText = formatPackageINR(college.latest_placement?.average_package);
 
+  const nameWords = college.name.trim().split(/\s+/).filter(Boolean);
+  const splitIdx = nameWords.length > 1 ? Math.ceil(nameWords.length / 2) : 1;
+  const collegeGreenName = nameWords.slice(0, splitIdx).join(' ');
+  const collegeBlackName = nameWords.slice(splitIdx).join(' ');
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-      />
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={webPageJsonLd} />
+      <JsonLd data={orgJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <Navbar />
-      <main className="bg-slate-50/50 pb-14">
+      <main className="bg-white pb-14">
         <Breadcrumbs items={breadcrumbItems} />
 
         {/* A. College Hero / Profile Header */}
         <section className="border-b border-slate-200 bg-white">
-          {college.cover_image_url && (
-            <div className="relative h-44 w-full overflow-hidden bg-slate-100 sm:h-56">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={college.cover_image_url}
-                alt={`${college.name} campus`}
-                fetchPriority="high"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          )}
-
-          <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-            <div className="mb-4">
+          <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+            <div className="mb-5">
               <Link
                 href="/colleges"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-mmt-green hover:underline"
               >
                 <ArrowLeft size={13} aria-hidden="true" />
                 Back to Colleges in Uttar Pradesh
               </Link>
             </div>
 
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-              {/* Left: Logo & Core Identity */}
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                {college.logo_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={college.logo_url}
-                    alt={`${college.name} logo`}
-                    className="h-20 w-20 shrink-0 rounded-2xl border border-slate-200 bg-white object-contain p-1.5 shadow-sm"
-                  />
-                ) : (
-                  <div className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-tint text-brand">
-                    <Building2 size={32} aria-hidden="true" />
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+              {/* Left Side: Logo, Identity, Intro & CTAs */}
+              <div className="min-w-0 lg:col-span-7">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                  {college.logo_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={college.logo_url}
+                      alt={`${college.name} logo`}
+                      width={80}
+                      height={80}
+                      className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-white object-contain p-1.5 shadow-sm sm:h-20 sm:w-20"
+                    />
+                  ) : (
+                    <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-mmt-tint text-mmt-green sm:h-20 sm:w-20">
+                      <Building2 size={30} aria-hidden="true" />
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-md bg-mmt-tint px-2.5 py-0.5 text-xs font-bold text-mmt-green">
+                        {formatCollegeType(college.college_type)}
+                      </span>
+                      {college.accreditation && (
+                        <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-mmt-neutral px-2.5 py-0.5 text-xs font-semibold text-mmt-black">
+                          <Award size={12} className="text-mmt-gold" aria-hidden="true" />
+                          {college.accreditation}
+                        </span>
+                      )}
+                      {college.established_year && (
+                        <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-0.5 text-xs text-slate-600">
+                          <Calendar size={12} className="text-slate-400" aria-hidden="true" />
+                          Est. {college.established_year}
+                        </span>
+                      )}
+                      {hasVerifiedRating && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-mmt-gold/50 bg-mmt-neutral px-2.5 py-0.5 text-xs font-bold text-mmt-black">
+                          <Star size={12} className="fill-mmt-gold text-mmt-gold" aria-hidden="true" />
+                          {college.rating.average_rating?.toFixed(1)} ({college.rating.review_count}{' '}
+                          {college.rating.review_count === 1 ? 'Review' : 'Reviews'})
+                        </span>
+                      )}
+                    </div>
+
+                    <SplitHeading
+                      as="h1"
+                      greenText={collegeGreenName}
+                      blackText={collegeBlackName}
+                      align="left"
+                      immediate
+                      className="mt-2.5 text-2xl sm:text-3xl lg:text-[2.1rem]"
+                    />
                   </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
+                  {locationLine && (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-mmt-black">
+                      <MapPin size={15} className="shrink-0 text-mmt-gold" aria-hidden="true" />
+                      {locationLine}
+                    </span>
+                  )}
+                  {college.affiliated_university && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <GraduationCap
+                        size={15}
+                        className="shrink-0 text-mmt-green"
+                        aria-hidden="true"
+                      />
+                      {college.affiliated_university}
+                    </span>
+                  )}
+                  {college.official_website && (
+                    <a
+                      href={college.official_website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-mmt-green hover:underline"
+                    >
+                      <Globe size={14} aria-hidden="true" />
+                      Official Website
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+
+                {college.short_description && (
+                  <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                    {college.short_description}
+                  </p>
                 )}
 
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-tint px-2.5 py-0.5 text-xs font-bold text-brand">
-                      {formatCollegeType(college.college_type)}
-                    </span>
-                    {college.accreditation && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                        <Award size={12} className="text-brand" aria-hidden="true" />
-                        {college.accreditation}
-                      </span>
-                    )}
-                    {college.established_year && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-0.5 text-xs text-slate-600">
-                        <Calendar size={12} className="text-slate-400" aria-hidden="true" />
-                        Est. {college.established_year}
-                      </span>
-                    )}
-                    {hasVerifiedRating && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-800">
-                        <Star size={12} className="fill-gold text-gold" aria-hidden="true" />
-                        {college.rating.average_rating?.toFixed(1)} ({college.rating.review_count}{' '}
-                        {college.rating.review_count === 1 ? 'Review' : 'Reviews'})
-                      </span>
-                    )}
-                  </div>
-
-                  <h1 className="mt-2.5 text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
-                    {college.name}
-                  </h1>
-
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-600">
-                    {locationLine && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin size={15} className="shrink-0 text-brand" aria-hidden="true" />
-                        {locationLine}
-                      </span>
-                    )}
-                    {college.affiliated_university && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <GraduationCap
-                          size={15}
-                          className="shrink-0 text-brand"
-                          aria-hidden="true"
-                        />
-                        {college.affiliated_university}
-                      </span>
-                    )}
-                    {college.official_website && (
+                {/* CTAs */}
+                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                  {college.application_url ? (
+                    <a
+                      href={college.application_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest"
+                    >
+                      Apply Now
+                      <ExternalLink size={15} className="text-mmt-gold-soft" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    college.official_website && (
                       <a
                         href={college.official_website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-brand hover:underline"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest"
                       >
-                        <Globe size={14} aria-hidden="true" />
-                        Official Website
-                        <ExternalLink size={12} aria-hidden="true" />
+                        Visit Official Website
+                        <ExternalLink size={15} className="text-mmt-gold-soft" aria-hidden="true" />
                       </a>
-                    )}
-                  </div>
+                    )
+                  )}
+
+                  <Link
+                    href={`/free-counselling?college=${encodeURIComponent(college.slug)}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-gold bg-white px-5 py-2.5 text-sm font-semibold text-mmt-green transition hover:bg-mmt-tint/60"
+                  >
+                    Admission Enquiry
+                  </Link>
+
+                  {college.brochure_url && (
+                    <a
+                      href={college.brochure_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-mmt-black transition hover:border-mmt-green hover:text-mmt-green"
+                    >
+                      <Download size={16} aria-hidden="true" />
+                      Download Brochure
+                    </a>
+                  )}
                 </div>
               </div>
 
-              {/* Right: Action Buttons */}
-              <div className="flex flex-wrap items-center gap-2.5 lg:shrink-0">
-                {college.brochure_url && (
-                  <a
-                    href={college.brochure_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-brand hover:text-brand"
-                  >
-                    <Download size={16} aria-hidden="true" />
-                    Download Brochure
-                  </a>
-                )}
-
-                {college.application_url && (
-                  <a
-                    href={college.application_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand"
-                  >
-                    Apply Now
-                    <ExternalLink size={15} aria-hidden="true" />
-                  </a>
-                )}
+              {/* Right Side: Campus Hero Photograph or Clean Neutral Branded Placeholder */}
+              <div className="lg:col-span-5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-mmt-neutral shadow-[0_14px_34px_-12px_rgba(6,75,53,0.16)] sm:aspect-[4/3]">
+                  {college.cover_image_url ? (
+                    college.cover_image_url.startsWith('https://') ||
+                    college.cover_image_url.startsWith('/') ? (
+                      <Image
+                        src={college.cover_image_url}
+                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        className="object-cover object-center"
+                      />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={college.cover_image_url}
+                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
+                        fetchPriority="high"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    )
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-mmt-neutral via-white to-mmt-tint/70 px-6 text-center">
+                      <div className="grid h-16 w-16 place-items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+                        {college.logo_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={college.logo_url}
+                            alt={`${college.name} emblem`}
+                            className="h-full w-full object-contain"
+                          />
+                        ) : (
+                          <Building2 size={28} className="text-mmt-green" aria-hidden="true" />
+                        )}
+                      </div>
+                      <p className="mt-3 text-sm font-semibold text-mmt-green">
+                        {college.name}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {locationLine ? `${locationLine} • ` : ''}
+                        Verified campus photograph pending
+                      </p>
+                    </div>
+                  )}
+                  <span
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-mmt-green via-mmt-gold to-mmt-green/60"
+                    aria-hidden="true"
+                  />
+                </div>
               </div>
             </div>
 
@@ -454,15 +528,17 @@ export default async function CollegeDetailPage({
               aria-labelledby="overview-heading"
               className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <h2
+              <SplitHeading
+                as="h2"
                 id="overview-heading"
-                className="text-xl font-extrabold text-navy sm:text-2xl"
-              >
-                Overview
-              </h2>
+                greenText="College"
+                blackText="Overview"
+                align="left"
+                className="text-xl sm:text-2xl"
+              />
 
               <div className="mt-5 grid gap-6 lg:grid-cols-12">
-                <div className="space-y-4 lg:col-span-8">
+                <div className="min-w-0 space-y-4 lg:col-span-8">
                   {college.short_description && (
                     <p className="text-base leading-relaxed text-slate-700">
                       {college.short_description}
@@ -525,7 +601,7 @@ export default async function CollegeDetailPage({
                 </div>
 
                 {/* Important College Information Table */}
-                <div className="lg:col-span-4">
+                <div className="min-w-0 lg:col-span-4">
                   <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
                     <h3 className="border-b border-slate-200 pb-2.5 text-sm font-bold uppercase tracking-wide text-navy">
                       Important College Information
@@ -598,12 +674,12 @@ export default async function CollegeDetailPage({
                       {college.official_website && (
                         <div>
                           <dt className="text-slate-500">Official Website</dt>
-                          <dd className="mt-0.5 truncate">
+                          <dd className="mt-0.5 break-all">
                             <a
                               href={college.official_website}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-semibold text-brand hover:underline"
+                              className="font-semibold text-mmt-green hover:underline"
                             >
                               {college.official_website}
                             </a>
@@ -612,10 +688,10 @@ export default async function CollegeDetailPage({
                       )}
                       {college.contact_email && (
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="flex items-center gap-1 text-slate-500">
+                          <dt className="flex shrink-0 items-center gap-1 text-slate-500">
                             <Mail size={13} aria-hidden="true" /> Email
                           </dt>
-                          <dd className="truncate font-medium text-navy">
+                          <dd className="min-w-0 truncate font-medium text-navy">
                             {college.contact_email}
                           </dd>
                         </div>
@@ -645,14 +721,16 @@ export default async function CollegeDetailPage({
               aria-labelledby="courses-fees-heading"
               className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="flex items-center gap-2">
-                <BookOpen size={20} className="text-brand" aria-hidden="true" />
-                <h2
+              <div className="flex items-center gap-2.5">
+                <BookOpen size={20} className="shrink-0 text-mmt-green" aria-hidden="true" />
+                <SplitHeading
+                  as="h2"
                   id="courses-fees-heading"
-                  className="text-xl font-extrabold text-navy sm:text-2xl"
-                >
-                  Courses &amp; Fees
-                </h2>
+                  greenText="Courses"
+                  blackText="& Fees"
+                  align="left"
+                  className="text-xl sm:text-2xl"
+                />
               </div>
 
               {college.courses.length > 0 && (
@@ -753,14 +831,16 @@ export default async function CollegeDetailPage({
               aria-labelledby="admissions-heading"
               className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="flex items-center gap-2">
-                <FileText size={20} className="text-brand" aria-hidden="true" />
-                <h2
+              <div className="flex items-center gap-2.5">
+                <FileText size={20} className="shrink-0 text-mmt-green" aria-hidden="true" />
+                <SplitHeading
+                  as="h2"
                   id="admissions-heading"
-                  className="text-xl font-extrabold text-navy sm:text-2xl"
-                >
-                  Admissions
-                </h2>
+                  greenText="Admission"
+                  blackText="Details"
+                  align="left"
+                  className="text-xl sm:text-2xl"
+                />
               </div>
 
               <div className="mt-5 space-y-5">
@@ -801,7 +881,7 @@ export default async function CollegeDetailPage({
                             href={adm.application_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand sm:text-sm"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-mmt-green bg-mmt-green px-4 py-2 text-xs font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest sm:text-sm"
                           >
                             Apply Now
                             <ExternalLink size={14} aria-hidden="true" />
@@ -887,14 +967,16 @@ export default async function CollegeDetailPage({
               aria-labelledby="placements-heading"
               className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="flex items-center gap-2">
-                <Briefcase size={20} className="text-brand" aria-hidden="true" />
-                <h2
+              <div className="flex items-center gap-2.5">
+                <Briefcase size={20} className="shrink-0 text-mmt-green" aria-hidden="true" />
+                <SplitHeading
+                  as="h2"
                   id="placements-heading"
-                  className="text-xl font-extrabold text-navy sm:text-2xl"
-                >
-                  Placements
-                </h2>
+                  greenText="Placement"
+                  blackText="Highlights"
+                  align="left"
+                  className="text-xl sm:text-2xl"
+                />
               </div>
 
               <div className="mt-5 space-y-5">
@@ -993,14 +1075,16 @@ export default async function CollegeDetailPage({
               aria-labelledby="rankings-heading"
               className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="flex items-center gap-2">
-                <Trophy size={20} className="text-gold" aria-hidden="true" />
-                <h2
+              <div className="flex items-center gap-2.5">
+                <Trophy size={20} className="shrink-0 text-mmt-gold" aria-hidden="true" />
+                <SplitHeading
+                  as="h2"
                   id="rankings-heading"
-                  className="text-xl font-extrabold text-navy sm:text-2xl"
-                >
-                  Rankings &amp; Accreditation
-                </h2>
+                  greenText="Rankings"
+                  blackText="& Accreditation"
+                  align="left"
+                  className="text-xl sm:text-2xl"
+                />
               </div>
 
               {college.accreditation && (
@@ -1062,12 +1146,14 @@ export default async function CollegeDetailPage({
               aria-labelledby="facilities-heading"
               className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <h2
+              <SplitHeading
+                as="h2"
                 id="facilities-heading"
-                className="text-xl font-extrabold text-navy sm:text-2xl"
-              >
-                Campus Facilities
-              </h2>
+                greenText="Campus"
+                blackText="Facilities"
+                align="left"
+                className="text-xl sm:text-2xl"
+              />
               <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {college.facilities.map((fac) => (
                   <li
@@ -1101,14 +1187,16 @@ export default async function CollegeDetailPage({
               aria-labelledby="gallery-heading"
               className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="flex items-center gap-2">
-                <ImageIcon size={20} className="text-brand" aria-hidden="true" />
-                <h2
+              <div className="flex items-center gap-2.5">
+                <ImageIcon size={20} className="shrink-0 text-mmt-green" aria-hidden="true" />
+                <SplitHeading
+                  as="h2"
                   id="gallery-heading"
-                  className="text-xl font-extrabold text-navy sm:text-2xl"
-                >
-                  Campus Gallery
-                </h2>
+                  greenText="Campus"
+                  blackText="Gallery"
+                  align="left"
+                  className="text-xl sm:text-2xl"
+                />
               </div>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {college.gallery.map((item) => (
@@ -1137,7 +1225,49 @@ export default async function CollegeDetailPage({
             </section>
           )}
 
-          {/* J. Reviews */}
+          {/* J. College FAQs */}
+          {hasFaqs && (
+            <section
+              id="faqs"
+              tabIndex={-1}
+              aria-labelledby="college-detail-faqs-heading"
+              className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <div className="flex items-center gap-2.5">
+                <HelpCircle size={20} className="shrink-0 text-mmt-green" aria-hidden="true" />
+                <SplitHeading
+                  as="h2"
+                  id="college-detail-faqs-heading"
+                  greenText="Frequently Asked"
+                  blackText="Questions"
+                  align="left"
+                  className="text-xl sm:text-2xl"
+                />
+              </div>
+              <div className="mt-5 space-y-3">
+                {college.faqs.map((faq) => (
+                  <details
+                    key={faq.id}
+                    className="group rounded-xl border border-slate-200 bg-white transition hover:border-mmt-green/35"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-bold text-mmt-black transition hover:text-mmt-green sm:text-base [&::-webkit-details-marker]:hidden">
+                      <span>{faq.question}</span>
+                      <ChevronDown
+                        size={17}
+                        aria-hidden="true"
+                        className="shrink-0 text-mmt-green transition-transform duration-200 group-open:rotate-180"
+                      />
+                    </summary>
+                    <div className="border-t border-slate-100 px-4 py-3.5 text-sm leading-relaxed text-slate-600">
+                      {faq.answer}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* K. Reviews */}
           <section
             id="reviews"
             tabIndex={-1}
@@ -1145,14 +1275,16 @@ export default async function CollegeDetailPage({
             className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <MessageSquare size={20} className="text-brand" aria-hidden="true" />
-                <h2
+              <div className="flex items-center gap-2.5">
+                <MessageSquare size={20} className="shrink-0 text-mmt-green" aria-hidden="true" />
+                <SplitHeading
+                  as="h2"
                   id="reviews-heading"
-                  className="text-xl font-extrabold text-navy sm:text-2xl"
-                >
-                  Student Reviews
-                </h2>
+                  greenText="Student"
+                  blackText="Reviews"
+                  align="left"
+                  className="text-xl sm:text-2xl"
+                />
               </div>
               {hasVerifiedRating && (
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-sm font-bold text-amber-800">
@@ -1212,9 +1344,21 @@ export default async function CollegeDetailPage({
           </section>
         </div>
 
+        <RelatedPages
+          links={internalSiloLinks}
+          greenHeading="Explore Related Hubs"
+          blackHeading="& Admission Silos"
+        />
+
         <RecommendedCollegesSection
           items={recommendedColleges}
-          description="Explore other published colleges in Noida and Greater Noida, Uttar Pradesh."
+          headingGreen="Related Colleges"
+          headingBlack="in Noida & Greater Noida"
+          description={
+            preferredStreams.includes('Engineering')
+              ? 'Explore other published B.Tech & Engineering colleges in Noida, Greater Noida, and Uttar Pradesh.'
+              : 'Explore other published colleges in Noida and Greater Noida, Uttar Pradesh.'
+          }
           className="mt-10 border-t border-slate-200 bg-white py-12"
         />
       </main>

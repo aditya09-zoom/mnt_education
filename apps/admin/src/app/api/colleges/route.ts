@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
     .from('colleges')
     .select(
       `
-      id, name, slug, code, logo_url, brochure_url, is_featured, featured_rank, college_type, category,
+      id, name, slug, code, logo_url, cover_image_url, brochure_url, is_featured, featured_rank, college_type, category,
       established_year, status, verification_status, updated_at, created_at,
       ${locJoin},
       college_courses (id),

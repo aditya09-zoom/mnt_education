@@ -30,6 +30,7 @@ import {
 import { formatCollegeType } from '@/lib/colleges/format';
 import { CollegeCard } from './CollegeCard';
 import { CollegeCardSkeletonGrid } from './CollegeCardSkeleton';
+import { SplitHeading } from '../animations/SplitHeading';
 
 interface Props {
   params: CollegeFilterParams;
@@ -122,6 +123,33 @@ export function CollegeListingClient({
   };
 
   const activeFilterCount = countActiveFilters(params);
+
+  const visibleCourseOptions = params.stream
+    ? options.courses.filter(
+        (c) => c.stream.toLowerCase() === params.stream!.toLowerCase()
+      )
+    : options.courses;
+
+  const availableSortOptions = SORT_OPTIONS.filter((opt) => {
+    if (opt.value === 'package_desc') return options.placementFilters.length > 0;
+    if (opt.value === 'fee_asc' || opt.value === 'fee_desc') {
+      return options.feeRanges.length > 0;
+    }
+    return true;
+  });
+
+  const safeSortValue = availableSortOptions.some((o) => o.value === params.sort)
+    ? (params.sort ?? 'featured')
+    : 'featured';
+
+  const locationLabel = params.city
+    ? `${params.city}, ${params.state || ALLOWED_STATE}`
+    : params.state || ALLOWED_STATE;
+
+  const listingGreenHeading = params.stream
+    ? `${params.stream} Colleges`
+    : 'Best Colleges';
+  const listingBlackHeading = `in ${locationLabel}`;
 
   // Build removable active filter chips
   const activeChips: Array<{ key: string; label: string; onRemove: () => void }> = [];
@@ -320,10 +348,10 @@ export function CollegeListingClient({
       )}
 
       {/* Courses */}
-      {options.courses.length > 0 && (
+      {visibleCourseOptions.length > 0 && (
         <FilterGroup title="Course">
           <div className="max-h-52 space-y-1 overflow-y-auto pr-1">
-            {options.courses.map((c) => {
+            {visibleCourseOptions.map((c) => {
               const active = params.course === c.slug;
               return (
                 <label
@@ -480,15 +508,18 @@ export function CollegeListingClient({
     >
       {/* Section Heading */}
       <div className="mb-6 border-b border-slate-200 pb-5">
-        <h2
+        <SplitHeading
+          as="h2"
           id="best-colleges-heading"
-          className="text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-3xl"
-        >
-          Best Colleges in Uttar Pradesh
-        </h2>
-        <p className="mt-2 max-w-3xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
-          Explore colleges across Uttar Pradesh and find the right institution based on
-          your preferred location, courses, fees and other details.
+          greenText={listingGreenHeading}
+          blackText={listingBlackHeading}
+          align="left"
+          className="text-2xl sm:text-3xl"
+        />
+        <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
+          {params.stream
+            ? `Browse verified ${params.stream.toLowerCase()} institutions across ${locationLabel}, compare degree specializations and tuition fees, and open detailed college profiles.`
+            : `Explore verified colleges across ${locationLabel} and filter by city, stream, course, ownership, accreditation, and annual fees.`}
         </p>
       </div>
 
@@ -537,13 +568,13 @@ export function CollegeListingClient({
           </label>
           <select
             id="college-sort-select"
-            value={params.sort ?? 'featured'}
+            value={safeSortValue}
             onChange={(e) =>
               navigateWithParams({ sort: e.target.value as CollegeSortOption })
             }
             className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-semibold text-navy focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15 sm:text-sm"
           >
-            {SORT_OPTIONS.map((opt) => (
+            {availableSortOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -629,7 +660,7 @@ export function CollegeListingClient({
               <button
                 type="button"
                 onClick={() => router.refresh()}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-mmt-green px-4 py-2 text-sm font-semibold text-white hover:bg-mmt-forest"
               >
                 Try Again
               </button>
@@ -654,7 +685,7 @@ export function CollegeListingClient({
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-mmt-forest"
                 >
                   <RotateCcw size={15} aria-hidden="true" />
                   Clear All Filters
@@ -663,7 +694,7 @@ export function CollegeListingClient({
             </div>
           ) : (
             <>
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-5 md:grid-cols-2">
                 {items.map((college) => (
                   <CollegeCard key={college.id} college={college} />
                 ))}
@@ -711,8 +742,8 @@ export function CollegeListingClient({
                         aria-current={pNum === page ? 'page' : undefined}
                         className={`grid h-8 min-w-8 place-items-center rounded-lg px-2 text-xs font-semibold sm:text-sm ${
                           pNum === page
-                            ? 'bg-navy text-white'
-                            : 'border border-slate-200 text-navy hover:border-brand hover:text-brand'
+                            ? 'bg-mmt-green text-white'
+                            : 'border border-slate-200 text-mmt-black hover:border-mmt-green hover:text-mmt-green'
                         }`}
                       >
                         {pNum}
@@ -802,7 +833,7 @@ export function CollegeListingClient({
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
-              className="flex-1 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand"
+              className="flex-1 rounded-xl bg-mmt-green px-4 py-2.5 text-sm font-semibold text-white hover:bg-mmt-forest"
             >
               Show {total} {total === 1 ? 'Result' : 'Results'}
             </button>

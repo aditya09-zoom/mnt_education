@@ -10,12 +10,14 @@ export function ImageUploader({
   bucket = 'website-assets',
   folder = 'general-assets',
   label = 'Upload Image',
+  previewVariant = 'square',
 }: {
   value?: string | null;
   onChange: (url: string) => void;
   bucket?: string;
   folder?: string;
   label?: string;
+  previewVariant?: 'square' | 'landscape';
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -87,7 +89,11 @@ export function ImageUploader({
           <img
             src={value}
             alt="Uploaded preview"
-            className="h-16 w-16 rounded-lg object-cover border border-brand-border bg-white"
+            className={
+              previewVariant === 'landscape'
+                ? 'h-20 w-36 rounded-lg object-cover border border-brand-border bg-white'
+                : 'h-16 w-16 rounded-lg object-cover border border-brand-border bg-white'
+            }
           />
           <div className="flex flex-col gap-1.5">
             <button

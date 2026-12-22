@@ -3,15 +3,19 @@ import { ArrowRight } from 'lucide-react';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { CollegeCard } from './CollegeCard';
+import { SplitHeading } from '../animations/SplitHeading';
+import { Label } from '../ui';
 
 export function RecommendedCollegesSection({
   items,
-  heading = 'Recommended Colleges in Uttar Pradesh',
+  headingGreen = 'Recommended Colleges',
+  headingBlack = 'in Uttar Pradesh',
   description = 'Explore published colleges across Noida and Greater Noida with verified course, fee, admission, and campus details.',
-  className = 'py-14',
+  className = 'border-t border-slate-100 bg-white py-14',
 }: {
   items: CollegeListItem[];
-  heading?: string;
+  headingGreen?: string;
+  headingBlack?: string;
   description?: string;
   className?: string;
 }) {
@@ -25,26 +29,26 @@ export function RecommendedCollegesSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-              Uttar Pradesh Directory
-            </p>
-            <h2
+            <Label>Uttar Pradesh Directory</Label>
+            <SplitHeading
+              as="h2"
               id="recommended-colleges-heading"
-              className="mt-1 text-balance text-2xl font-extrabold tracking-tight text-navy sm:text-3xl"
-            >
-              {heading}
-            </h2>
-            <p className="mt-2 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
+              greenText={headingGreen}
+              blackText={headingBlack}
+              align="left"
+              className="mt-2.5 text-2xl sm:text-3xl"
+            />
+            <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
               {description}
             </p>
           </div>
 
           <Link
             href={viewAllHref}
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:self-auto"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green sm:self-auto"
           >
-            View All Colleges
-            <ArrowRight size={15} aria-hidden="true" />
+            <span>View All Colleges</span>
+            <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
           </Link>
         </div>
 

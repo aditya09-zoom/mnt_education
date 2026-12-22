@@ -1,16 +1,26 @@
 import type { MetadataRoute } from 'next';
-
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+import { getSiteUrl } from '@/lib/seo/canonical';
 
 export default function robots(): MetadataRoute.Robots {
+  const siteUrl = getSiteUrl();
+
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: [
+          '/api/',
+          '/auth/',
+          '/login',
+          '/signup',
+          '/forgot-password',
+          '/reset-password',
+          '/free-counselling',
+        ],
       },
     ],
-    sitemap: `${APP_URL}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

@@ -84,7 +84,7 @@ export function parseCollegeSearchParams(
     featured: featured || undefined,
     sort,
     page,
-    limit: 9,
+    limit: 8,
   };
 }
 
