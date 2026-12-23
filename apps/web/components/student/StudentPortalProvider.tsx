@@ -19,17 +19,19 @@ import type { StudentProfileRecord } from '@/lib/student/profile';
 const GUEST_COMPARE_KEY = 'mmt_guest_compare_colleges_v1';
 const MAX_COMPARE = 4;
 
-interface WishlistRedirectActionSyncProps {
+interface PortalRedirectActionSyncProps {
   authLoading: boolean;
   user: User | null;
-  onSaveCollege: (collegeId: string) => Promise<void>;
+  onSaveWishlist: (collegeId: string) => Promise<void>;
+  onAddCompare: (collegeId: string) => Promise<void>;
 }
 
 function WishlistRedirectActionSync({
   authLoading,
   user,
-  onSaveCollege,
-}: WishlistRedirectActionSyncProps) {
+  onSaveWishlist,
+  onAddCompare,
+}: PortalRedirectActionSyncProps) {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -37,23 +39,39 @@ function WishlistRedirectActionSync({
 
   useEffect(() => {
     if (authLoading || !user || !searchParams) return;
-    const action = searchParams.get('wishlistAction');
+    const wishlistAction = searchParams.get('wishlistAction');
+    const compareAction = searchParams.get('compareAction');
     const collegeId = searchParams.get('collegeId');
-    if (action !== 'save' || !collegeId) return;
+    if (!collegeId) return;
 
-    const dedupeKey = `${user.id}:${action}:${collegeId}`;
-    if (handledKeyRef.current === dedupeKey) return;
-    handledKeyRef.current = dedupeKey;
+    if (wishlistAction === 'save') {
+      const dedupeKey = `${user.id}:wishlist:${collegeId}`;
+      if (handledKeyRef.current === dedupeKey) return;
+      handledKeyRef.current = dedupeKey;
 
-    void onSaveCollege(collegeId).finally(() => {
-      const cleanParams = new URLSearchParams(searchParams.toString());
-      cleanParams.delete('wishlistAction');
-      cleanParams.delete('collegeId');
-      const nextQuery = cleanParams.toString();
-      const nextUrl = nextQuery ? `${pathname}?${nextQuery}` : pathname || '/';
-      router.replace(nextUrl, { scroll: false });
-    });
-  }, [authLoading, onSaveCollege, pathname, router, searchParams, user]);
+      void onSaveWishlist(collegeId).finally(() => {
+        const cleanParams = new URLSearchParams(searchParams.toString());
+        cleanParams.delete('wishlistAction');
+        cleanParams.delete('collegeId');
+        const nextQuery = cleanParams.toString();
+        const nextUrl = nextQuery ? `${pathname}?${nextQuery}` : pathname || '/';
+        router.replace(nextUrl, { scroll: false });
+      });
+    } else if (compareAction === 'add') {
+      const dedupeKey = `${user.id}:compare:${collegeId}`;
+      if (handledKeyRef.current === dedupeKey) return;
+      handledKeyRef.current = dedupeKey;
+
+      void onAddCompare(collegeId).finally(() => {
+        const cleanParams = new URLSearchParams(searchParams.toString());
+        cleanParams.delete('compareAction');
+        cleanParams.delete('collegeId');
+        const nextQuery = cleanParams.toString();
+        const nextUrl = nextQuery ? `${pathname}?${nextQuery}` : pathname || '/';
+        router.replace(nextUrl, { scroll: false });
+      });
+    }
+  }, [authLoading, onAddCompare, onSaveWishlist, pathname, router, searchParams, user]);
 
   return null;
 }
@@ -66,6 +84,14 @@ interface ToastMessage {
   actionLabel?: string;
 }
 
+export interface ActiveCollegeStickyInfo {
+  id: string;
+  name: string;
+  slug: string;
+  applicationUrl: string | null;
+  officialWebsite: string | null;
+}
+
 interface StudentPortalContextValue {
   user: User | null;
   profile: StudentProfileRecord | null;
@@ -75,6 +101,8 @@ interface StudentPortalContextValue {
   wishlistBusyIds: Record<string, boolean>;
   compareBusyIds: Record<string, boolean>;
   maxCompare: number;
+  activeCollege: ActiveCollegeStickyInfo | null;
+  setActiveCollege: (college: ActiveCollegeStickyInfo | null) => void;
   toggleWishlist: (
     collegeId: string,
     collegeName?: string
@@ -148,6 +176,9 @@ export function StudentPortalProvider({
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [wishlistBusyIds, setWishlistBusyIds] = useState<Record<string, boolean>>({});
   const [compareBusyIds, setCompareBusyIds] = useState<Record<string, boolean>>({});
+  const [activeCollege, setActiveCollege] = useState<ActiveCollegeStickyInfo | null>(
+    null
+  );
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -313,6 +344,43 @@ export function StudentPortalProvider({
     [showToast]
   );
 
+  const handlePostLoginCompareAdd = useCallback(
+    async (collegeId: string) => {
+      setCompareBusyIds((prev) => ({ ...prev, [collegeId]: true }));
+      try {
+        const res = await fetch('/api/compare', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ college_id: collegeId }),
+        });
+        const data = (await res.json()) as {
+          collegeIds?: string[];
+          error?: string;
+        };
+        if (res.ok && Array.isArray(data.collegeIds)) {
+          setCompareIds(data.collegeIds);
+          showToast(
+            'success',
+            `Added to Compare (${data.collegeIds.length}/4).`,
+            { href: '/compare', label: 'Compare Now' }
+          );
+        } else if (data.error) {
+          showToast('error', data.error, {
+            href: '/compare',
+            label: 'Manage Compare',
+          });
+        }
+      } finally {
+        setCompareBusyIds((prev) => {
+          const next = { ...prev };
+          delete next[collegeId];
+          return next;
+        });
+      }
+    },
+    [showToast]
+  );
+
   const refreshProfile = useCallback(async () => {
     if (!user) return;
     const res = await fetch('/api/profile');
@@ -451,6 +519,18 @@ export function StudentPortalProvider({
       collegeId: string,
       collegeName?: string
     ): Promise<{ ok: boolean; limitReached?: boolean }> => {
+      if (!user) {
+        const currentQuery =
+          typeof window !== 'undefined' ? window.location.search.replace(/^\?/, '') : '';
+        const basePath = pathname || '/colleges';
+        const returnParams = new URLSearchParams(currentQuery);
+        returnParams.set('compareAction', 'add');
+        returnParams.set('collegeId', collegeId);
+        const target = `${basePath}?${returnParams.toString()}`;
+        router.push(`/login?redirect=${encodeURIComponent(target)}&reason=compare`);
+        return { ok: false };
+      }
+
       if (compareIds.includes(collegeId)) {
         showToast('info', 'This college is already in your comparison list.', {
           href: '/compare',
@@ -465,18 +545,6 @@ export function StudentPortalProvider({
           label: 'Manage Compare',
         });
         return { ok: false, limitReached: true };
-      }
-
-      if (!user) {
-        const nextIds = [...compareIds, collegeId];
-        writeGuestCompareIds(nextIds);
-        setCompareIds(nextIds);
-        showToast(
-          'success',
-          `Added${collegeName ? ` ${collegeName}` : ''} to Compare (${nextIds.length}/4).`,
-          { href: '/compare', label: 'Compare Now' }
-        );
-        return { ok: true };
       }
 
       if (compareBusyIds[collegeId]) return { ok: false };
@@ -525,7 +593,7 @@ export function StudentPortalProvider({
         });
       }
     },
-    [compareBusyIds, compareIds, showToast, user]
+    [pathname, router, compareBusyIds, compareIds, showToast, user]
   );
 
   const removeFromCompare = useCallback(
@@ -571,7 +639,7 @@ export function StudentPortalProvider({
         });
       }
     },
-    [compareBusyIds, compareIds, showToast, user]
+    [pathname, router, compareBusyIds, compareIds, showToast, user]
   );
 
   const toggleCompare = useCallback(
@@ -633,6 +701,8 @@ export function StudentPortalProvider({
       wishlistBusyIds,
       compareBusyIds,
       maxCompare: MAX_COMPARE,
+      activeCollege,
+      setActiveCollege,
       toggleWishlist,
       removeFromWishlist,
       addToCompare,
@@ -644,6 +714,7 @@ export function StudentPortalProvider({
       showToast,
     }),
     [
+      activeCollege,
       addToCompare,
       authLoading,
       clearCompare,
@@ -669,7 +740,8 @@ export function StudentPortalProvider({
         <WishlistRedirectActionSync
           authLoading={authLoading}
           user={user}
-          onSaveCollege={handlePostLoginWishlistSave}
+          onSaveWishlist={handlePostLoginWishlistSave}
+          onAddCompare={handlePostLoginCompareAdd}
         />
       </Suspense>
       {children}

@@ -43,12 +43,6 @@ export function SignupFormClient({ redirectTo }: { redirectTo: string }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [signupSuccess, setSignupSuccess] = useState(false);
-  const [resending, setResending] = useState(false);
-  const [resendSuccess, setResendSuccess] = useState(false);
-  const [resendMsg, setResendMsg] = useState<string | null>(null);
-  const [verificationPendingEmail, setVerificationPendingEmail] = useState<string | null>(
-    null
-  );
   const [fieldErrors, setFieldErrors] = useState<SignupFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -88,9 +82,50 @@ export function SignupFormClient({ redirectTo }: { redirectTo: string }) {
     setLoading(true);
     try {
       const supabase = createClient();
-      const callbackUrl = `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(
-        safeRedirect
-      )}`;
+
+      // Create & auto-confirm on server when service role key is configured
+      const apiRes = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: cleanName,
+          email: cleanEmail,
+          phone: normalizedPhone,
+          password,
+        }),
+      });
+      const apiData = (await apiRes.json()) as {
+        autoConfirmed?: boolean;
+        fallbackToClientSignup?: boolean;
+        error?: string;
+      };
+
+      if (!apiRes.ok) {
+        setFormError(
+          apiData.error || 'Unable to create your account right now. Please try again.'
+        );
+        return;
+      }
+
+      if (apiData.autoConfirmed) {
+        const { data: signInData, error: signInErr } =
+          await supabase.auth.signInWithPassword({
+            email: cleanEmail,
+            password,
+          });
+
+        if (signInErr) {
+          setFormError(signInErr.message);
+          return;
+        }
+
+        if (signInData.user) {
+          setSignupSuccess(true);
+          router.replace(safeRedirect);
+          router.refresh();
+          return;
+        }
+      }
 
       const { data, error } = await supabase.auth.signUp({
         email: cleanEmail,
@@ -100,7 +135,6 @@ export function SignupFormClient({ redirectTo }: { redirectTo: string }) {
             full_name: cleanName,
             phone: normalizedPhone,
           },
-          emailRedirectTo: callbackUrl,
         },
       });
 
@@ -147,7 +181,22 @@ export function SignupFormClient({ redirectTo }: { redirectTo: string }) {
         return;
       }
 
-      setVerificationPendingEmail(cleanEmail);
+      // Attempt immediate password sign-in when email confirmation is disabled
+      const { data: loginData, error: loginErr } =
+        await supabase.auth.signInWithPassword({
+          email: cleanEmail,
+          password,
+        });
+
+      if (!loginErr && loginData.session) {
+        setSignupSuccess(true);
+        router.replace(safeRedirect);
+        router.refresh();
+        return;
+      }
+
+      router.replace(`/login?redirect=${encodeURIComponent(safeRedirect)}`);
+      router.refresh();
     } catch (err) {
       setFormError(
         err instanceof Error
@@ -159,32 +208,6 @@ export function SignupFormClient({ redirectTo }: { redirectTo: string }) {
     }
   };
 
-  const handleResend = async () => {
-    if (!verificationPendingEmail || resending) return;
-    setResending(true);
-    setResendSuccess(false);
-    setResendMsg(null);
-    try {
-      const supabase = createClient();
-      const callbackUrl = `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(
-        safeRedirect
-      )}`;
-      const { error } = await supabase.auth.resend({
-        type: 'signup',
-        email: verificationPendingEmail,
-        options: { emailRedirectTo: callbackUrl },
-      });
-      if (error) {
-        setResendMsg(error.message);
-      } else {
-        setResendSuccess(true);
-        setResendMsg('Verification link resent. Please check your inbox and spam folder.');
-      }
-    } finally {
-      setResending(false);
-    }
-  };
-
   const loginHref = `/login?redirect=${encodeURIComponent(safeRedirect)}`;
 
   const inputClass = (hasError?: string) =>
@@ -193,59 +216,6 @@ export function SignupFormClient({ redirectTo }: { redirectTo: string }) {
         ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
         : 'border-slate-200 focus:border-mmt-green focus:ring-mmt-green/15'
     }`;
-
-  if (verificationPendingEmail) {
-    return (
-      <div className="space-y-5 py-2 text-center sm:text-left">
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-mmt-gold/50 bg-mmt-tint text-lg font-extrabold text-mmt-green sm:mx-0">
-          ✓
-        </div>
-
-        <div>
-          <h1 className="text-2xl font-extrabold text-mmt-green">
-            Verify Your Email Address
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            We&apos;ve sent a verification link to{' '}
-            <strong className="text-mmt-black">{verificationPendingEmail}</strong>. Open
-            the link in your email to confirm your account and continue automatically to{' '}
-            <strong className="text-mmt-green">
-              {isCounsellingGate ? 'Free Counselling' : 'your destination'}
-            </strong>
-            .
-          </p>
-        </div>
-
-        {resendMsg && (
-          <div className="rounded-xl border border-mmt-green/25 bg-mmt-tint px-4 py-3 text-xs font-medium text-mmt-green">
-            {resendMsg}
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <LoadingButton
-            type="button"
-            onClick={handleResend}
-            isLoading={resending}
-            isSuccess={resendSuccess}
-            loadingText="Sending..."
-            successText="Email Resent"
-            rounded="xl"
-            size="md"
-          >
-            Resend Verification Email
-          </LoadingButton>
-
-          <Link
-            href={loginHref}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-mmt-green hover:border-mmt-gold hover:bg-mmt-tint/50"
-          >
-            Go to Login
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-5">

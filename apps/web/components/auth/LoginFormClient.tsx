@@ -27,6 +27,10 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
   const isWishlistGate =
     safeRedirect === '/profile/wishlist' ||
     safeRedirect.includes('wishlistAction=save');
+  const isCompareGate =
+    safeRedirect === '/compare' ||
+    safeRedirect.startsWith('/compare?') ||
+    safeRedirect.includes('compareAction=add');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -115,7 +119,7 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
   };
 
   const signupHref = `/signup?redirect=${encodeURIComponent(
-    isCounsellingGate || isWishlistGate || safeRedirect !== '/colleges'
+    isCounsellingGate || isWishlistGate || isCompareGate || safeRedirect !== '/colleges'
       ? safeRedirect
       : '/free-counselling'
   )}`;
@@ -129,7 +133,7 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
 
   return (
     <div className="space-y-6">
-      {(isCounsellingGate || isWishlistGate) && (
+      {(isCounsellingGate || isWishlistGate || isCompareGate) && (
         <div
           role="status"
           className="rounded-2xl border border-mmt-gold/55 bg-mmt-tint/65 p-4"
@@ -139,12 +143,16 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
               <p className="text-sm font-bold text-mmt-green">
                 {isWishlistGate
                   ? 'Please log in or create an account to save colleges to your wishlist.'
-                  : 'Please log in or create an account to access free counselling.'}
+                  : isCompareGate
+                    ? 'Please log in or create an account to compare colleges.'
+                    : 'Please log in or create an account to access free counselling.'}
               </p>
               <p className="mt-0.5 text-xs text-slate-600">
                 {isWishlistGate
                   ? 'Once authenticated, your selected college will be saved to My Wishlist automatically.'
-                  : 'Once authenticated, you will be redirected automatically to Free Counselling.'}
+                  : isCompareGate
+                    ? 'Once authenticated, you will continue directly to Compare Colleges.'
+                    : 'Once authenticated, you will be redirected automatically to Free Counselling.'}
               </p>
             </div>
             <Link

@@ -125,7 +125,7 @@ export function CompareToggleButton({
       type="button"
       variant={isCompared ? 'gold' : 'secondary'}
       size="sm"
-      rounded="xl"
+      rounded="full"
       isLoading={isBusy}
       loadingText="..."
       onClick={() => void toggleCompare(collegeId, collegeName)}
@@ -135,7 +135,7 @@ export function CompareToggleButton({
           ? `Remove ${collegeName} from comparison`
           : `Add ${collegeName} to comparison`
       }
-      className={`px-3 text-xs ${className}`}
+      className={`px-3.5 text-xs ${className}`}
     >
       <CompareIcon />
       <span>{isCompared ? 'In Compare' : 'Compare'}</span>

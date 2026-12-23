@@ -102,6 +102,18 @@ async function syncComparisonRecord(
 
 export async function GET(request: Request) {
   const supabase = await createServerSupabaseClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return NextResponse.json(
+      { error: 'Please log in to view your college comparison.' },
+      { status: 401 }
+    );
+  }
+
   const url = new URL(request.url);
   const idsParam = url.searchParams.get('ids');
   const includeDetails = url.searchParams.get('includeColleges') !== '0';
@@ -117,18 +129,6 @@ export async function GET(request: Request) {
       collegeIds: validIds,
       colleges,
       source: 'query',
-    });
-  }
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return NextResponse.json({
-      collegeIds: [],
-      colleges: [],
-      source: 'guest',
     });
   }
 

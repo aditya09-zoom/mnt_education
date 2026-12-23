@@ -26,12 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: toCanonicalUrl('/compare'),
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
       url: toCanonicalUrl('/blog'),
       lastModified: now,
       changeFrequency: 'daily',

@@ -53,7 +53,7 @@ export function LoadingButton({
   disabled = false,
   variant = 'primary',
   size = 'md',
-  rounded = 'xl',
+  rounded = 'full',
   fullWidth = false,
   type = 'button',
   className = '',

@@ -9,6 +9,7 @@ import {
   CompareToggleButton,
   WishlistButton,
 } from '@/components/colleges/CollegeCardActions';
+import { StickyCollegeRegistrar } from '@/components/student/StickyCollegeRegistrar';
 import {
   CollegeSectionNav,
   type SectionNavItem,
@@ -246,6 +247,15 @@ export default async function CollegeDetailPage({
 
   return (
     <>
+      <StickyCollegeRegistrar
+        college={{
+          id: college.id,
+          name: college.name,
+          slug: college.slug,
+          applicationUrl: college.application_url,
+          officialWebsite: college.official_website,
+        }}
+      />
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={webPageJsonLd} />
       <JsonLd data={orgJsonLd} />
@@ -267,9 +277,64 @@ export default async function CollegeDetailPage({
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-              {/* Left Side: Logo, Identity, Intro & CTAs */}
-              <div className="min-w-0 text-center sm:text-left lg:col-span-7">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+              {/* Mobile-First Top / Desktop Right Side: Campus Hero Photograph */}
+              <div className="order-1 lg:order-2 lg:col-span-5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-mmt-neutral shadow-[0_14px_34px_-12px_rgba(6,75,53,0.16)] sm:aspect-[4/3]">
+                  {college.cover_image_url ? (
+                    college.cover_image_url.startsWith('https://') ||
+                    college.cover_image_url.startsWith('/') ? (
+                      <Image
+                        src={college.cover_image_url}
+                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        className="object-cover object-center"
+                      />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={college.cover_image_url}
+                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
+                        fetchPriority="high"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    )
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-mmt-neutral via-white to-mmt-tint/70 px-6 text-center">
+                      <div className="grid h-16 w-16 place-items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+                        {college.logo_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={college.logo_url}
+                            alt={`${college.name} emblem`}
+                            className="h-full w-full object-contain"
+                          />
+                        ) : (
+                          <span className="text-sm font-extrabold text-mmt-green">
+                            {college.name.slice(0, 2).toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-3 text-sm font-semibold text-mmt-green">
+                        {college.name}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {locationLine ? `${locationLine} • ` : ''}
+                        Verified campus photograph pending
+                      </p>
+                    </div>
+                  )}
+                  <span
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-mmt-green via-mmt-gold to-mmt-green/60"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              {/* Mobile Second / Desktop Left Side: Logo, Identity, Intro & Desktop CTAs */}
+              <div className="order-2 min-w-0 text-center sm:text-left lg:order-1 lg:col-span-7">
                 <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
                   {college.logo_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -351,8 +416,8 @@ export default async function CollegeDetailPage({
                   </p>
                 )}
 
-                {/* CTAs */}
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+                {/* Desktop Hero CTAs (on mobile/tablet these actions live in the Sticky Bottom Bar) */}
+                <div className="mt-5 hidden flex-wrap items-center justify-center gap-2.5 sm:justify-start lg:flex">
                   {college.application_url ? (
                     <a
                       href={college.application_url}
@@ -404,61 +469,6 @@ export default async function CollegeDetailPage({
                       Download Brochure
                     </a>
                   )}
-                </div>
-              </div>
-
-              {/* Right Side: Campus Hero Photograph or Clean Neutral Branded Placeholder */}
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-mmt-neutral shadow-[0_14px_34px_-12px_rgba(6,75,53,0.16)] sm:aspect-[4/3]">
-                  {college.cover_image_url ? (
-                    college.cover_image_url.startsWith('https://') ||
-                    college.cover_image_url.startsWith('/') ? (
-                      <Image
-                        src={college.cover_image_url}
-                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 100vw, 42vw"
-                        className="object-cover object-center"
-                      />
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={college.cover_image_url}
-                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
-                        fetchPriority="high"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    )
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-mmt-neutral via-white to-mmt-tint/70 px-6 text-center">
-                      <div className="grid h-16 w-16 place-items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
-                        {college.logo_url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={college.logo_url}
-                            alt={`${college.name} emblem`}
-                            className="h-full w-full object-contain"
-                          />
-                        ) : (
-                          <span className="text-sm font-extrabold text-mmt-green">
-                            {college.name.slice(0, 2).toUpperCase()}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-3 text-sm font-semibold text-mmt-green">
-                        {college.name}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500">
-                        {locationLine ? `${locationLine} • ` : ''}
-                        Verified campus photograph pending
-                      </p>
-                    </div>
-                  )}
-                  <span
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-mmt-green via-mmt-gold to-mmt-green/60"
-                    aria-hidden="true"
-                  />
                 </div>
               </div>
             </div>

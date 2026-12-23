@@ -353,7 +353,6 @@ export function CompareClient({
   pickerOptions,
 }: CompareClientProps) {
   const {
-    user,
     authLoading,
     compareIds,
     maxCompare,
@@ -493,19 +492,6 @@ export function CompareClient({
                   Evaluate fees, average placements, accreditations, entrance exams, and campus
                   facilities across up to 4 institutions in one structured view.
                 </p>
-
-                {!user && (
-                  <p className="mt-2 text-xs text-slate-500">
-                    Your selection is saved in this browser.{' '}
-                    <Link
-                      href="/login?redirect=%2Fcompare"
-                      className="font-semibold text-mmt-green underline underline-offset-2"
-                    >
-                      Log in
-                    </Link>{' '}
-                    to sync it permanently with your Student Profile.
-                  </p>
-                )}
               </div>
 
               {/* Add College & Controls */}

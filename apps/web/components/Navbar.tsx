@@ -1077,21 +1077,35 @@ export default function Navbar() {
         <button
           ref={mobileTriggerRef}
           type="button"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200/80 bg-white text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-tint/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green lg:hidden"
+          className="group relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-mmt-green/25 bg-gradient-to-br from-white via-mmt-neutral to-mmt-tint/85 text-mmt-green shadow-sm transition-all duration-200 hover:border-mmt-gold hover:shadow active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           onClick={() => (mobileOpen ? closeMobileDrawer() : setMobileOpen(true))}
         >
-          {mobileOpen ? (
-            <span className="text-xl font-bold leading-none" aria-hidden="true">×</span>
-          ) : (
-            <span className="flex flex-col gap-1.5" aria-hidden="true">
-              <span className="h-0.5 w-5 rounded-full bg-current" />
-              <span className="h-0.5 w-4 self-end rounded-full bg-mmt-gold" />
-              <span className="h-0.5 w-5 rounded-full bg-current" />
-            </span>
+          {(wishlistIds.length > 0 || compareIds.length > 0) && !mobileOpen && (
+            <span
+              className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-mmt-gold"
+              aria-hidden="true"
+            />
           )}
+          <span className="flex w-5 flex-col items-center justify-center gap-[5px]" aria-hidden="true">
+            <span
+              className={`h-[2px] w-5 rounded-full bg-mmt-green transition-all duration-200 ${
+                mobileOpen ? "translate-y-[7px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`h-[2px] w-5 rounded-full bg-gradient-to-r from-mmt-green via-mmt-gold to-mmt-green transition-all duration-200 ${
+                mobileOpen ? "scale-x-0 opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`h-[2px] w-5 rounded-full bg-mmt-green transition-all duration-200 ${
+                mobileOpen ? "-translate-y-[7px] -rotate-45" : ""
+              }`}
+            />
+          </span>
         </button>
       </nav>
 
@@ -1112,26 +1126,31 @@ export default function Navbar() {
             closeMobileDrawer();
           }
         }}
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-mmt-black/45 backdrop:backdrop-blur-[2px] lg:hidden"
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-mmt-black/50 backdrop:backdrop-blur-[3px] lg:hidden"
       >
         <div className="flex h-[100svh] w-full justify-end">
           <div
             ref={mobileSheetRef}
-            className={`flex h-full w-[min(22rem,86dvw)] flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+            className={`flex h-full w-[min(22.5rem,88dvw)] flex-col overflow-hidden rounded-l-3xl border-l border-mmt-gold/30 bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
               mobileEntered ? "translate-x-0" : "translate-x-full"
             }`}
           >
+            <div
+              className="h-1 w-full shrink-0 bg-gradient-to-r from-mmt-green via-mmt-gold to-mmt-forest"
+              aria-hidden="true"
+            />
             {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-3.5">
+            <div className="flex items-center justify-between border-b border-slate-200/80 bg-gradient-to-r from-white via-white to-mmt-tint/50 px-4 py-3.5">
               <Logo />
               <button
                 type="button"
                 autoFocus
                 aria-label="Close navigation menu"
                 onClick={closeMobileDrawer}
-                className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white text-xl font-bold text-mmt-black transition hover:border-mmt-gold hover:bg-mmt-tint/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-mmt-green/25 bg-white px-3 text-xs font-bold text-mmt-black shadow-sm transition hover:border-mmt-gold hover:bg-mmt-tint/60 hover:text-mmt-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
               >
-                <span aria-hidden="true">×</span>
+                <span className="text-base leading-none text-mmt-green" aria-hidden="true">×</span>
+                <span>Close</span>
               </button>
             </div>
 

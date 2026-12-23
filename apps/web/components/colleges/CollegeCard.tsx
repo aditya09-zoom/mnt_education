@@ -86,11 +86,13 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
                 )}
               </div>
 
-              <WishlistButton
-                collegeId={college.id}
-                collegeName={college.name}
-                variant="icon"
-              />
+              <span className="hidden lg:inline-flex">
+                <WishlistButton
+                  collegeId={college.id}
+                  collegeName={college.name}
+                  variant="icon"
+                />
+              </span>
             </div>
 
             {locationText && (
@@ -186,7 +188,7 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
           <Link
             href={`/colleges/${college.slug}`}
-            className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-mmt-green bg-mmt-green px-4 py-2 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
+            className="inline-flex min-h-[44px] w-full flex-1 items-center justify-center gap-1.5 rounded-full border border-mmt-green bg-mmt-green px-5 py-2 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green lg:min-h-[42px] lg:w-auto"
           >
             <span>View College Details</span>
             <span className="text-mmt-gold-soft" aria-hidden="true">
@@ -194,18 +196,20 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
             </span>
           </Link>
 
-          <CompareToggleButton
-            collegeId={college.id}
-            collegeName={college.name}
-            variant="card"
-          />
+          <span className="hidden lg:inline-flex">
+            <CompareToggleButton
+              collegeId={college.id}
+              collegeName={college.name}
+              variant="card"
+            />
+          </span>
 
           {college.brochure_url && (
             <a
               href={college.brochure_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-mmt-green/35 bg-white px-3 py-2 text-xs font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-tint/50"
+              className="hidden min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-mmt-green/35 bg-white px-3.5 py-2 text-xs font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-tint/50 lg:inline-flex"
               aria-label={`Download brochure for ${college.name}`}
             >
               Brochure
@@ -217,7 +221,7 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
               href={college.application_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-mmt-gold/50 bg-mmt-neutral px-3 py-2 text-xs font-semibold text-mmt-green transition hover:bg-mmt-green hover:text-white"
+              className="hidden min-h-[42px] items-center justify-center gap-1 rounded-full border border-mmt-gold/50 bg-mmt-neutral px-3.5 py-2 text-xs font-semibold text-mmt-green transition hover:bg-mmt-green hover:text-white lg:inline-flex"
               aria-label={`Apply to ${college.name}`}
             >
               Apply <span aria-hidden="true">↗</span>

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { createServerSupabaseClient, isSupabaseServerConfigured } from '@/lib/supabase/server';
+import { buildLoginRedirectUrl } from '@/lib/auth/redirect';
 import {
   getCollegesForComparison,
   getPublishedCollegePickerOptions,
@@ -28,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
     'compare B.Tech MBA Law colleges',
     'MMT Education compare colleges',
   ],
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
 });
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -42,6 +44,23 @@ export default async function ComparePage({
   const rawIdsParam = Array.isArray(rawParams.ids)
     ? rawParams.ids[0]
     : rawParams.ids;
+  const currentTarget = rawIdsParam
+    ? `/compare?ids=${encodeURIComponent(rawIdsParam)}`
+    : '/compare';
+
+  if (!isSupabaseServerConfigured()) {
+    redirect(buildLoginRedirectUrl(currentTarget));
+  }
+
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    redirect(buildLoginRedirectUrl(currentTarget));
+  }
 
   let initialIds: string[] = [];
 
@@ -54,28 +73,21 @@ export default async function ComparePage({
           .filter((v) => UUID_RE.test(v))
       )
     ).slice(0, 4);
-  } else if (isSupabaseServerConfigured()) {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+  } else {
+    const { data: row } = await supabase
+      .from('college_comparisons')
+      .select('college_ids')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
 
-    if (user) {
-      const { data: row } = await supabase
-        .from('college_comparisons')
-        .select('college_ids')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (Array.isArray(row?.college_ids)) {
-        initialIds = Array.from(
-          new Set(
-            row.college_ids.map(String).filter((id) => UUID_RE.test(id))
-          )
-        ).slice(0, 4);
-      }
+    if (Array.isArray(row?.college_ids)) {
+      initialIds = Array.from(
+        new Set(
+          row.college_ids.map(String).filter((id) => UUID_RE.test(id))
+        )
+      ).slice(0, 4);
     }
   }
 
