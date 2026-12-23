@@ -9,6 +9,7 @@ export interface SplitHeadingProps {
   blackText?: string;
   goldText?: string;
   align?: "left" | "center";
+  mobileCenter?: boolean | "sm" | "lg";
   showGoldLine?: boolean;
   immediate?: boolean;
   charLevelOnGold?: boolean;
@@ -22,6 +23,7 @@ export function SplitHeading({
   blackText = "",
   goldText = "",
   align = "center",
+  mobileCenter = false,
   showGoldLine = true,
   immediate = false,
   charLevelOnGold = false,
@@ -98,12 +100,26 @@ export function SplitHeading({
 
   let wordIdx = 0;
 
+  const mobileAlignClass =
+    align === "center"
+      ? "text-center"
+      : mobileCenter === "sm"
+        ? "text-center sm:text-left"
+        : mobileCenter
+          ? "text-center lg:text-left"
+          : "text-left";
+
+  const mobileRuleClass =
+    align === "center"
+      ? "mmt-gold-rule--center"
+      : mobileCenter === "sm"
+        ? "mx-auto origin-center sm:mx-0 sm:origin-left"
+        : mobileCenter
+          ? "mx-auto origin-center lg:mx-0 lg:origin-left"
+          : "";
+
   return (
-    <div
-      className={`mmt-heading-perspective ${
-        align === "center" ? "text-center" : "text-left"
-      } ${stateClass}`}
-    >
+    <div className={`mmt-heading-perspective ${mobileAlignClass} ${stateClass}`}>
       <Tag
         ref={ref}
         id={id}
@@ -186,9 +202,7 @@ export function SplitHeading({
       {showGoldLine && (
         <span
           aria-hidden="true"
-          className={`mmt-gold-rule mt-3 ${
-            align === "center" ? "mmt-gold-rule--center" : ""
-          }`}
+          className={`mmt-gold-rule mt-3 ${mobileRuleClass}`}
           style={{ "--rule-delay": ruleDelayMs } as CSSProperties}
         />
       )}

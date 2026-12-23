@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { validateConfirmPassword, validatePassword } from '@/lib/auth/validation';
 import { AuthShell } from '@/components/auth/AuthShell';
 import { SplitHeading } from '@/components/animations/SplitHeading';
+import { LoadingButton } from '@/components/LoadingButton';
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -18,13 +19,16 @@ export default function ResetPasswordPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading || done) return;
     setError(null);
-    if (password.length < 8 || !/\d/.test(password)) {
-      setError('Password must be at least 8 characters and contain at least one number.');
+    const pwErr = validatePassword(password);
+    if (pwErr) {
+      setError(pwErr);
       return;
     }
-    if (password !== confirm) {
-      setError('Passwords do not match.');
+    const confirmErr = validateConfirmPassword(password, confirm);
+    if (confirmErr) {
+      setError(confirmErr);
       return;
     }
     setLoading(true);
@@ -58,18 +62,16 @@ export default function ResetPasswordPage() {
         />
 
         {done ? (
-          <div className="flex items-start gap-2.5 rounded-xl border border-mmt-green/30 bg-mmt-tint p-4 text-sm font-medium text-mmt-green">
-            <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
-            <span>Password updated! Redirecting you to Free Counselling...</span>
+          <div className="rounded-xl border border-mmt-green/30 bg-mmt-tint p-4 text-sm font-medium text-mmt-green">
+            ✓ Password updated! Redirecting you to Free Counselling...
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
               >
-                <AlertCircle size={17} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
@@ -79,21 +81,20 @@ export default function ResetPasswordPage() {
                 New Password
               </label>
               <div className="relative">
-                <Lock size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   id="new-pw"
                   type={show ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/50 py-2.5 pl-10 pr-11 text-sm focus:border-mmt-green focus:bg-white focus:outline-none"
+                  className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/50 py-2.5 pl-4 pr-16 text-sm focus:border-mmt-green focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShow((v) => !v)}
                   aria-label="Toggle password visibility"
-                  className="absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-slate-500"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-mmt-green hover:bg-mmt-tint/60"
                 >
-                  {show ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {show ? 'Hide' : 'Show'}
                 </button>
               </div>
             </div>
@@ -111,14 +112,19 @@ export default function ResetPasswordPage() {
               />
             </div>
 
-            <button
+            <LoadingButton
               type="submit"
-              disabled={loading}
-              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-mmt-green px-5 py-3 text-sm font-semibold text-white hover:bg-mmt-forest disabled:opacity-65"
+              isLoading={loading}
+              isSuccess={done}
+              loadingText="Updating Password..."
+              successText="Password Updated"
+              fullWidth
+              rounded="xl"
+              size="md"
             >
-              {loading && <Loader2 size={16} className="animate-spin" />}
               <span>Update Password</span>
-            </button>
+              <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
+            </LoadingButton>
           </form>
         )}
       </div>

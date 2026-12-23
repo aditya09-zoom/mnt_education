@@ -172,6 +172,7 @@ export interface FilterOptionCount {
   value: string;
   label: string;
   count: number;
+  state?: string;
 }
 
 export interface CollegeFilterOptions {
@@ -196,6 +197,7 @@ export type CollegeSortOption =
   | 'established_asc';
 
 export interface CollegeFilterParams {
+  region?: 'delhi-ncr';
   q?: string;
   state?: string;
   city?: string;

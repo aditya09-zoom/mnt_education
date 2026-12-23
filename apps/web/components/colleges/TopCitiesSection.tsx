@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, MapPin } from 'lucide-react';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { CollegeCard } from './CollegeCard';
@@ -26,7 +25,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
       className="border-t border-slate-200/80 bg-white py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
           <div>
             <Label>Explore by City</Label>
             <SplitHeading
@@ -35,6 +34,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
               greenText="Top Colleges"
               blackText="in Uttar Pradesh"
               align="left"
+              mobileCenter="sm"
               className="mt-2.5 text-2xl sm:text-3xl"
             />
           </div>
@@ -43,7 +43,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
           <div
             role="tablist"
             aria-label="Top cities in Uttar Pradesh"
-            className="flex gap-1 overflow-x-auto border-b border-slate-200 pb-0.5 sm:border-b-0"
+            className="flex justify-center gap-1 overflow-x-auto border-b border-slate-200 pb-0.5 sm:justify-start sm:border-b-0"
           >
             {buckets.map((b) => {
               const selected = b.city === selectedCity;
@@ -62,7 +62,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
                       : 'text-slate-600 hover:bg-mmt-neutral/60 hover:text-mmt-black'
                   }`}
                 >
-                  <MapPin size={14} className={selected ? 'text-mmt-gold' : ''} aria-hidden="true" />
+                  <span className={`h-1.5 w-1.5 rounded-full ${selected ? 'bg-mmt-gold' : 'bg-slate-400'}`} aria-hidden="true" />
                   <span>{b.city}</span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
@@ -113,7 +113,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-mmt-green/35 bg-white px-4 py-2 text-xs font-bold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white sm:text-sm"
                     >
                       <span>View All Colleges</span>
-                      <ArrowRight size={14} aria-hidden="true" />
+                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
 

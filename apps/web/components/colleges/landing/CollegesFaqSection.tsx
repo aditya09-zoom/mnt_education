@@ -1,4 +1,3 @@
-import { ChevronDown } from 'lucide-react';
 import { SplitHeading } from '../../animations/SplitHeading';
 import { Label } from '../../ui';
 
@@ -14,14 +13,14 @@ export const COLLEGE_LANDING_FAQS: CollegeFaqItem[] = [
       'Use the search bar above or open the Explore Colleges directory to filter published colleges in Uttar Pradesh by city, stream, course, ownership type, annual fees, and accreditation.',
   },
   {
-    question: 'Which cities in Uttar Pradesh are currently covered by MMT Education?',
+    question: 'Which cities and regions are covered by MMT Education?',
     answer:
-      'MMT Education currently covers published colleges in Greater Noida and Noida in Uttar Pradesh.',
+      'MMT Education covers 33 published colleges across Delhi NCR and Uttar Pradesh, including Noida, Greater Noida, Ghaziabad, New Delhi, Gurugram, Faridabad, and Sonipat.',
   },
   {
-    question: 'How do I compare colleges in Noida and Greater Noida?',
+    question: 'How do I compare colleges side by side on MMT Education?',
     answer:
-      'Open the college listing page to filter by Noida or Greater Noida side by side, review starting annual fees, available courses, and accreditations on each card, and open individual profiles for detailed comparisons.',
+      'Click the Compare button on up to 4 college cards or open the Compare Colleges page to compare annual tuition fees, placement packages, rankings, accreditations, entrance exams, and facilities side by side.',
   },
   {
     question: 'Where can I find college fees and course details?',
@@ -49,9 +48,9 @@ export const COLLEGE_LANDING_FAQS: CollegeFaqItem[] = [
       'Yes. Clicking View College Details on any college card opens its dedicated profile page with Overview, Courses & Fees, Admissions, Placements, Rankings, Facilities, Gallery, and Reviews sections where data is available.',
   },
   {
-    question: 'How can I explore other colleges in Uttar Pradesh?',
+    question: 'How can I explore other colleges across Uttar Pradesh and Delhi NCR?',
     answer:
-      'Use the Recommended Colleges section on the landing page or on any individual college profile, or click View All Colleges to browse all published institutions across Greater Noida and Noida.',
+      'Use the Recommended Colleges section or open the Delhi NCR and Uttar Pradesh directories to browse verified public and private universities across Noida, Greater Noida, Ghaziabad, Delhi, Gurugram, Faridabad, and Sonipat.',
   },
 ];
 
@@ -81,11 +80,12 @@ export function CollegesFaqSection() {
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-mmt-black transition hover:text-mmt-green sm:text-base [&::-webkit-details-marker]:hidden">
                 <span>{faq.question}</span>
-                <ChevronDown
-                  size={18}
+                <span
                   aria-hidden="true"
-                  className="shrink-0 text-mmt-green transition-transform duration-200 group-open:rotate-180"
-                />
+                  className="shrink-0 text-base text-mmt-green transition-transform duration-200 group-open:rotate-180"
+                >
+                  ▾
+                </span>
               </summary>
               <div className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">
                 {faq.answer}

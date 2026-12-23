@@ -40,10 +40,18 @@ export function buildOrganizationSchema() {
     description:
       'Independent college discovery and admission guidance platform helping students compare verified colleges, courses, annual fees, entrance exams, and placements across Uttar Pradesh and Delhi NCR.',
     areaServed: [
+      { '@type': 'Country', name: 'India' },
+      { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
       { '@type': 'AdministrativeArea', name: 'Uttar Pradesh' },
+      { '@type': 'AdministrativeArea', name: 'Delhi' },
+      { '@type': 'AdministrativeArea', name: 'Haryana' },
+      { '@type': 'City', name: 'New Delhi' },
       { '@type': 'City', name: 'Noida' },
       { '@type': 'City', name: 'Greater Noida' },
-      { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
+      { '@type': 'City', name: 'Ghaziabad' },
+      { '@type': 'City', name: 'Gurugram' },
+      { '@type': 'City', name: 'Faridabad' },
+      { '@type': 'City', name: 'Sonipat' },
     ],
   };
 }
@@ -201,6 +209,13 @@ export function buildCollegeDetailSchema(college: CollegeDetail) {
     ...(college.official_website ? { sameAs: [college.official_website] } : {}),
     ...(logoUrl ? { logo: logoUrl } : {}),
     ...(coverUrl ? { image: coverUrl } : {}),
+    ...(college.contact_phone ? { telephone: college.contact_phone } : {}),
+    ...(college.contact_email ? { email: college.contact_email } : {}),
+    ...(college.accreditation
+      ? {
+          award: college.accreditation,
+        }
+      : {}),
     ...(college.established_year
       ? { foundingDate: String(college.established_year) }
       : {}),
@@ -218,6 +233,15 @@ export function buildCollegeDetailSchema(college: CollegeDetail) {
               : {}),
             addressCountry: college.location.country || 'India',
           },
+          ...(college.location.latitude != null && college.location.longitude != null
+            ? {
+                geo: {
+                  '@type': 'GeoCoordinates',
+                  latitude: college.location.latitude,
+                  longitude: college.location.longitude,
+                },
+              }
+            : {}),
         }
       : {}),
     ...(courseEntries.length > 0
@@ -243,4 +267,51 @@ export function buildCollegeDetailSchema(college: CollegeDetail) {
   };
 
   return schema;
+}
+
+export function buildBlogPostingSchema(params: {
+  title: string;
+  description: string;
+  slug: string;
+  imageUrl?: string | null;
+  authorName?: string | null;
+  categoryName?: string | null;
+  keywords?: string[];
+  publishedAt?: string | null;
+  updatedAt?: string | null;
+}) {
+  const baseUrl = toCanonicalUrl('/');
+  const pageUrl = toCanonicalUrl(`/blog/${params.slug}`);
+  const absImage = toAbsoluteMediaUrl(params.imageUrl || DEFAULT_OG_IMAGE_PATH);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${pageUrl}#article`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+    },
+    headline: params.title,
+    description: params.description,
+    url: pageUrl,
+    ...(absImage ? { image: [absImage] } : {}),
+    author: {
+      '@type': 'Organization',
+      name: params.authorName || SITE_NAME,
+      url: baseUrl,
+    },
+    publisher: {
+      '@id': `${baseUrl}#organization`,
+    },
+    ...(params.categoryName ? { articleSection: params.categoryName } : {}),
+    ...(params.keywords && params.keywords.length > 0
+      ? { keywords: params.keywords.join(', ') }
+      : {}),
+    ...(params.publishedAt ? { datePublished: params.publishedAt } : {}),
+    ...(params.updatedAt || params.publishedAt
+      ? { dateModified: params.updatedAt || params.publishedAt }
+      : {}),
+    inLanguage: 'en-IN',
+  };
 }

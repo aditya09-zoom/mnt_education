@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight, Compass } from 'lucide-react';
 import type { ContextualSeoLink } from '@/lib/seo/internalLinks';
 import { SplitHeading } from '../animations/SplitHeading';
 
@@ -20,17 +19,15 @@ export function RelatedPages({
       className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8"
     >
       <div className="rounded-2xl border border-slate-200 bg-mmt-neutral/50 p-6 sm:p-8">
-        <div className="flex items-center gap-2.5">
-          <Compass size={19} className="shrink-0 text-mmt-green" aria-hidden="true" />
-          <SplitHeading
-            as="h2"
-            id="related-silo-links-heading"
-            greenText={greenHeading}
-            blackText={blackHeading}
-            align="left"
-            className="text-xl sm:text-2xl"
-          />
-        </div>
+        <SplitHeading
+          as="h2"
+          id="related-silo-links-heading"
+          greenText={greenHeading}
+          blackText={blackHeading}
+          align="left"
+          mobileCenter="sm"
+          className="text-xl sm:text-2xl"
+        />
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {links.map((item) => (
@@ -51,8 +48,7 @@ export function RelatedPages({
                 </p>
               </div>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-mmt-green group-hover:underline">
-                Open Page
-                <ArrowRight size={12} className="text-mmt-gold" aria-hidden="true" />
+                Open Page <span className="text-mmt-gold" aria-hidden="true">→</span>
               </span>
             </Link>
           ))}

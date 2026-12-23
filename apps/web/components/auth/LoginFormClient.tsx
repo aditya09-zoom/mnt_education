@@ -3,20 +3,15 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  Eye,
-  EyeOff,
-  Lock,
-  Mail,
-  ArrowRight,
-  AlertCircle,
-  Loader2,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
 import { createClient, isSupabaseBrowserConfigured } from '@/lib/supabase/client';
 import { sanitizeRedirectPath } from '@/lib/auth/redirect';
+import {
+  getPasswordChecklist,
+  validateEmail,
+  validatePassword,
+} from '@/lib/auth/validation';
 import { SplitHeading } from '@/components/animations/SplitHeading';
+import { LoadingButton } from '@/components/LoadingButton';
 
 interface LoginFormClientProps {
   redirectTo: string;
@@ -29,11 +24,15 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
   const isCounsellingGate =
     safeRedirect === '/free-counselling' ||
     safeRedirect.startsWith('/free-counselling?');
+  const isWishlistGate =
+    safeRedirect === '/profile/wishlist' ||
+    safeRedirect.includes('wishlistAction=save');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [formError, setFormError] = useState<string | null>(() => {
     if (callbackError === 'verification_failed') {
@@ -42,25 +41,22 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
     return null;
   });
 
-  const validate = () => {
-    const errs: { email?: string; password?: string } = {};
-    const cleanEmail = email.trim();
-    if (!cleanEmail) {
-      errs.email = 'Email address is required.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      errs.email = 'Please enter a valid email address.';
-    }
-    if (!password) {
-      errs.password = 'Password is required.';
-    }
+  const pwChecks = getPasswordChecklist(password);
+
+  const validateAll = () => {
+    const errs = {
+      email: validateEmail(email),
+      password: validatePassword(password),
+    };
     setFieldErrors(errs);
-    return Object.keys(errs).length === 0;
+    return !errs.email && !errs.password;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading || success) return;
     setFormError(null);
-    if (!validate()) return;
+    if (!validateAll()) return;
 
     if (!isSupabaseBrowserConfigured()) {
       setFormError('Authentication service is not configured.');
@@ -90,7 +86,6 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
       }
 
       if (data.user) {
-        // Safely ensure profile row exists on login without duplicating rows
         const meta = data.user.user_metadata as Record<string, unknown> | undefined;
         await supabase
           .from('profiles')
@@ -107,6 +102,7 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
           .then(() => undefined);
       }
 
+      setSuccess(true);
       router.replace(safeRedirect);
       router.refresh();
     } catch (err) {
@@ -119,32 +115,37 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
   };
 
   const signupHref = `/signup?redirect=${encodeURIComponent(
-    isCounsellingGate ? safeRedirect : '/free-counselling'
+    isCounsellingGate || isWishlistGate || safeRedirect !== '/colleges'
+      ? safeRedirect
+      : '/free-counselling'
   )}`;
+
+  const inputClass = (hasError?: string) =>
+    `min-h-[46px] w-full rounded-xl border bg-mmt-neutral/50 px-4 py-2.5 text-sm text-mmt-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${
+      hasError
+        ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+        : 'border-slate-200 focus:border-mmt-green focus:ring-mmt-green/15'
+    }`;
 
   return (
     <div className="space-y-6">
-      {isCounsellingGate && (
+      {(isCounsellingGate || isWishlistGate) && (
         <div
           role="status"
           className="rounded-2xl border border-mmt-gold/55 bg-mmt-tint/65 p-4"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-2.5">
-              <Sparkles
-                size={18}
-                className="mt-0.5 shrink-0 text-mmt-gold"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-sm font-bold text-mmt-green">
-                  Please log in or create an account to access free counselling.
-                </p>
-                <p className="mt-0.5 text-xs text-slate-600">
-                  Once authenticated, you will be redirected automatically to Free
-                  Counselling.
-                </p>
-              </div>
+            <div>
+              <p className="text-sm font-bold text-mmt-green">
+                {isWishlistGate
+                  ? 'Please log in or create an account to save colleges to your wishlist.'
+                  : 'Please log in or create an account to access free counselling.'}
+              </p>
+              <p className="mt-0.5 text-xs text-slate-600">
+                {isWishlistGate
+                  ? 'Once authenticated, your selected college will be saved to My Wishlist automatically.'
+                  : 'Once authenticated, you will be redirected automatically to Free Counselling.'}
+              </p>
             </div>
             <Link
               href={signupHref}
@@ -173,9 +174,8 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
       {formError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
-          <AlertCircle size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>{formError}</span>
         </div>
       )}
@@ -186,29 +186,33 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
             htmlFor="login-email"
             className="mb-1.5 block text-sm font-semibold text-mmt-black"
           >
-            Email Address
+            Email Address <span className="text-red-600">*</span>
           </label>
-          <div className="relative">
-            <Mail
-              size={17}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              aria-hidden="true"
-            />
-            <input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: undefined }));
-              }}
-              placeholder="student@example.com"
-              className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/50 py-2.5 pl-10 pr-4 text-sm text-mmt-black placeholder:text-slate-400 focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
-            />
-          </div>
+          <input
+            id="login-email"
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
+            onChange={(e) => {
+              const val = e.target.value;
+              setEmail(val);
+              if (fieldErrors.email) {
+                setFieldErrors((p) => ({ ...p, email: validateEmail(val) }));
+              }
+            }}
+            onBlur={() =>
+              setFieldErrors((p) => ({ ...p, email: validateEmail(email) }))
+            }
+            placeholder="student@example.com"
+            className={inputClass(fieldErrors.email)}
+          />
           {fieldErrors.email && (
-            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.email}</p>
+            <p id="login-email-error" className="mt-1 text-xs font-medium text-red-600">
+              {fieldErrors.email}
+            </p>
           )}
         </div>
 
@@ -218,7 +222,7 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
               htmlFor="login-password"
               className="block text-sm font-semibold text-mmt-black"
             >
-              Password
+              Password <span className="text-red-600">*</span>
             </label>
             <Link
               href={`/forgot-password?redirect=${encodeURIComponent(safeRedirect)}`}
@@ -228,56 +232,72 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
             </Link>
           </div>
           <div className="relative">
-            <Lock
-              size={17}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              aria-hidden="true"
-            />
             <input
               id="login-password"
               type={showPassword ? 'text' : 'password'}
+              required
               autoComplete="current-password"
               value={password}
+              aria-invalid={Boolean(fieldErrors.password)}
+              aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
               onChange={(e) => {
-                setPassword(e.target.value);
+                const val = e.target.value;
+                setPassword(val);
                 if (fieldErrors.password) {
-                  setFieldErrors((p) => ({ ...p, password: undefined }));
+                  setFieldErrors((p) => ({ ...p, password: validatePassword(val) }));
                 }
               }}
-              placeholder="Enter your password"
-              className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/50 py-2.5 pl-10 pr-11 text-sm text-mmt-black placeholder:text-slate-400 focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+              onBlur={() =>
+                setFieldErrors((p) => ({ ...p, password: validatePassword(password) }))
+              }
+              placeholder="Minimum 10 characters (A–Z, a–z, 0–9)"
+              className={`${inputClass(fieldErrors.password)} pr-16`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-mmt-black"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-mmt-green hover:bg-mmt-tint/60"
             >
-              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              {showPassword ? 'Hide' : 'Show'}
             </button>
           </div>
           {fieldErrors.password && (
-            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.password}</p>
+            <p id="login-password-error" className="mt-1 text-xs font-medium text-red-600">
+              {fieldErrors.password}
+            </p>
           )}
+
+          <div className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 text-[11px]">
+            {[
+              { ok: pwChecks.hasMinLength, label: '10+ chars' },
+              { ok: pwChecks.hasUppercase, label: 'Capital (A–Z)' },
+              { ok: pwChecks.hasLowercase, label: 'Lowercase (a–z)' },
+              { ok: pwChecks.hasDigit, label: 'Digit (0–9)' },
+            ].map((rule) => (
+              <span
+                key={rule.label}
+                className={`font-medium ${rule.ok ? 'text-mmt-green' : 'text-slate-500'}`}
+              >
+                {rule.ok ? '✓' : '•'} {rule.label}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <button
+        <LoadingButton
           type="submit"
-          disabled={loading}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-mmt-green bg-mmt-green px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:border-mmt-gold/70 hover:bg-mmt-forest disabled:cursor-not-allowed disabled:opacity-65"
+          isLoading={loading}
+          isSuccess={success}
+          loadingText="Logging in..."
+          successText="Signed In"
+          fullWidth
+          rounded="xl"
+          size="md"
         >
-          {loading ? (
-            <>
-              <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-              <span>Logging in...</span>
-            </>
-          ) : (
-            <>
-              <span>Log In</span>
-              <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
-            </>
-          )}
-        </button>
+          <span>Log In</span>
+          <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
+        </LoadingButton>
       </form>
 
       <div className="border-t border-slate-100 pt-5 text-center text-sm text-slate-600">
@@ -287,11 +307,8 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
         </Link>
       </div>
 
-      <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
-        <ShieldCheck size={14} className="shrink-0 text-mmt-green" aria-hidden="true" />
-        <span>
-          Secured with Supabase Authentication. Your details remain private.
-        </span>
+      <p className="text-center text-xs text-slate-500">
+        Secured with Supabase Auth (bcrypt 10-round salted password hashing).
       </p>
     </div>
   );

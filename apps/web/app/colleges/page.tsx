@@ -57,17 +57,21 @@ export async function generateMetadata({
         'Discover colleges in Noida and Greater Noida, Uttar Pradesh with MMT Education. Explore courses, fees, admissions, placements and important college information.',
       path: '/colleges',
       keywords: [
+        'best college in Uttar Pradesh',
+        'best colleges in Noida',
+        'best colleges in Greater Noida',
+        'best colleges in Delhi NCR',
+        'top colleges UP fees placements',
         'MMT Education',
         'CampusGuide',
-        'best colleges in Uttar Pradesh',
-        'colleges in Noida',
-        'colleges in Greater Noida',
       ],
     });
   }
 
   const parsed = parseCollegeSearchParams(rawParams);
-  const stateLabel = parsed.state || 'Uttar Pradesh';
+  const stateLabel =
+    parsed.state ||
+    (parsed.region === 'delhi-ncr' ? 'Delhi NCR' : 'Uttar Pradesh');
   const locLabel = parsed.city ? `${parsed.city}, ${stateLabel}` : stateLabel;
   const pageSuffix = parsed.page && parsed.page > 1 ? ` (Page ${parsed.page})` : '';
 
@@ -90,9 +94,14 @@ export async function generateMetadata({
       (parsed.page && parsed.page > 1)
   );
 
-  // Canonicalize clean indexable combinations (e.g. state + stream / state + city)
+  // Canonicalize clean indexable combinations (e.g. region / state + stream / state + city)
   const canonicalParams = hasSecondaryFilters
-    ? { state: parsed.state, city: parsed.city, stream: parsed.stream }
+    ? {
+        region: parsed.region,
+        state: parsed.state,
+        city: parsed.city,
+        stream: parsed.stream,
+      }
     : parsed;
   const canonicalPath = buildCollegesUrl(canonicalParams, '/colleges', {
     forceListing: true,
@@ -103,10 +112,20 @@ export async function generateMetadata({
     description,
     path: canonicalPath,
     keywords: [
+      'best college',
       'MMT Education',
       'CampusGuide',
-      ...(parsed.stream ? [`${parsed.stream} colleges in ${locLabel}`] : []),
-      `colleges in ${locLabel}`,
+      ...(parsed.region === 'delhi-ncr'
+        ? ['best colleges in Delhi NCR', 'top colleges Delhi Gurgaon Noida']
+        : []),
+      ...(parsed.stream
+        ? [
+            `best ${parsed.stream.toLowerCase()} colleges in ${locLabel}`,
+            `top ${parsed.stream} colleges in ${locLabel}`,
+          ]
+        : []),
+      `best colleges in ${locLabel}`,
+      `${locLabel} college fees and placements`,
     ],
     robots: {
       index: !hasSecondaryFilters,
@@ -206,23 +225,33 @@ export default async function CollegesPage({
 
   const [filterOptions, listingResult, greaterNoidaRes, noidaRes] =
     await Promise.all([
-      getCollegeFilterOptions(),
+      getCollegeFilterOptions({
+        region: parsedParams.region,
+        state: parsedParams.state,
+      }),
       queryColleges(parsedParams),
       getTopCollegesByCity(ALLOWED_CITIES[0], 6),
       getTopCollegesByCity(ALLOWED_CITIES[1], 6),
     ]);
 
-  const stateLabel = parsedParams.state || 'Uttar Pradesh';
+  const stateLabel =
+    parsedParams.state ||
+    (parsedParams.region === 'delhi-ncr' ? 'Delhi NCR' : 'Uttar Pradesh');
+  const rootListingHref =
+    parsedParams.region === 'delhi-ncr'
+      ? buildCollegesUrl({ region: 'delhi-ncr' })
+      : '/colleges';
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
-    { label: `Colleges in ${stateLabel}`, href: '/colleges' },
+    { label: `Colleges in ${stateLabel}`, href: rootListingHref },
     ...(parsedParams.stream
       ? [
           {
             label: `${parsedParams.stream} Colleges`,
             href: parsedParams.city
               ? buildCollegesUrl({
-                  state: stateLabel,
+                  region: parsedParams.region,
+                  state: parsedParams.state,
                   stream: parsedParams.stream,
                 })
               : undefined,
@@ -238,13 +267,14 @@ export default async function CollegesPage({
 
   const breadcrumbJsonLd = buildBreadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: `Colleges in ${stateLabel}`, path: '/colleges' },
+    { name: `Colleges in ${stateLabel}`, path: rootListingHref },
     ...(parsedParams.stream
       ? [
           {
             name: `${parsedParams.stream} Colleges`,
             path: buildCollegesUrl({
-              state: stateLabel,
+              region: parsedParams.region,
+              state: parsedParams.state,
               stream: parsedParams.stream,
             }),
           },
@@ -255,7 +285,8 @@ export default async function CollegesPage({
           {
             name: parsedParams.city,
             path: buildCollegesUrl({
-              state: stateLabel,
+              region: parsedParams.region,
+              state: parsedParams.state,
               stream: parsedParams.stream,
               city: parsedParams.city,
             }),
@@ -266,6 +297,7 @@ export default async function CollegesPage({
 
   const listingCanonicalPath = buildCollegesUrl(
     {
+      region: parsedParams.region,
       state: parsedParams.state,
       city: parsedParams.city,
       stream: parsedParams.stream,

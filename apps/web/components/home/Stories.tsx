@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { stories } from "../../lib/data";
 import { Button, Label, card } from "../ui";
 import { SplitHeading } from "../animations/SplitHeading";
@@ -12,7 +11,7 @@ export default function Stories() {
   const s = stories[i];
   const go = (d: number) => setI((i + d + stories.length) % stories.length);
   const btn =
-    "grid h-11 w-11 place-items-center rounded-full border border-mmt-green/25 bg-white text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white";
+    "grid h-11 w-11 place-items-center rounded-full border border-mmt-green/25 bg-white text-sm font-bold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white";
 
   return (
     <section className="border-t border-slate-100 bg-white py-16">
@@ -46,15 +45,15 @@ export default function Stories() {
 
           <div className="flex-1 text-center sm:text-left">
             <div className="mb-2 flex items-center justify-center gap-2 sm:justify-start">
-              <span className="inline-flex items-center gap-1 rounded-full border border-mmt-gold/35 bg-mmt-neutral px-3 py-1 text-xs font-bold text-mmt-green">
-                <Quote size={12} className="text-mmt-gold" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-mmt-gold/35 bg-mmt-neutral px-3 py-1 text-xs font-bold text-mmt-green">
+                <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
                 {s.highlight}
               </span>
             </div>
             <p className="text-pretty text-base leading-relaxed text-mmt-black sm:text-lg">
               “{s.quote}”
             </p>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 border-t border-slate-100 pt-4 sm:justify-between">
               <div>
                 <p className="text-base font-bold text-mmt-green">{s.name}</p>
                 <p className="text-sm text-slate-600">{s.course}</p>
@@ -70,7 +69,7 @@ export default function Stories() {
                     aria-label="Previous story"
                     onClick={() => go(-1)}
                   >
-                    <ArrowLeft size={15} />
+                    ←
                   </button>
                   <button
                     type="button"
@@ -78,7 +77,7 @@ export default function Stories() {
                     aria-label="Next story"
                     onClick={() => go(1)}
                   >
-                    <ArrowRight size={15} />
+                    →
                   </button>
                 </div>
               )}

@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AnalyticsScripts } from "@/components/seo/Analytics";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
+import { StudentPortalProvider } from "@/components/student/StudentPortalProvider";
 import {
   DEFAULT_OG_IMAGE_PATH,
   SITE_ALT_NAME,
@@ -70,11 +72,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={font.className}>
-        {children}
+        <StudentPortalProvider>
+          {children}
+          <MobileStickyBar />
+        </StudentPortalProvider>
         <AnalyticsScripts />
       </body>
     </html>

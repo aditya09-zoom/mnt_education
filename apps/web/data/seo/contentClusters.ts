@@ -12,11 +12,35 @@ export interface ContentCluster {
 
 export const CONTENT_CLUSTERS: ContentCluster[] = [
   {
+    clusterId: 'delhi-ncr-premier-hub',
+    pillarTitle: 'Best Colleges Across Delhi NCR (Delhi, Haryana NCR & UP NCR)',
+    pillarHref: '/colleges?region=delhi-ncr',
+    description:
+      'Regional pillar directory uniting 33 verified institutions across New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, Faridabad, and Sonipat with direct comparison tools.',
+    supportingTopics: [
+      {
+        title: 'Best Colleges in Delhi (IIT Delhi, DTU, NSUT, IIIT-D, NIT Delhi, NLU Delhi)',
+        intent: 'Top central & state government institutions via JEE Main, CLAT, AILET, CUET',
+        targetHref: '/colleges?state=Delhi',
+      },
+      {
+        title: 'Colleges in Haryana NCR (MDI Gurgaon, Ashoka, O.P. Jindal, YMCA Faridabad)',
+        intent: 'Leading MBA, Liberal Arts, Law & Engineering campuses in Gurugram, Sonipat & Faridabad',
+        targetHref: '/colleges?state=Haryana',
+      },
+      {
+        title: 'Compare Up to 4 Colleges Side by Side',
+        intent: 'Commercial decision tool comparing fees, placements, accreditations & courses',
+        targetHref: '/compare',
+      },
+    ],
+  },
+  {
     clusterId: 'up-engineering-btech',
-    pillarTitle: 'Engineering & B.Tech Colleges in Noida & Greater Noida',
+    pillarTitle: 'Engineering & B.Tech Colleges in Noida, Greater Noida & Ghaziabad',
     pillarHref: '/colleges?state=Uttar%20Pradesh&stream=Engineering',
     description:
-      'Comprehensive directory covering 12 verified B.Tech institutions in Gautam Budh Nagar (Noida & Greater Noida), comparing CSE, AI/ML, Data Science, ECE, JEE Main/UPTAC admissions, annual tuition fees, and placements.',
+      'Comprehensive directory covering verified B.Tech institutions across Noida, Greater Noida, and Ghaziabad, comparing CSE, AI/ML, Data Science, ECE, JEE Main/UPTAC admissions, annual tuition fees, and placements.',
     supportingTopics: [
       {
         title: 'Jaypee Institute of Information Technology (JIIT), Noida',
@@ -24,8 +48,8 @@ export const CONTENT_CLUSTERS: ContentCluster[] = [
         targetHref: '/colleges/jaypee-institute-of-information-technology-noida',
       },
       {
-        title: 'JSS Academy of Technical Education (JSSATE) & JSS University, Noida',
-        intent: 'Private Engineering & University comparison in Sector 62 Noida',
+        title: 'JSSATE Noida, JSS University & KIET Ghaziabad',
+        intent: 'Private Engineering & Deemed University comparison across Noida and Ghaziabad',
         targetHref: '/colleges/jss-academy-of-technical-education-noida',
       },
       {
@@ -41,41 +65,70 @@ export const CONTENT_CLUSTERS: ContentCluster[] = [
     ],
   },
   {
-    clusterId: 'up-law-colleges',
-    pillarTitle: 'Law Schools in Noida & Greater Noida, Uttar Pradesh',
-    pillarHref: '/colleges?state=Uttar%20Pradesh&stream=Law',
+    clusterId: 'ncr-management-mba',
+    pillarTitle: 'Top Management, MBA & PGDM Institutes in Delhi NCR',
+    pillarHref: '/colleges?region=delhi-ncr&stream=Management',
     description:
-      'BCI-recognized 5-year integrated B.A. LL.B., B.B.A. LL.B., 3-year LL.B., and LL.M. institutions across Greater Noida and Noida.',
+      'Compare premier business schools and management universities across Gurgaon, New Delhi, Ghaziabad, Noida, and Greater Noida by CAT/XAT eligibility, total program fee, and placement outcomes.',
     supportingTopics: [
       {
-        title: 'Lloyd Law College, Greater Noida',
-        intent: 'Dedicated Law College programs, CLAT/LET admissions & fees',
+        title: 'MDI Gurgaon',
+        intent: 'Top-ranked private management institute PGDM & placements',
+        targetHref: '/colleges/mdi-gurgaon',
+      },
+      {
+        title: 'IIFT Delhi',
+        intent: 'Deemed university MBA International Business details & admissions',
+        targetHref: '/colleges/iift-delhi',
+      },
+      {
+        title: 'IMT Ghaziabad',
+        intent: 'Premier Ghaziabad PGDM institute fees & placement comparison',
+        targetHref: '/colleges/imt-ghaziabad',
+      },
+    ],
+  },
+  {
+    clusterId: 'up-ncr-law-colleges',
+    pillarTitle: 'BCI-Approved Law Colleges in Delhi NCR & Uttar Pradesh',
+    pillarHref: '/colleges?state=Uttar%20Pradesh&stream=Law',
+    description:
+      'Bar Council of India recognized 5-year integrated B.A. LL.B., B.B.A. LL.B., 3-year LL.B., and LL.M. institutions across New Delhi, Sonipat, Greater Noida, and Noida.',
+    supportingTopics: [
+      {
+        title: 'National Law University (NLU Delhi)',
+        intent: 'National law university AILET eligibility, programs & rankings',
+        targetHref: '/colleges/national-law-university-delhi',
+      },
+      {
+        title: 'O.P. Jindal Global University, Sonipat',
+        intent: 'Global law school integrated degrees & campus details',
+        targetHref: '/colleges/op-jindal-global-university-sonipat',
+      },
+      {
+        title: 'Lloyd Law College & Bennett University School of Law',
+        intent: 'Dedicated Greater Noida law colleges, CLAT/LET admissions & fees',
         targetHref: '/colleges/lloyd-law-college-greater-noida',
       },
       {
-        title: 'School of Law, Bennett University, Greater Noida',
-        intent: 'Times Group university law school fees, eligibility & placements',
-        targetHref: '/colleges/school-of-law-bennett-university-greater-noida',
-      },
-      {
-        title: 'Amity Law School, Amity University, Noida',
-        intent: 'Noida law school integrated degrees & campus details',
+        title: 'Amity Law School & Galgotias School of Law',
+        intent: 'Comparing Noida and Greater Noida university law faculties',
         targetHref: '/colleges/amity-law-school-amity-university-noida',
-      },
-      {
-        title: 'School of Law, Galgotias University & NIU Greater Noida',
-        intent: 'Comparing Greater Noida university law faculties',
-        targetHref: '/colleges/school-of-law-galgotias-university-greater-noida',
       },
     ],
   },
   {
     clusterId: 'city-guides-ncr-up',
-    pillarTitle: 'City Discovery Silos: Noida vs. Greater Noida Campuses',
-    pillarHref: '/colleges',
+    pillarTitle: 'City Discovery Silos & Editorial Student Guides',
+    pillarHref: '/blog',
     description:
-      'Location-focused navigation hubs connecting students to verified institutions, fee filters, and admission support in Noida and Greater Noida.',
+      'Location hubs and in-depth student articles comparing fees vs placements, post-12th courses, private vs government universities, and shortlisting workflows.',
     supportingTopics: [
+      {
+        title: 'Education Blog & Admission Guides',
+        intent: 'In-depth guides for Greater Noida, Noida, Delhi NCR & UP college selection',
+        targetHref: '/blog',
+      },
       {
         title: 'Verified Colleges in Noida',
         intent: 'Local city directory for Noida campuses',

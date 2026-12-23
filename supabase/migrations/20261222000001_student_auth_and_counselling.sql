@@ -1,21 +1,15 @@
--- Student Authentication, Profile Sync Trigger & Counselling Enquiry Policies
--- Additive, idempotent migration (safe to run multiple times in Supabase SQL Editor)
-
--- 1. Allow authenticated users to insert their own profile row once
 DO $$ BEGIN
   CREATE POLICY "Users insert own profile" ON public.profiles
     FOR INSERT
     WITH CHECK (id = auth.uid());
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
--- 2. Allow authenticated users to view their own submitted counselling enquiries
 DO $$ BEGIN
   CREATE POLICY "Users read own enquiries" ON public.enquiries
     FOR SELECT
     USING (user_id = auth.uid() OR public.is_active_admin());
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
--- 3. Automatic profile sync on auth.users signup & email verification (prevents duplicate profiles)
 CREATE OR REPLACE FUNCTION public.handle_new_auth_user()
 RETURNS TRIGGER
 LANGUAGE plpgsql

@@ -1,9 +1,4 @@
--- CampusGuide Careers360-Style Discovery Enhancements Migration
--- Non-destructive, additive migration: preserves all existing tables, columns, and records.
 
--- ==========================================
--- 1. NEW ENUMS
--- ==========================================
 DO $$ BEGIN
   CREATE TYPE review_status AS ENUM ('PENDING', 'APPROVED', 'REJECTED');
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
@@ -15,12 +10,6 @@ EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN
   CREATE TYPE scholarship_amount_type AS ENUM ('FIXED', 'PERCENTAGE', 'VARIABLE');
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-
--- ==========================================
--- 2. ALTER EXISTING TABLES (ADDITIVE ONLY)
--- ==========================================
-
--- 2a. colleges: featured discovery & brochure support
 ALTER TABLE colleges
   ADD COLUMN IF NOT EXISTS is_featured BOOLEAN NOT NULL DEFAULT FALSE,
   ADD COLUMN IF NOT EXISTS featured_rank INTEGER,
@@ -51,13 +40,12 @@ EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 ALTER TABLE college_admissions
   ADD COLUMN IF NOT EXISTS application_url TEXT;
 
--- 2d. college_gallery: optional image title alongside caption & sort_order
 ALTER TABLE college_gallery
   ADD COLUMN IF NOT EXISTS title TEXT;
 
 -- ==========================================
 -- 3. NEW TABLE: college_reviews
--- ==========================================
+-- ========================================== 
 CREATE TABLE IF NOT EXISTS college_reviews (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   college_id UUID NOT NULL REFERENCES colleges(id) ON DELETE CASCADE,

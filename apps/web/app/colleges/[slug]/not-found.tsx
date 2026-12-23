@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Building2, ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
@@ -8,8 +7,8 @@ export default function CollegeNotFound() {
     <>
       <Navbar />
       <main className="mx-auto max-w-3xl bg-white px-4 py-20 text-center sm:px-6">
-        <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-mmt-tint text-mmt-green">
-          <Building2 size={30} aria-hidden="true" />
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-mmt-gold/40 bg-mmt-tint text-sm font-extrabold text-mmt-green">
+          MMT
         </div>
         <h1 className="mt-5 text-2xl font-extrabold text-mmt-green sm:text-3xl">
           College <span className="text-mmt-black">not found</span>
@@ -22,7 +21,7 @@ export default function CollegeNotFound() {
           href="/colleges"
           className="mt-6 inline-flex items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest"
         >
-          <ArrowLeft size={15} aria-hidden="true" />
+          <span aria-hidden="true">←</span>
           Browse Colleges in Uttar Pradesh
         </Link>
       </main>

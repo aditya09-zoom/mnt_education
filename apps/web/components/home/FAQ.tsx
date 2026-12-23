@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
 import { faqs } from "../../lib/data";
 import { Button, Label } from "../ui";
 import { SplitHeading } from "../animations/SplitHeading";
@@ -42,13 +41,14 @@ export default function FAQ() {
                 >
                   <span>{f.q}</span>
                   <span
-                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition ${
+                    aria-hidden="true"
+                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold transition ${
                       isOpen
                         ? "bg-mmt-green text-white"
                         : "border border-mmt-green/20 bg-mmt-tint text-mmt-green"
                     }`}
                   >
-                    {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+                    {isOpen ? "−" : "+"}
                   </span>
                 </button>
                 <div

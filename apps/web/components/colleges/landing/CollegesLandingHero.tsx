@@ -1,13 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, BookOpen, ArrowRight, MapPin } from 'lucide-react';
 import type { CollegeFilterOptions } from '@/lib/colleges/types';
-import { ALLOWED_CITIES, ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
+import {
+  ALLOWED_CITIES,
+  ALLOWED_STATE,
+  DELHI_NCR_REGION,
+  DELHI_NCR_STATES,
+  buildCollegesUrl,
+} from '@/lib/colleges/filters';
 import { SplitHeading } from '../../animations/SplitHeading';
+import { LoadingButton } from '../../LoadingButton';
 
 export function CollegesLandingHero({
   filterOptions,
@@ -15,22 +21,39 @@ export function CollegesLandingHero({
   filterOptions: CollegeFilterOptions;
 }) {
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [q, setQ] = useState('');
   const [state, setState] = useState<string>(ALLOWED_STATE);
   const [city, setCity] = useState('');
   const [stream, setStream] = useState('');
 
+  const availableStates =
+    filterOptions.states.length > 0
+      ? filterOptions.states.map((s) => s.value)
+      : [...DELHI_NCR_STATES];
+
   const availableCities =
     filterOptions.cities.length > 0
-      ? filterOptions.cities.map((c) => c.value)
+      ? filterOptions.cities
+          .filter(
+            (c) =>
+              !state ||
+              state === DELHI_NCR_REGION ||
+              !c.state ||
+              c.state.toLowerCase() === state.toLowerCase()
+          )
+          .map((c) => c.value)
       : [...ALLOWED_CITIES];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isPending) return;
+    const isNcr = state === DELHI_NCR_REGION;
     const url = buildCollegesUrl(
       {
+        region: isNcr ? DELHI_NCR_REGION : undefined,
         q: q.trim() || undefined,
-        state: state || ALLOWED_STATE,
+        state: !isNcr && state ? state : undefined,
         city: city || undefined,
         stream: stream || undefined,
         page: 1,
@@ -38,7 +61,9 @@ export function CollegesLandingHero({
       '/colleges',
       { forceListing: true }
     );
-    router.push(url);
+    startTransition(() => {
+      router.push(url);
+    });
   };
 
   return (
@@ -47,8 +72,8 @@ export function CollegesLandingHero({
       className="border-b border-slate-200/80 bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 pt-8 text-center sm:px-6 lg:px-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-mmt-green">
-          <MapPin size={12} className="text-mmt-gold" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-mmt-green">
+          <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
           MMT Education • Uttar Pradesh Directory
         </span>
         <SplitHeading
@@ -85,22 +110,17 @@ export function CollegesLandingHero({
             className="rounded-2xl border border-slate-200/90 bg-white p-3 shadow-md sm:p-4"
           >
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
-              <div className="relative sm:col-span-2 lg:col-span-4">
+              <div className="sm:col-span-2 lg:col-span-4">
                 <label htmlFor="landing-college-search" className="sr-only">
                   Search colleges
                 </label>
-                <Search
-                  size={18}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-mmt-green"
-                  aria-hidden="true"
-                />
                 <input
                   id="landing-college-search"
                   type="search"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search by college name, course, or city..."
-                  className="w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 py-2.5 pl-10 pr-4 text-sm text-mmt-black placeholder:text-slate-400 focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-4 py-2.5 text-sm text-mmt-black placeholder:text-slate-400 focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 />
               </div>
 
@@ -111,10 +131,21 @@ export function CollegesLandingHero({
                 <select
                   id="landing-state-select"
                   value={state}
-                  onChange={(e) => setState(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+                  onChange={(e) => {
+                    setState(e.target.value);
+                    setCity('');
+                  }}
+                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 >
                   <option value={ALLOWED_STATE}>{ALLOWED_STATE}</option>
+                  <option value={DELHI_NCR_REGION}>Delhi NCR (All)</option>
+                  {availableStates
+                    .filter((s) => s !== ALLOWED_STATE)
+                    .map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
                 </select>
               </div>
 
@@ -126,7 +157,7 @@ export function CollegesLandingHero({
                   id="landing-city-select"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 >
                   <option value="">All Cities</option>
                   {availableCities.map((c) => (
@@ -137,20 +168,15 @@ export function CollegesLandingHero({
                 </select>
               </div>
 
-              <div className="relative lg:col-span-2">
+              <div className="lg:col-span-2">
                 <label htmlFor="landing-stream-select" className="sr-only">
                   Course or stream
                 </label>
-                <BookOpen
-                  size={15}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                  aria-hidden="true"
-                />
                 <select
                   id="landing-stream-select"
                   value={stream}
                   onChange={(e) => setStream(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 py-2.5 pl-9 pr-3 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 >
                   <option value="">All Streams</option>
                   {filterOptions.streams.map((s) => (
@@ -162,20 +188,38 @@ export function CollegesLandingHero({
               </div>
 
               <div className="sm:col-span-2 lg:col-span-2">
-                <button
+                <LoadingButton
                   type="submit"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-mmt-green bg-mmt-green px-4 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
+                  isLoading={isPending}
+                  loadingText="Searching..."
+                  rounded="xl"
+                  size="md"
+                  fullWidth
                 >
                   <span>Search</span>
-                  <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
-                </button>
+                  <span className="text-mmt-gold-soft" aria-hidden="true">
+                    →
+                  </span>
+                </LoadingButton>
               </div>
             </div>
           </form>
 
           {/* Quick Jump Links */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm lg:justify-start">
             <span className="font-semibold text-slate-600">Popular searches:</span>
+            <Link
+              href={buildCollegesUrl({ region: DELHI_NCR_REGION })}
+              className="rounded-full border border-mmt-green/15 bg-mmt-tint px-3 py-1 font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white"
+            >
+              Delhi NCR Colleges
+            </Link>
+            <Link
+              href={buildCollegesUrl({ state: 'Delhi' })}
+              className="rounded-full border border-mmt-green/15 bg-mmt-tint px-3 py-1 font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white"
+            >
+              Colleges in Delhi
+            </Link>
             <Link
               href={buildCollegesUrl({
                 state: ALLOWED_STATE,

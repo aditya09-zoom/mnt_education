@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
 import type { CollegeFilterOptions } from '@/lib/colleges/types';
 import { ALLOWED_CITIES, ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { SplitHeading } from '../../animations/SplitHeading';
@@ -159,7 +158,7 @@ export function TrustCredibilitySection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="text-center lg:col-span-7 lg:text-left">
             <Label>Independent Discovery Platform</Label>
             <SplitHeading
               as="h2"
@@ -167,24 +166,26 @@ export function TrustCredibilitySection({
               greenText="Make Your College Decision"
               blackText="With Confidence"
               align="left"
+              mobileCenter
               className="mt-3 text-2xl sm:text-3xl"
             />
-            <p className="mt-3.5 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mx-auto mt-3.5 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base lg:mx-0">
               MMT Education structures publicly available and officially sourced college
               details in one place to help students research institutions objectively.
             </p>
 
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <ul className="mx-auto mt-5 grid max-w-xl gap-2.5 text-left sm:grid-cols-2 lg:mx-0 lg:max-w-none">
               {trustPillars.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2 text-sm font-medium text-mmt-black"
                 >
-                  <CheckCircle2
-                    size={16}
-                    className="mt-0.5 shrink-0 text-mmt-green"
+                  <span
                     aria-hidden="true"
-                  />
+                    className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-mmt-green text-[10px] font-bold text-mmt-gold-soft"
+                  >
+                    ✓
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -242,13 +243,13 @@ export function WhyChooseSection() {
           />
         </div>
 
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {whyChooseItems.map((item) => (
             <article
               key={item.title}
-              className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md"
+              className="rounded-2xl border border-slate-200/90 bg-white p-4 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md sm:p-6 sm:text-left"
             >
-              <div className="grid h-14 w-14 place-items-center overflow-hidden rounded-2xl border border-slate-100 bg-white p-1.5 shadow-sm">
+              <div className="mx-auto grid h-12 w-12 place-items-center overflow-hidden rounded-2xl border border-slate-100 bg-white p-1.5 shadow-sm sm:mx-0 sm:h-14 sm:w-14">
                 <Image
                   src={item.iconSrc}
                   alt=""
@@ -257,8 +258,8 @@ export function WhyChooseSection() {
                   className="h-full w-full object-contain"
                 />
               </div>
-              <h3 className="mt-4 text-lg font-bold text-mmt-green">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              <h3 className="mt-3 text-sm font-bold text-mmt-green sm:mt-4 sm:text-lg">{item.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
                 {item.desc}
               </p>
             </article>
@@ -287,13 +288,13 @@ export function WhenToChooseSection() {
           />
         </div>
 
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {whenToExploreItems.map((item) => (
             <article
               key={item.title}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md"
+              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-3.5 text-center shadow-sm transition-all duration-200 last:col-span-2 hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md sm:p-5 sm:text-left sm:last:col-span-1"
             >
-              <div className="grid h-12 w-12 place-items-center overflow-hidden rounded-xl border border-slate-100 bg-white p-1 shadow-sm">
+              <div className="mx-auto grid h-11 w-11 place-items-center overflow-hidden rounded-xl border border-slate-100 bg-white p-1 shadow-sm sm:mx-0 sm:h-12 sm:w-12">
                 <Image
                   src={item.iconSrc}
                   alt=""
@@ -302,7 +303,7 @@ export function WhenToChooseSection() {
                   className="h-full w-full object-contain"
                 />
               </div>
-              <h3 className="mt-3.5 text-base font-bold text-mmt-green">{item.title}</h3>
+              <h3 className="mt-3 text-sm font-bold text-mmt-green sm:mt-3.5 sm:text-base">{item.title}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
                 {item.desc}
               </p>
@@ -332,19 +333,19 @@ export function HowItWorksSection() {
           />
         </div>
 
-        <ol className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {stepsList.map((s) => (
             <li
               key={s.step}
-              className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md"
+              className="relative rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md sm:p-6"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-mmt-gold/60 bg-mmt-green text-xs font-extrabold text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-mmt-gold/60 bg-mmt-green text-xs font-extrabold text-white sm:h-9 sm:w-9">
                 {s.step}
               </span>
-              <h3 className="mt-4 text-base font-bold text-mmt-green sm:text-lg">
+              <h3 className="mt-3 text-sm font-bold text-mmt-green sm:mt-4 sm:text-lg">
                 {s.title}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
                 {s.desc}
               </p>
             </li>
@@ -357,7 +358,7 @@ export function HowItWorksSection() {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
           >
             <span>Explore Colleges</span>
-            <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
+            <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
@@ -434,13 +435,13 @@ export function ExploreByCitySection({
                   </p>
                 </div>
 
-                <div className="mt-6">
+                <div className="mt-6 text-center sm:text-left">
                   <Link
                     href={href}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
                   >
                     <span>Explore Colleges</span>
-                    <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
+                    <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
                   </Link>
                 </div>
               </article>

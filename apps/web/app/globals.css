@@ -18,6 +18,7 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -31,6 +32,7 @@
     color: #111111;
     font-size: 1rem;
     line-height: 1.5;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -196,4 +198,65 @@
   transform: translateY(-2px);
   border-color: rgb(6 75 53 / 0.35);
   box-shadow: 0 4px 12px -2px rgb(6 59 43 / 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   MMT Button Click & Loading Micro-Animations (Dribbble-inspired)
+   -------------------------------------------------------------------------- */
+@keyframes mmt-btn-rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mmt-btn-dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 42, 150;
+    stroke-dashoffset: -16;
+  }
+  100% {
+    stroke-dasharray: 42, 150;
+    stroke-dashoffset: -58;
+  }
+}
+
+@keyframes mmt-btn-check {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mmt-spinner-svg {
+  animation: mmt-btn-rotate 1.15s linear infinite;
+}
+
+.mmt-spinner-arc {
+  stroke-dasharray: 42, 150;
+  stroke-dashoffset: 0;
+  animation: mmt-btn-dash 1.35s ease-in-out infinite;
+}
+
+.mmt-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: mmt-btn-check 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmt-spinner-svg,
+  .mmt-spinner-arc,
+  .mmt-check-path {
+    animation: none;
+  }
 }

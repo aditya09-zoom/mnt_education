@@ -29,12 +29,16 @@ export const metadata: Metadata = buildPageMetadata({
   description: HOME_DESCRIPTION,
   path: "/",
   keywords: [
+    "best college",
+    "best colleges in India",
+    "best colleges in Uttar Pradesh",
+    "best colleges in Delhi NCR",
+    "best B.Tech colleges in Noida",
+    "best colleges in Greater Noida",
+    "top MBA and law colleges Delhi NCR",
+    "compare college fees and placements",
     "MMT Education",
     "CampusGuide",
-    "best colleges in Uttar Pradesh",
-    "B.Tech colleges in Noida",
-    "colleges in Greater Noida",
-    "law colleges in Noida Greater Noida",
   ],
 });
 

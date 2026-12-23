@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { CollegeCard } from './CollegeCard';
@@ -27,7 +26,7 @@ export function RecommendedCollegesSection({
       className={className}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
           <div className="max-w-2xl">
             <Label>Uttar Pradesh Directory</Label>
             <SplitHeading
@@ -36,6 +35,7 @@ export function RecommendedCollegesSection({
               greenText={headingGreen}
               blackText={headingBlack}
               align="left"
+              mobileCenter="sm"
               className="mt-2.5 text-2xl sm:text-3xl"
             />
             <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -45,10 +45,12 @@ export function RecommendedCollegesSection({
 
           <Link
             href={viewAllHref}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green sm:self-auto"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-center rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green sm:self-auto"
           >
             <span>View All Colleges</span>
-            <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
+            <span className="text-mmt-gold-soft" aria-hidden="true">
+              →
+            </span>
           </Link>
         </div>
 

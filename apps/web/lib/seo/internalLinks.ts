@@ -1,4 +1,4 @@
-import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
+import { ALLOWED_STATE, DELHI_NCR_REGION, buildCollegesUrl } from '@/lib/colleges/filters';
 
 export interface ContextualSeoLink {
   title: string;
@@ -17,26 +17,40 @@ export function getCollegeDetailInternalLinks(params: {
   const stateLabel = params.state || ALLOWED_STATE;
   const links: ContextualSeoLink[] = [
     {
-      title: `Explore All Colleges in ${stateLabel}`,
-      description: 'Compare institutions, courses, annual fees, and verified placement packages.',
-      href: '/colleges',
-      badge: 'Parent Hub',
+      title: 'Compare Colleges Side by Side',
+      description: `Compare ${params.collegeName} with up to 3 other colleges across annual fees, placements, rankings, and facilities.`,
+      href: '/compare',
+      badge: 'Compare Tool',
+    },
+    {
+      title: 'Explore Colleges in Delhi NCR',
+      description:
+        'Compare verified institutions across Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, Faridabad, and Sonipat.',
+      href: buildCollegesUrl({ region: DELHI_NCR_REGION }),
+      badge: 'Delhi NCR Hub',
     },
   ];
 
   if (params.city) {
     links.push({
-      title: `All Colleges in ${params.city}`,
-      description: `Browse verified campuses and degree programs located in ${params.city}.`,
+      title: `Best Colleges in ${params.city}`,
+      description: `Browse verified campuses and degree programs located in ${params.city}, ${stateLabel}.`,
       href: buildCollegesUrl({ state: stateLabel, city: params.city }),
       badge: 'City Guide',
     });
+  } else {
+    links.push({
+      title: `Explore All Colleges in ${stateLabel}`,
+      description: `Browse verified colleges, courses, annual fees, and placements in ${stateLabel}.`,
+      href: stateLabel === ALLOWED_STATE ? '/colleges' : buildCollegesUrl({ state: stateLabel }),
+      badge: 'State Hub',
+    });
   }
 
-  for (const stream of params.streams.slice(0, 2)) {
+  for (const stream of params.streams.slice(0, 1)) {
     links.push({
       title: `${stream} Colleges in ${stateLabel}`,
-      description: `Compare top ${stream} colleges, entrance exams, and tuition structures.`,
+      description: `Compare top ${stream} colleges, entrance exams, and tuition structures in ${stateLabel}.`,
       href: buildCollegesUrl({ state: stateLabel, stream }),
       badge: 'Stream Silo',
     });

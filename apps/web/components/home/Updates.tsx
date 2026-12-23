@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { updates } from "../../lib/data";
 import { Button, Label, card } from "../ui";
 import { SplitHeading } from "../animations/SplitHeading";
@@ -51,8 +50,7 @@ export function Updates() {
                 {u.desc}
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-mmt-green group-hover:underline">
-                Explore Guide
-                <ArrowRight size={12} className="text-mmt-gold" aria-hidden="true" />
+                Explore Guide <span className="text-mmt-gold" aria-hidden="true">→</span>
               </span>
             </Link>
           ))}

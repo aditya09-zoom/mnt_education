@@ -3,16 +3,6 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  SlidersHorizontal,
-  X,
-  RotateCcw,
-  ArrowUpDown,
-  ChevronLeft,
-  ChevronRight,
-  SearchX,
-  AlertTriangle,
-} from 'lucide-react';
 import type {
   CollegeFilterOptions,
   CollegeFilterParams,
@@ -21,6 +11,7 @@ import type {
 } from '@/lib/colleges/types';
 import {
   ALLOWED_STATE,
+  DELHI_NCR_REGION,
   FEE_RANGE_DEFS,
   PLACEMENT_FILTER_DEFS,
   SORT_OPTIONS,
@@ -31,6 +22,8 @@ import { formatCollegeType } from '@/lib/colleges/format';
 import { CollegeCard } from './CollegeCard';
 import { CollegeCardSkeletonGrid } from './CollegeCardSkeleton';
 import { SplitHeading } from '../animations/SplitHeading';
+import { LoadingButton } from '../LoadingButton';
+import { useStudentPortal } from '../student/StudentPortalProvider';
 
 interface Props {
   params: CollegeFilterParams;
@@ -72,6 +65,7 @@ export function CollegeListingClient({
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { compareIds, maxCompare, clearCompare } = useStudentPortal();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -142,9 +136,12 @@ export function CollegeListingClient({
     ? (params.sort ?? 'featured')
     : 'featured';
 
+  const activeRegionLabel =
+    params.state ||
+    (params.region === DELHI_NCR_REGION ? 'Delhi NCR' : ALLOWED_STATE);
   const locationLabel = params.city
-    ? `${params.city}, ${params.state || ALLOWED_STATE}`
-    : params.state || ALLOWED_STATE;
+    ? `${params.city}, ${activeRegionLabel}`
+    : activeRegionLabel;
 
   const listingGreenHeading = params.stream
     ? `${params.stream} Colleges`
@@ -153,6 +150,13 @@ export function CollegeListingClient({
 
   // Build removable active filter chips
   const activeChips: Array<{ key: string; label: string; onRemove: () => void }> = [];
+  if (params.region) {
+    activeChips.push({
+      key: 'region',
+      label: 'Region: Delhi NCR',
+      onRemove: () => navigateWithParams({ region: undefined }),
+    });
+  }
   if (params.q) {
     activeChips.push({
       key: 'q',
@@ -235,59 +239,95 @@ export function CollegeListingClient({
 
   const renderFiltersContent = () => (
     <div className="space-y-1">
+      {/* Region: Delhi NCR */}
+      <FilterGroup title="Region">
+        <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50">
+          <span className="flex items-center gap-2 text-navy">
+            <input
+              type="checkbox"
+              checked={params.region === DELHI_NCR_REGION}
+              onChange={(e) =>
+                navigateWithParams({
+                  region: e.target.checked ? DELHI_NCR_REGION : undefined,
+                  city: undefined,
+                })
+              }
+              className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+            />
+            <span>Delhi NCR (Delhi, UP, Haryana)</span>
+          </span>
+        </label>
+      </FilterGroup>
+
       {/* Location: State & City */}
       {(options.states.length > 0 || options.cities.length > 0) && (
         <FilterGroup title="Location">
-          {options.states.length > 0 && (
-            <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50">
-              <span className="flex items-center gap-2 text-navy">
-                <input
-                  type="checkbox"
-                  checked={params.state === ALLOWED_STATE}
-                  onChange={(e) =>
-                    navigateWithParams({
-                      state: e.target.checked ? ALLOWED_STATE : undefined,
-                    })
-                  }
-                  className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
-                />
-                <span>{ALLOWED_STATE}</span>
-              </span>
-              <span className="text-xs text-slate-400">
-                {options.states[0]?.count ?? 0}
-              </span>
-            </label>
-          )}
-
-          {options.cities.map((c) => {
-            const active = params.city?.toLowerCase() === c.value.toLowerCase();
+          {options.states.map((st) => {
+            const stateActive =
+              params.state?.toLowerCase() === st.value.toLowerCase();
             return (
               <label
-                key={c.value}
+                key={st.value}
                 className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50"
               >
                 <span className="flex items-center gap-2 text-navy">
                   <input
                     type="radio"
-                    name="city-filter"
-                    checked={active}
+                    name="state-filter"
+                    checked={stateActive}
                     onChange={() =>
                       navigateWithParams({
-                        city: active ? undefined : c.value,
-                        state: ALLOWED_STATE,
+                        state: stateActive ? undefined : st.value,
+                        city: undefined,
                       })
                     }
                     onClick={() => {
-                      if (active) navigateWithParams({ city: undefined });
+                      if (stateActive) {
+                        navigateWithParams({ state: undefined, city: undefined });
+                      }
                     }}
                     className="h-4 w-4 border-slate-300 text-brand focus:ring-brand"
                   />
-                  <span>{c.label}</span>
+                  <span>{st.label}</span>
                 </span>
-                <span className="text-xs text-slate-400">{c.count}</span>
+                <span className="text-xs text-slate-400">{st.count}</span>
               </label>
             );
           })}
+
+          {options.cities.length > 0 && (
+            <div className="mt-2 border-t border-slate-100 pt-2">
+              {options.cities.map((c) => {
+                const active = params.city?.toLowerCase() === c.value.toLowerCase();
+                return (
+                  <label
+                    key={c.value}
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50"
+                  >
+                    <span className="flex items-center gap-2 text-navy">
+                      <input
+                        type="radio"
+                        name="city-filter"
+                        checked={active}
+                        onChange={() =>
+                          navigateWithParams({
+                            city: active ? undefined : c.value,
+                            state: c.state || params.state,
+                          })
+                        }
+                        onClick={() => {
+                          if (active) navigateWithParams({ city: undefined });
+                        }}
+                        className="h-4 w-4 border-slate-300 text-brand focus:ring-brand"
+                      />
+                      <span>{c.label}</span>
+                    </span>
+                    <span className="text-xs text-slate-400">{c.count}</span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
         </FilterGroup>
       )}
 
@@ -507,16 +547,17 @@ export function CollegeListingClient({
       className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"
     >
       {/* Section Heading */}
-      <div className="mb-6 border-b border-slate-200 pb-5">
+      <div className="mb-6 border-b border-slate-200 pb-5 text-center sm:text-left">
         <SplitHeading
           as="h2"
           id="best-colleges-heading"
           greenText={listingGreenHeading}
           blackText={listingBlackHeading}
           align="left"
+          mobileCenter="sm"
           className="text-2xl sm:text-3xl"
         />
-        <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mx-auto mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-slate-600 sm:mx-0 sm:text-base">
           {params.stream
             ? `Browse verified ${params.stream.toLowerCase()} institutions across ${locationLabel}, compare degree specializations and tuition fees, and open detailed college profiles.`
             : `Explore verified colleges across ${locationLabel} and filter by city, stream, course, ownership, accreditation, and annual fees.`}
@@ -532,9 +573,8 @@ export function CollegeListingClient({
             onClick={() => setDrawerOpen(true)}
             aria-expanded={drawerOpen}
             aria-controls="mobile-filter-drawer"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-navy hover:border-brand hover:text-brand lg:hidden"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-navy hover:border-brand hover:text-brand lg:hidden"
           >
-            <SlidersHorizontal size={16} aria-hidden="true" />
             Filters
             {activeFilterCount > 0 && (
               <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">
@@ -561,10 +601,9 @@ export function CollegeListingClient({
         <div className="flex items-center gap-2">
           <label
             htmlFor="college-sort-select"
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 sm:text-sm"
+            className="text-xs font-semibold text-slate-600 sm:text-sm"
           >
-            <ArrowUpDown size={14} className="text-brand" aria-hidden="true" />
-            <span>Sort by:</span>
+            Sort by:
           </label>
           <select
             id="college-sort-select"
@@ -572,7 +611,7 @@ export function CollegeListingClient({
             onChange={(e) =>
               navigateWithParams({ sort: e.target.value as CollegeSortOption })
             }
-            className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-semibold text-navy focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15 sm:text-sm"
+            className="min-h-[44px] rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-semibold text-navy focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15 sm:text-sm"
           >
             {availableSortOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -600,7 +639,7 @@ export function CollegeListingClient({
               className="inline-flex items-center gap-1.5 rounded-full border border-brand/25 bg-tint px-3 py-1 text-xs font-semibold text-brand transition hover:bg-brand hover:text-white"
             >
               <span>{chip.label}</span>
-              <X size={13} aria-hidden="true" />
+              <span aria-hidden="true">×</span>
             </button>
           ))}
           <button
@@ -608,7 +647,6 @@ export function CollegeListingClient({
             onClick={clearAllFilters}
             className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-navy"
           >
-            <RotateCcw size={12} aria-hidden="true" />
             Clear All Filters
           </button>
         </div>
@@ -623,10 +661,7 @@ export function CollegeListingClient({
         >
           <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-navy">
-                <SlidersHorizontal size={15} className="text-brand" aria-hidden="true" />
-                Filters
-              </h3>
+              <h3 className="text-sm font-bold text-navy">Filters</h3>
               {activeFilterCount > 0 && (
                 <button
                   type="button"
@@ -648,33 +683,31 @@ export function CollegeListingClient({
               role="alert"
               className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center"
             >
-              <AlertTriangle
-                size={28}
-                className="mx-auto text-red-600"
-                aria-hidden="true"
-              />
-              <h3 className="mt-3 text-base font-bold text-navy">
+              <h3 className="text-base font-bold text-navy">
                 Unable to load colleges
               </h3>
               <p className="mt-1 text-sm text-slate-600">{error}</p>
-              <button
+              <LoadingButton
                 type="button"
-                onClick={() => router.refresh()}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-mmt-green px-4 py-2 text-sm font-semibold text-white hover:bg-mmt-forest"
+                isLoading={isPending}
+                loadingText="Retrying..."
+                rounded="xl"
+                size="sm"
+                className="mt-4"
+                onClick={() => {
+                  startTransition(() => {
+                    router.refresh();
+                  });
+                }}
               >
                 Try Again
-              </button>
+              </LoadingButton>
             </div>
           ) : isPending ? (
             <CollegeCardSkeletonGrid count={6} />
           ) : items.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-              <SearchX
-                size={36}
-                className="mx-auto text-slate-400"
-                aria-hidden="true"
-              />
-              <h3 className="mt-3 text-lg font-bold text-navy">
+              <h3 className="text-lg font-bold text-navy">
                 No colleges match your filters
               </h3>
               <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-600">
@@ -682,18 +715,52 @@ export function CollegeListingClient({
                 see all available colleges in Uttar Pradesh.
               </p>
               {activeFilterCount > 0 && (
-                <button
+                <LoadingButton
                   type="button"
+                  isLoading={isPending}
+                  loadingText="Resetting..."
+                  rounded="xl"
+                  size="md"
+                  className="mt-5"
                   onClick={clearAllFilters}
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-mmt-forest"
                 >
-                  <RotateCcw size={15} aria-hidden="true" />
                   Clear All Filters
-                </button>
+                </LoadingButton>
               )}
             </div>
           ) : (
             <>
+              {compareIds.length > 0 && (
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-mmt-gold/50 bg-mmt-tint/60 px-4 py-3 shadow-sm">
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="inline-flex h-6 items-center rounded-full bg-mmt-green px-2.5 text-xs font-bold text-white">
+                      {compareIds.length}/{maxCompare}
+                    </span>
+                    <span className="font-semibold text-mmt-black">
+                      {compareIds.length === 1
+                        ? '1 college selected for comparison'
+                        : `${compareIds.length} colleges selected for comparison`}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void clearCompare()}
+                      className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-white hover:text-mmt-black"
+                    >
+                      Clear
+                    </button>
+                    <Link
+                      href="/compare"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-mmt-green px-4 py-2 text-xs font-bold text-white transition hover:bg-mmt-forest"
+                    >
+                      <span>Compare Colleges</span>
+                      <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              )}
+
               <div className="grid gap-5 md:grid-cols-2">
                 {items.map((college) => (
                   <CollegeCard key={college.id} college={college} />
@@ -727,7 +794,7 @@ export function CollegeListingClient({
                           : 'border-slate-200 text-navy hover:border-brand hover:text-brand'
                       }`}
                     >
-                      <ChevronLeft size={15} aria-hidden="true" />
+                      <span aria-hidden="true">←</span>
                       Prev
                     </Link>
 
@@ -767,7 +834,7 @@ export function CollegeListingClient({
                       }`}
                     >
                       Next
-                      <ChevronRight size={15} aria-hidden="true" />
+                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </nav>
@@ -798,10 +865,7 @@ export function CollegeListingClient({
           className="flex h-[100svh] w-[min(22rem,86vw)] flex-col bg-white shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
-            <h3 className="flex items-center gap-2 text-base font-bold text-navy">
-              <SlidersHorizontal size={16} className="text-brand" aria-hidden="true" />
-              Filter Colleges
-            </h3>
+            <h3 className="text-base font-bold text-navy">Filter Colleges</h3>
             <button
               type="button"
               autoFocus
@@ -810,9 +874,9 @@ export function CollegeListingClient({
                 setDrawerOpen(false);
                 triggerRef.current?.focus();
               }}
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-navy"
+              className="rounded-lg px-2.5 py-1 text-lg font-semibold text-slate-500 hover:bg-slate-100 hover:text-navy"
             >
-              <X size={20} />
+              ×
             </button>
           </div>
 

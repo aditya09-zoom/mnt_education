@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 export function Label({
   children,
@@ -60,14 +59,15 @@ export function Button({
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${variantClass}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${variantClass}`}
     >
       <span>{children}</span>
-      <ArrowRight
-        size={14}
+      <span
         aria-hidden="true"
         className={resolved === "primary" ? "text-mmt-gold-soft" : ""}
-      />
+      >
+        →
+      </span>
     </Link>
   );
 }

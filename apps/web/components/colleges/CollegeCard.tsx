@@ -1,18 +1,7 @@
 import Link from 'next/link';
-import {
-  MapPin,
-  Building2,
-  Award,
-  BookOpen,
-  IndianRupee,
-  Briefcase,
-  Star,
-  ArrowRight,
-  ExternalLink,
-  Download,
-} from 'lucide-react';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { formatCollegeType, formatFeeAmount, formatPackageINR } from '@/lib/colleges/format';
+import { CompareToggleButton, WishlistButton } from './CollegeCardActions';
 
 export function CollegeCard({ college }: { college: CollegeListItem }) {
   const locationText = college.location
@@ -64,39 +53,49 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
               className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"
             />
           ) : (
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-slate-200 bg-mmt-tint text-mmt-green">
-              <Building2 size={24} aria-hidden="true" />
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-slate-200 bg-mmt-tint text-xs font-extrabold text-mmt-green">
+              {college.name.slice(0, 2).toUpperCase()}
             </div>
           )}
 
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="text-base font-bold leading-snug text-mmt-green sm:text-lg">
-                <Link
-                  href={`/colleges/${college.slug}`}
-                  className="hover:text-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
-                >
-                  {college.name}
-                </Link>
-              </h3>
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-bold leading-snug text-mmt-green sm:text-lg">
+                  <Link
+                    href={`/colleges/${college.slug}`}
+                    className="hover:text-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
+                  >
+                    {college.name}
+                  </Link>
+                </h3>
 
-              {hasVerifiedRating && (
-                <span
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-2.5 py-0.5 text-xs font-bold text-mmt-black"
-                  aria-label={`Rated ${college.rating.average_rating?.toFixed(1)} out of 5 from ${college.rating.review_count} verified reviews`}
-                >
-                  <Star size={12} className="fill-mmt-gold text-mmt-gold" aria-hidden="true" />
-                  {college.rating.average_rating?.toFixed(1)}
-                  <span className="font-normal text-slate-600">
-                    ({college.rating.review_count})
+                {hasVerifiedRating && (
+                  <span
+                    className="mt-1 inline-flex shrink-0 items-center gap-1 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-2.5 py-0.5 text-xs font-bold text-mmt-black"
+                    aria-label={`Rated ${college.rating.average_rating?.toFixed(1)} out of 5 from ${college.rating.review_count} verified reviews`}
+                  >
+                    <span className="text-mmt-gold" aria-hidden="true">
+                      ★
+                    </span>
+                    {college.rating.average_rating?.toFixed(1)}
+                    <span className="font-normal text-slate-600">
+                      ({college.rating.review_count})
+                    </span>
                   </span>
-                </span>
-              )}
+                )}
+              </div>
+
+              <WishlistButton
+                collegeId={college.id}
+                collegeName={college.name}
+                variant="icon"
+              />
             </div>
 
             {locationText && (
-              <p className="mt-1 flex items-center gap-1 text-xs text-slate-600 sm:text-sm">
-                <MapPin size={13} className="shrink-0 text-mmt-gold" aria-hidden="true" />
+              <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600 sm:text-sm">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-mmt-gold" aria-hidden="true" />
                 <span className="truncate">{locationText}</span>
               </p>
             )}
@@ -114,8 +113,8 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
             {formatCollegeType(college.college_type)}
           </span>
           {college.accreditation && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-mmt-neutral px-2 py-0.5 text-xs font-medium text-mmt-black">
-              <Award size={12} className="text-mmt-gold" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-mmt-neutral px-2 py-0.5 text-xs font-medium text-mmt-black">
+              <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
               {college.accreditation}
             </span>
           )}
@@ -129,9 +128,8 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
         {/* Available Courses */}
         {visibleCourses.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              <BookOpen size={13} className="text-mmt-green" aria-hidden="true" />
-              <span>Courses Offered</span>
+            <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Courses Offered
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {visibleCourses.map((c) => (
@@ -161,8 +159,7 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
           >
             {startingFeeText && (
               <div>
-                <dt className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                  <IndianRupee size={11} className="text-mmt-green" aria-hidden="true" />
+                <dt className="text-[11px] font-medium text-slate-500">
                   Starting Annual Fee
                 </dt>
                 <dd className="mt-0.5 text-sm font-bold text-mmt-black">
@@ -173,8 +170,7 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
             )}
             {avgPkgText && (
               <div>
-                <dt className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                  <Briefcase size={11} className="text-mmt-green" aria-hidden="true" />
+                <dt className="text-[11px] font-medium text-slate-500">
                   Avg. Package
                   {college.latest_placement?.placement_year
                     ? ` (${college.latest_placement.placement_year})`
@@ -193,8 +189,16 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
             className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-mmt-green bg-mmt-green px-4 py-2 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
           >
             <span>View College Details</span>
-            <ArrowRight size={15} className="text-mmt-gold-soft" aria-hidden="true" />
+            <span className="text-mmt-gold-soft" aria-hidden="true">
+              →
+            </span>
           </Link>
+
+          <CompareToggleButton
+            collegeId={college.id}
+            collegeName={college.name}
+            variant="card"
+          />
 
           {college.brochure_url && (
             <a
@@ -204,7 +208,6 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
               className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-mmt-green/35 bg-white px-3 py-2 text-xs font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-tint/50"
               aria-label={`Download brochure for ${college.name}`}
             >
-              <Download size={14} aria-hidden="true" />
               Brochure
             </a>
           )}
@@ -217,8 +220,7 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
               className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-mmt-gold/50 bg-mmt-neutral px-3 py-2 text-xs font-semibold text-mmt-green transition hover:bg-mmt-green hover:text-white"
               aria-label={`Apply to ${college.name}`}
             >
-              Apply
-              <ExternalLink size={12} aria-hidden="true" />
+              Apply <span aria-hidden="true">↗</span>
             </a>
           )}
         </div>

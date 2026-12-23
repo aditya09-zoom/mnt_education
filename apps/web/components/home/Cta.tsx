@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
 import { Button, Label } from "../ui";
 import { SplitHeading } from "../animations/SplitHeading";
 
@@ -17,8 +16,8 @@ export default function Cta() {
             aria-hidden="true"
           />
           <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="flex justify-start">
+            <div className="text-center lg:col-span-6 lg:text-left">
+              <div className="flex justify-center lg:justify-start">
                 <Label tone="gold">Start Your College Search</Label>
               </div>
               <SplitHeading
@@ -27,32 +26,32 @@ export default function Cta() {
                 greenText="Confused About Which"
                 blackText="College To Pick?"
                 align="left"
+                mobileCenter
                 className="mt-3 text-2xl leading-tight sm:text-3xl lg:text-4xl"
               />
-              <p className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mx-auto mt-4 max-w-xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base lg:mx-0">
                 Explore top colleges in Uttar Pradesh &amp; Delhi NCR, compare verified
                 courses, annual tuition fees, entrance criteria, and placement outcomes
                 in one place.
               </p>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-mmt-black sm:text-sm">
+              <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-mmt-black sm:text-sm lg:justify-start">
                 {[
                   "Verified Campus Data",
                   "City & Fee Filters",
                   "Direct Application Info",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-1.5">
-                    <span className="grid h-4 w-4 place-items-center rounded-full bg-mmt-green text-white">
-                      <Check
-                        size={10}
-                        className="text-mmt-gold-soft"
-                        aria-hidden="true"
-                      />
+                    <span
+                      aria-hidden="true"
+                      className="grid h-4 w-4 place-items-center rounded-full bg-mmt-green text-[10px] font-bold text-mmt-gold-soft"
+                    >
+                      ✓
                     </span>
                     {item}
                   </li>
                 ))}
               </ul>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <Button href="/free-counselling">Book Free Counselling</Button>
                 <Button href="/colleges?state=Uttar%20Pradesh" variant="secondary">
                   Browse Colleges

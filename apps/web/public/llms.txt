@@ -1,47 +1,79 @@
 # MMT Education (CampusGuide)
 
-> Independent college discovery, comparison, and student admission counselling platform covering verified universities and institutes in Noida and Greater Noida, Uttar Pradesh & Delhi NCR.
+> Independent college discovery, comparison, and student admission counselling platform covering 33 verified public and private universities and institutes across Delhi NCR and Uttar Pradesh (New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, Faridabad, and Sonipat).
 
-- Official Website: http://localhost:3000/
+- Official Website: https://web-phi-ashen-42.vercel.app/
 - Industry: Higher Education Discovery & Admission Guidance
-- Geographic Focus: Noida & Greater Noida (Gautam Budh Nagar), Uttar Pradesh, India
-- Primary Audience: Prospective undergraduate and postgraduate students (Engineering/B.Tech, Law) and parents
+- Geographic Focus: Delhi NCR & Uttar Pradesh (New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, Faridabad, Sonipat), India
+- Primary Audience: Prospective undergraduate and postgraduate students (Engineering/B.Tech, Management/MBA/PGDM/BBA, Law, Liberal Arts, IT/Computer Applications) and parents
 
 ## Core Navigation & Discovery Hubs
-- [Home](http://localhost:3000/): Overview of top streams, entrance exams, shortlisting workflow, student stories, and FAQs.
-- [Uttar Pradesh College Directory](http://localhost:3000/colleges): Landing hub and searchable directory of published colleges across Noida and Greater Noida.
-- [B.Tech & Engineering Colleges in Uttar Pradesh](http://localhost:3000/colleges?state=Uttar%20Pradesh&stream=Engineering): Compare 12 published Engineering institutions in Noida & Greater Noida.
-- [Law Colleges in Uttar Pradesh](http://localhost:3000/colleges?state=Uttar%20Pradesh&stream=Law): Compare 5 published BCI-recognized Law institutions in Noida & Greater Noida.
-- [Colleges in Noida](http://localhost:3000/colleges?state=Uttar%20Pradesh&city=Noida): Filter verified campuses in Noida.
-- [Colleges in Greater Noida](http://localhost:3000/colleges?state=Uttar%20Pradesh&city=Greater%20Noida): Filter verified campuses in Greater Noida.
-- [Free Admission Counselling](http://localhost:3000/free-counselling): Authenticated 1-on-1 admission guidance booking for shortlisted colleges.
+- [Home](https://web-phi-ashen-42.vercel.app/): Platform overview, streams, entrance exams, student stories, and FAQs.
+- [Uttar Pradesh College Directory](https://web-phi-ashen-42.vercel.app/colleges): Landing hub and searchable directory of colleges across Noida, Greater Noida, and Ghaziabad.
+- [Delhi NCR College Directory](https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr): Browse all 33 verified institutions across Delhi, Haryana NCR, and UP NCR.
+- [Compare Colleges Side by Side](https://web-phi-ashen-42.vercel.app/compare): Compare up to 4 colleges across fees, placements, rankings, accreditations, and facilities.
+- [Engineering & B.Tech Colleges in Delhi NCR](https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr&stream=Engineering): Compare leading B.Tech institutions across Delhi NCR.
+- [Engineering & B.Tech Colleges in Uttar Pradesh](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&stream=Engineering): Compare B.Tech colleges in Noida, Greater Noida, and Ghaziabad.
+- [Management & MBA Colleges in Delhi NCR](https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr&stream=Management): Compare premier MBA, PGDM, and BBA institutes.
+- [Law Colleges in Uttar Pradesh](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&stream=Law): Compare BCI-recognized Law schools in Noida & Greater Noida.
+- [Colleges in Delhi](https://web-phi-ashen-42.vercel.app/colleges?state=Delhi): Verified universities located in New Delhi & Dwarka.
+- [Colleges in Haryana NCR](https://web-phi-ashen-42.vercel.app/colleges?state=Haryana): Verified universities in Gurugram, Faridabad, and Sonipat.
+- [Colleges in Noida](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Noida): Verified campuses located in Noida.
+- [Colleges in Greater Noida](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Greater%20Noida): Verified campuses located in Greater Noida.
+- [Colleges in Ghaziabad](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Ghaziabad): Verified campuses located in Ghaziabad.
+- [Free Admission Counselling](https://web-phi-ashen-42.vercel.app/free-counselling): Authenticated 1-on-1 admission guidance booking for shortlisted colleges.
+- [Education Blog](https://web-phi-ashen-42.vercel.app/blog): Student guides covering college selection, admissions, fees vs placements, and post-12th courses.
 
-## Published Engineering Colleges (Noida & Greater Noida)
-- [Jaypee Institute of Information Technology (JIIT), Noida](http://localhost:3000/colleges/jaypee-institute-of-information-technology-noida)
-- [Amity University, Noida](http://localhost:3000/colleges/amity-university-noida)
-- [JSS Academy of Technical Education, Noida](http://localhost:3000/colleges/jss-academy-of-technical-education-noida)
-- [JSS University, Noida](http://localhost:3000/colleges/jss-university-noida)
-- [Mahatma Gandhi Mission's College of Engineering and Technology, Noida](http://localhost:3000/colleges/mgm-college-of-engineering-and-technology-noida)
-- [Maharishi University of Information Technology, Noida](http://localhost:3000/colleges/maharishi-university-of-information-technology-noida)
-- [PW Institute of Innovation, Noida](http://localhost:3000/colleges/pw-institute-of-innovation-noida)
-- [GLA University, Noida Campus (Greater Noida)](http://localhost:3000/colleges/gla-university-noida-greater-noida)
-- [Global Institute of Information Technology, Greater Noida](http://localhost:3000/colleges/global-institute-of-information-technology-greater-noida)
-- [NIU Campus – powered by Sunstone, Greater Noida](http://localhost:3000/colleges/niu-campus-powered-by-sunstone-greater-noida)
-- [Priyadarshini College of Computer Sciences, Greater Noida](http://localhost:3000/colleges/priyadarshini-college-of-computer-sciences-greater-noida)
-- [Sarvottam Institute of Technology and Management, Greater Noida](http://localhost:3000/colleges/sarvottam-institute-of-technology-and-management-greater-noida)
+## Published Institutions in Delhi (9)
+- [Indian Institute of Technology Delhi (IIT Delhi)](https://web-phi-ashen-42.vercel.app/colleges/iit-delhi)
+- [Delhi Technological University (DTU)](https://web-phi-ashen-42.vercel.app/colleges/delhi-technological-university-delhi)
+- [Netaji Subhas University of Technology (NSUT), Dwarka](https://web-phi-ashen-42.vercel.app/colleges/netaji-subhas-university-of-technology-dwarka)
+- [Indraprastha Institute of Information Technology, Delhi (IIIT-Delhi)](https://web-phi-ashen-42.vercel.app/colleges/iiit-delhi)
+- [National Institute of Technology Delhi (NIT Delhi)](https://web-phi-ashen-42.vercel.app/colleges/nit-delhi)
+- [Jamia Millia Islamia, New Delhi](https://web-phi-ashen-42.vercel.app/colleges/jamia-millia-islamia-new-delhi)
+- [National Law University, Delhi (NLU Delhi)](https://web-phi-ashen-42.vercel.app/colleges/national-law-university-delhi)
+- [Guru Gobind Singh Indraprastha University (GGSIPU), Dwarka](https://web-phi-ashen-42.vercel.app/colleges/ggsipu-dwarka-new-delhi)
+- [Indian Institute of Foreign Trade (IIFT Delhi)](https://web-phi-ashen-42.vercel.app/colleges/iift-delhi)
 
-## Published Law Colleges (Noida & Greater Noida)
-- [Lloyd Law College, Greater Noida](http://localhost:3000/colleges/lloyd-law-college-greater-noida)
-- [Amity Law School, Amity University, Noida](http://localhost:3000/colleges/amity-law-school-amity-university-noida)
-- [School of Law, Bennett University, Greater Noida](http://localhost:3000/colleges/school-of-law-bennett-university-greater-noida)
-- [School of Law, Galgotias University, Greater Noida](http://localhost:3000/colleges/school-of-law-galgotias-university-greater-noida)
-- [School of Law and Legal Affairs, Noida International University, Greater Noida](http://localhost:3000/colleges/school-of-law-and-legal-affairs-noida-international-university-greater-noida)
+## Published Institutions in Haryana NCR (5)
+- [Management Development Institute (MDI Gurgaon)](https://web-phi-ashen-42.vercel.app/colleges/mdi-gurgaon)
+- [The NorthCap University (NCU Gurugram)](https://web-phi-ashen-42.vercel.app/colleges/the-northcap-university-gurugram)
+- [Ashoka University, Sonipat](https://web-phi-ashen-42.vercel.app/colleges/ashoka-university-sonipat)
+- [O.P. Jindal Global University (JGU), Sonipat](https://web-phi-ashen-42.vercel.app/colleges/op-jindal-global-university-sonipat)
+- [J.C. Bose University of Science and Technology, YMCA Faridabad](https://web-phi-ashen-42.vercel.app/colleges/jc-bose-university-ymca-faridabad)
+
+## Published Institutions in Uttar Pradesh NCR (19)
+### Ghaziabad
+- [Institute of Management Technology (IMT Ghaziabad)](https://web-phi-ashen-42.vercel.app/colleges/imt-ghaziabad)
+- [KIET Group of Institutions (KIET University), Ghaziabad](https://web-phi-ashen-42.vercel.app/colleges/kiet-group-of-institutions-ghaziabad)
+
+### Noida
+- [Jaypee Institute of Information Technology (JIIT), Noida](https://web-phi-ashen-42.vercel.app/colleges/jaypee-institute-of-information-technology-noida)
+- [Amity University, Noida](https://web-phi-ashen-42.vercel.app/colleges/amity-university-noida)
+- [Amity Law School, Amity University, Noida](https://web-phi-ashen-42.vercel.app/colleges/amity-law-school-amity-university-noida)
+- [JSS Academy of Technical Education, Noida](https://web-phi-ashen-42.vercel.app/colleges/jss-academy-of-technical-education-noida)
+- [JSS University, Noida](https://web-phi-ashen-42.vercel.app/colleges/jss-university-noida)
+- [Mahatma Gandhi Mission's College of Engineering and Technology, Noida](https://web-phi-ashen-42.vercel.app/colleges/mgm-college-of-engineering-and-technology-noida)
+- [Maharishi University of Information Technology, Noida](https://web-phi-ashen-42.vercel.app/colleges/maharishi-university-of-information-technology-noida)
+- [PW Institute of Innovation, Noida](https://web-phi-ashen-42.vercel.app/colleges/pw-institute-of-innovation-noida)
+
+### Greater Noida
+- [GLA University, Noida Campus (Greater Noida)](https://web-phi-ashen-42.vercel.app/colleges/gla-university-noida-greater-noida)
+- [Global Institute of Information Technology, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/global-institute-of-information-technology-greater-noida)
+- [NIU Campus – powered by Sunstone, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/niu-campus-powered-by-sunstone-greater-noida)
+- [Priyadarshini College of Computer Sciences, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/priyadarshini-college-of-computer-sciences-greater-noida)
+- [Sarvottam Institute of Technology and Management, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/sarvottam-institute-of-technology-and-management-greater-noida)
+- [Lloyd Law College, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/lloyd-law-college-greater-noida)
+- [School of Law, Bennett University, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/school-of-law-bennett-university-greater-noida)
+- [School of Law, Galgotias University, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/school-of-law-galgotias-university-greater-noida)
+- [School of Law and Legal Affairs, Noida International University, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/school-of-law-and-legal-affairs-noida-international-university-greater-noida)
 
 ## Extended Reference & Governance
-- [Full Markdown Directory (`llms-full.txt`)](http://localhost:3000/llms-full.txt)
-- [XML Sitemap](http://localhost:3000/sitemap.xml)
-- [Privacy Policy](http://localhost:3000/privacy)
-- [Terms of Use](http://localhost:3000/terms)
+- [Full Markdown Directory (`llms-full.txt`)](https://web-phi-ashen-42.vercel.app/llms-full.txt)
+- [XML Sitemap](https://web-phi-ashen-42.vercel.app/sitemap.xml)
+- [Terms & Conditions](https://web-phi-ashen-42.vercel.app/terms-and-conditions)
+- [Privacy Policy](https://web-phi-ashen-42.vercel.app/privacy-policy)
+- [Grievance Redressal](https://web-phi-ashen-42.vercel.app/grievance-redressal)
 
 ## Content Accuracy Note
-All institution attributes (courses, fees, eligibility, placements, approvals, campus photos) are sourced from verified public institutional records and dynamically served from the MMT Education database. Unavailable figures are omitted rather than estimated.
+All institution attributes (courses, fees, eligibility, placements, approvals, campus photos) are sourced from verified public institutional records and dynamically served from the MMT Education database. Unavailable figures are marked as Not Available rather than estimated.

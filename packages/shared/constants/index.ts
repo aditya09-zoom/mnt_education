@@ -48,6 +48,7 @@ export const DELHI_NCR_CITIES = [
   'Greater Noida',
   'Faridabad',
   'Ghaziabad',
+  'Sonipat',
 ] as const;
 
 export const REVIEW_STATUSES = ['PENDING', 'APPROVED', 'REJECTED'] as const;

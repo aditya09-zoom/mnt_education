@@ -3,20 +3,9 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  CheckCircle2,
-  ClipboardCheck,
-  Compass,
-  CalendarClock,
-  LogOut,
-  Loader2,
-  AlertCircle,
-  ShieldCheck,
-  UserCheck,
-  ArrowRight,
-} from "lucide-react";
 import { createClient, isSupabaseBrowserConfigured } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/seo/analytics";
+import { LoadingButton } from "@/components/LoadingButton";
 
 export interface CounsellingCollegeOption {
   id: string;
@@ -65,21 +54,18 @@ const roadmapSteps = [
     title: "Profile & Stream Assessment",
     description:
       "We evaluate your academic background, entrance exam scores, and career goals to match you with the right stream and institutions.",
-    icon: Compass,
   },
   {
     step: "02",
     title: "Admission & Document Readiness",
     description:
       "Get clear guidance on cutoffs, eligibility criteria, verification documents, and application forms across shortlisted colleges.",
-    icon: ClipboardCheck,
   },
   {
     step: "03",
     title: "Deadlines & Fee Finalization",
     description:
       "Stay ahead of counselling rounds, fee schedules, and scholarship criteria so you never miss an important admission milestone.",
-    icon: CalendarClock,
   },
 ];
 
@@ -111,6 +97,7 @@ export default function FreeCounsellingClient({
   const [submitError, setSubmitError] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [justConfirmed, setJustConfirmed] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [enquiries, setEnquiries] = useState<CounsellingEnquiryItem[]>(initialEnquiries);
 
@@ -120,6 +107,7 @@ export default function FreeCounsellingClient({
   );
 
   async function handleLogout() {
+    if (isLoggingOut) return;
     setIsLoggingOut(true);
     try {
       if (isSupabaseBrowserConfigured()) {
@@ -149,8 +137,10 @@ export default function FreeCounsellingClient({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (isSubmitting) return;
     setSubmitError("");
     setSubmitSuccess("");
+    setJustConfirmed(false);
 
     const errors = validate();
     setFieldErrors(errors);
@@ -195,9 +185,11 @@ export default function FreeCounsellingClient({
         college_selected: Boolean(selectedCollege?.id),
       });
       setMessage("");
+      setJustConfirmed(true);
       setSubmitSuccess(
         "Your free counselling request has been submitted! An education advisor will reach out shortly."
       );
+      setTimeout(() => setJustConfirmed(false), 3000);
     } catch {
       setSubmitError("Network error while submitting your request. Please try again.");
     } finally {
@@ -226,24 +218,22 @@ export default function FreeCounsellingClient({
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-mmt-neutral px-3.5 py-2 text-xs text-slate-700">
-              <UserCheck size={15} className="shrink-0 text-mmt-green" aria-hidden="true" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-mmt-green" aria-hidden="true" />
               <span className="max-w-[210px] truncate font-medium">
                 {user.fullName || user.email}
               </span>
             </div>
-            <button
+            <LoadingButton
               type="button"
               onClick={handleLogout}
-              disabled={isLoggingOut}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-mmt-green/30 bg-white px-4 py-2 text-xs font-semibold text-mmt-green transition hover:border-mmt-green hover:bg-mmt-tint/50 disabled:opacity-60"
+              isLoading={isLoggingOut}
+              loadingText="Logging out..."
+              variant="secondary"
+              rounded="full"
+              size="sm"
             >
-              {isLoggingOut ? (
-                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-              ) : (
-                <LogOut size={14} aria-hidden="true" />
-              )}
-              <span>Log Out</span>
-            </button>
+              Log Out
+            </LoadingButton>
           </div>
         </div>
 
@@ -265,22 +255,18 @@ export default function FreeCounsellingClient({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Form Card */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_36px_-14px_rgba(6,75,53,0.12)] sm:p-8 lg:col-span-7">
-            <div className="mb-6 flex items-center justify-between gap-2">
-              <div>
-                <h2 className="text-xl font-bold text-mmt-black">Counselling Request Form</h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  Signed in as <span className="font-medium text-slate-700">{user.email}</span>
-                </p>
-              </div>
-              <ShieldCheck size={22} className="hidden shrink-0 text-mmt-green sm:block" aria-hidden="true" />
+            <div className="mb-6">
+              <h2 className="text-xl font-bold text-mmt-black">Counselling Request Form</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Signed in as <span className="font-medium text-slate-700">{user.email}</span>
+              </p>
             </div>
 
             {submitError && (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+                className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
               >
-                <AlertCircle size={17} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
                 <span>{submitError}</span>
               </div>
             )}
@@ -290,7 +276,7 @@ export default function FreeCounsellingClient({
                 role="status"
                 className="mb-5 flex items-start gap-2.5 rounded-xl border border-mmt-green/25 bg-mmt-tint/50 px-4 py-3 text-sm font-medium text-mmt-forest"
               >
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-mmt-green" aria-hidden="true" />
+                <span aria-hidden="true" className="font-bold text-mmt-green">✓</span>
                 <span>{submitSuccess}</span>
               </div>
             )}
@@ -430,23 +416,19 @@ export default function FreeCounsellingClient({
                 />
               </div>
 
-              <button
+              <LoadingButton
                 type="submit"
-                disabled={isSubmitting}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:border-mmt-gold/70 hover:bg-mmt-forest disabled:cursor-not-allowed disabled:opacity-65"
+                isLoading={isSubmitting}
+                isSuccess={justConfirmed}
+                loadingText="Submitting Request..."
+                successText="Session Confirmed"
+                rounded="full"
+                size="lg"
+                fullWidth
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 size={17} className="animate-spin" aria-hidden="true" />
-                    <span>Submitting Request...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Confirm Free Counselling Session</span>
-                    <ArrowRight size={16} className="text-mmt-gold-soft" aria-hidden="true" />
-                  </>
-                )}
-              </button>
+                <span>Confirm Free Counselling Session</span>
+                <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
+              </LoadingButton>
             </form>
           </div>
 
@@ -456,28 +438,20 @@ export default function FreeCounsellingClient({
               <h2 className="text-lg font-bold text-mmt-black">How Our Free Counselling Works</h2>
               <div className="mt-2 h-0.5 w-12 rounded-full bg-mmt-gold" aria-hidden="true" />
               <div className="mt-5 space-y-4">
-                {roadmapSteps.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.step}
-                      className="flex gap-3.5 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm"
-                    >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-mmt-tint text-mmt-green">
-                        <Icon size={18} aria-hidden="true" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-mmt-gold">
-                            Step {item.step}
-                          </span>
-                        </div>
-                        <h3 className="text-sm font-bold text-mmt-black">{item.title}</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.description}</p>
-                      </div>
+                {roadmapSteps.map((item) => (
+                  <div
+                    key={item.step}
+                    className="flex gap-3.5 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-mmt-tint text-xs font-extrabold text-mmt-green">
+                      {item.step}
                     </div>
-                  );
-                })}
+                    <div>
+                      <h3 className="text-sm font-bold text-mmt-black">{item.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.description}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 

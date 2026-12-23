@@ -3,6 +3,45 @@ import type { CollegeFilterParams, CollegeSortOption } from './types';
 export const ALLOWED_STATE = 'Uttar Pradesh' as const;
 export const ALLOWED_CITIES = ['Greater Noida', 'Noida'] as const;
 
+export const DELHI_NCR_REGION = 'delhi-ncr' as const;
+export const DELHI_NCR_STATES = ['Delhi', 'Uttar Pradesh', 'Haryana'] as const;
+
+export const DELHI_NCR_CITIES_BY_STATE: Record<string, readonly string[]> = {
+  Delhi: ['New Delhi', 'Delhi', 'Dwarka', 'Rohini', 'South Delhi', 'North Delhi'],
+  'Uttar Pradesh': ['Noida', 'Greater Noida', 'Ghaziabad'],
+  Haryana: ['Gurugram', 'Faridabad', 'Sonipat'],
+};
+
+export const DELHI_NCR_CITIES = [
+  'New Delhi',
+  'Delhi',
+  'Noida',
+  'Greater Noida',
+  'Ghaziabad',
+  'Gurugram',
+  'Faridabad',
+  'Sonipat',
+  'Dwarka',
+  'Rohini',
+  'South Delhi',
+  'North Delhi',
+] as const;
+
+export function isDelhiNcrLocation(
+  state?: string | null,
+  city?: string | null
+): boolean {
+  const s = (state ?? '').trim().toLowerCase();
+  const c = (city ?? '').trim().toLowerCase();
+  if (!s || !c) return false;
+  for (const [ncrState, ncrCities] of Object.entries(DELHI_NCR_CITIES_BY_STATE)) {
+    if (ncrState.toLowerCase() === s) {
+      return ncrCities.some((allowed) => allowed.toLowerCase() === c);
+    }
+  }
+  return false;
+}
+
 export const FEE_RANGE_DEFS = [
   { value: 'under-1l', label: 'Under ₹1 Lakh / yr', min: 0, max: 100000 },
   { value: '1l-2l', label: '₹1 Lakh – ₹2 Lakh / yr', min: 100000, max: 200000 },
@@ -45,6 +84,9 @@ function getAll(val: string | string[] | undefined): string[] {
 export function parseCollegeSearchParams(
   raw: Record<string, string | string[] | undefined>
 ): CollegeFilterParams {
+  const regionRaw = getFirst(raw.region).trim().toLowerCase();
+  const region =
+    regionRaw === 'delhi-ncr' || regionRaw === 'ncr' ? DELHI_NCR_REGION : undefined;
   const q = getFirst(raw.q).trim();
   const stateRaw = getFirst(raw.state).trim();
   const cityRaw = getFirst(raw.city).trim();
@@ -60,20 +102,19 @@ export function parseCollegeSearchParams(
   const pageNum = Number(getFirst(raw.page) || 1);
   const page = Number.isFinite(pageNum) && pageNum >= 1 ? Math.floor(pageNum) : 1;
 
-  // Preserve explicit state/city query parameters while keeping initial UP defaults
-  const state = stateRaw
-    ? stateRaw.toLowerCase() === ALLOWED_STATE.toLowerCase()
-      ? ALLOWED_STATE
-      : stateRaw
+  const matchedState = stateRaw
+    ? DELHI_NCR_STATES.find((s) => s.toLowerCase() === stateRaw.toLowerCase()) ??
+      stateRaw
     : undefined;
   const matchedCity = cityRaw
-    ? ALLOWED_CITIES.find((c) => c.toLowerCase() === cityRaw.toLowerCase()) ??
+    ? DELHI_NCR_CITIES.find((c) => c.toLowerCase() === cityRaw.toLowerCase()) ??
       cityRaw
     : undefined;
 
   return {
+    region,
     q: q || undefined,
-    state,
+    state: matchedState,
     city: matchedCity,
     type: type.length > 0 ? type : undefined,
     stream: stream || undefined,
@@ -89,6 +130,7 @@ export function parseCollegeSearchParams(
 }
 
 const LISTING_QUERY_KEYS = [
+  'region',
   'q',
   'state',
   'city',
@@ -120,6 +162,7 @@ export function buildCollegesUrl(
   options?: { forceListing?: boolean }
 ): string {
   const sp = new URLSearchParams();
+  if (params.region) sp.set('region', params.region);
   if (params.q) sp.set('q', params.q);
   if (params.state) sp.set('state', params.state);
   if (params.city) sp.set('city', params.city);
@@ -143,6 +186,7 @@ export function buildCollegesUrl(
 
 export function countActiveFilters(params: CollegeFilterParams): number {
   let count = 0;
+  if (params.region) count++;
   if (params.q) count++;
   if (params.state) count++;
   if (params.city) count++;

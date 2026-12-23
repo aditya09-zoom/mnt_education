@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Logo } from '@/components/Navbar';
 
 interface AuthShellProps {
@@ -39,7 +38,7 @@ export function AuthShell({
             href="/"
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-tint/50 sm:text-sm"
           >
-            <ArrowLeft size={14} aria-hidden="true" />
+            <span aria-hidden="true">←</span>
             <span>Back to Home</span>
           </Link>
         </div>
@@ -62,8 +61,8 @@ export function AuthShell({
           {/* Subtle Desktop Education Info Column */}
           <aside className="hidden lg:col-span-5 lg:block">
             <div className="rounded-3xl border border-mmt-green/15 bg-white p-7 shadow-sm">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-mmt-gold/45 bg-mmt-neutral px-3 py-1 text-xs font-bold uppercase tracking-wider text-mmt-green">
-                <ShieldCheck size={13} className="text-mmt-gold" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/45 bg-mmt-neutral px-3 py-1 text-xs font-bold uppercase tracking-wider text-mmt-green">
+                <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
                 {badgeText}
               </span>
 
@@ -90,12 +89,8 @@ export function AuthShell({
                     key={item}
                     className="flex items-start gap-2.5 text-sm font-medium text-mmt-black"
                   >
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mmt-green text-white">
-                      <CheckCircle2
-                        size={12}
-                        className="text-mmt-gold-soft"
-                        aria-hidden="true"
-                      />
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mmt-green text-[11px] font-bold text-mmt-gold-soft" aria-hidden="true">
+                      ✓
                     </span>
                     <span>{item}</span>
                   </li>
@@ -110,11 +105,11 @@ export function AuthShell({
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <p>© 2026 MMT Education • CampusGuide Student Portal</p>
           <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-mmt-green hover:underline">
+            <Link href="/privacy-policy" className="hover:text-mmt-green hover:underline">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-mmt-green hover:underline">
-              Terms of Use
+            <Link href="/terms-and-conditions" className="hover:text-mmt-green hover:underline">
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>

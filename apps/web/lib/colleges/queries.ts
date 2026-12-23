@@ -5,8 +5,12 @@ import type { CollegeType, StudyMode } from '@shared/types/database';
 import {
   ALLOWED_CITIES,
   ALLOWED_STATE,
+  DELHI_NCR_CITIES,
+  DELHI_NCR_CITIES_BY_STATE,
+  DELHI_NCR_STATES,
   FEE_RANGE_DEFS,
   PLACEMENT_FILTER_DEFS,
+  isDelhiNcrLocation,
 } from './filters';
 import { formatCollegeType, isValidHttpUrl } from './format';
 import type {
@@ -39,10 +43,13 @@ function intersectSets(sets: Set<string>[]): string[] | null {
   return result;
 }
 
-function resolveLocalCollegeLogo(rawLogo: unknown): string | null {
-  if (typeof rawLogo !== 'string') return null;
-  const trimmed = rawLogo.trim();
-  if (!trimmed.startsWith('/colleges/logos/')) return null;
+function resolveLocalAssetPath(
+  rawUrl: unknown,
+  allowedPrefixes: readonly string[]
+): string | null {
+  if (typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim();
+  if (!allowedPrefixes.some((p) => trimmed.startsWith(p))) return null;
 
   const cleanPath = trimmed.split('?')[0].split('#')[0];
   const relPath = cleanPath.replace(/^\/+/, '');
@@ -53,6 +60,20 @@ function resolveLocalCollegeLogo(rawLogo: unknown): string | null {
     return cleanPath;
   }
   return null;
+}
+
+function resolveLocalCollegeLogo(rawLogo: unknown): string | null {
+  return resolveLocalAssetPath(rawLogo, ['/colleges/logos/', '/images/colleges/logos/']);
+}
+
+function resolveCampusCoverUrl(rawCover: unknown): string | null {
+  if (typeof rawCover !== 'string') return null;
+  const trimmed = rawCover.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('/')) {
+    return resolveLocalAssetPath(trimmed, ['/images/colleges/campuses/', '/colleges/']);
+  }
+  return isValidHttpUrl(trimmed) ? trimmed : null;
 }
 
 function sanitizeIlike(val: string): string {
@@ -235,7 +256,7 @@ function mapCollegeRowToListItem(
     slug: String(row.slug ?? ''),
     code: row.code ? String(row.code) : null,
     logo_url: resolveLocalCollegeLogo(row.logo_url),
-    cover_image_url: row.cover_image_url ? String(row.cover_image_url) : null,
+    cover_image_url: resolveCampusCoverUrl(row.cover_image_url),
     college_type: row.college_type as CollegeType,
     category: row.category ? String(row.category) : null,
     established_year:
@@ -301,7 +322,10 @@ async function fetchRatingStatsMap(
 /**
  * Fetches dynamic, non-empty filter options grounded strictly in published Supabase records.
  */
-export async function getCollegeFilterOptions(): Promise<CollegeFilterOptions> {
+export async function getCollegeFilterOptions(scope?: {
+  region?: 'delhi-ncr';
+  state?: string;
+}): Promise<CollegeFilterOptions> {
   const empty: CollegeFilterOptions = {
     states: [],
     cities: [],
@@ -331,14 +355,12 @@ export async function getCollegeFilterOptions(): Promise<CollegeFilterOptions> {
       `
       )
       .eq('status', 'PUBLISHED')
-      .is('deleted_at', null)
-      .ilike('college_locations.state', ALLOWED_STATE)
-      .in('college_locations.city', [...ALLOWED_CITIES]);
+      .is('deleted_at', null);
 
     if (error || !data) return empty;
 
     const stateCounts = new Map<string, number>();
-    const cityCounts = new Map<string, number>();
+    const cityCounts = new Map<string, { count: number; state: string }>();
     const typeCounts = new Map<string, number>();
     const streamCounts = new Map<string, number>();
     const courseMap = new Map<
@@ -352,15 +374,31 @@ export async function getCollegeFilterOptions(): Promise<CollegeFilterOptions> {
 
     for (const row of data as Array<Record<string, unknown>>) {
       const collegeId = String(row.id);
-      if (row.is_featured) featuredCount++;
-
       const loc = normalizeLocation(row.college_locations);
+      if (scope?.region === 'delhi-ncr' && !isDelhiNcrLocation(loc?.state, loc?.city)) {
+        continue;
+      }
+
       if (loc?.state) {
         stateCounts.set(loc.state, (stateCounts.get(loc.state) ?? 0) + 1);
       }
-      if (loc?.city) {
-        cityCounts.set(loc.city, (cityCounts.get(loc.city) ?? 0) + 1);
+
+      // When a state filter is active, scope city list to that state; still track all states above
+      const matchesStateScope =
+        !scope?.state ||
+        (loc?.state && loc.state.toLowerCase() === scope.state.toLowerCase());
+
+      if (loc?.city && matchesStateScope) {
+        const prev = cityCounts.get(loc.city);
+        cityCounts.set(loc.city, {
+          count: (prev?.count ?? 0) + 1,
+          state: loc.state || prev?.state || '',
+        });
       }
+
+      if (!matchesStateScope) continue;
+
+      if (row.is_featured) featuredCount++;
 
       const cType = String(row.college_type ?? '');
       if (cType) {
@@ -456,16 +494,21 @@ export async function getCollegeFilterOptions(): Promise<CollegeFilterOptions> {
     }
 
     return {
-      states: [...stateCounts.entries()].map(([value, count]) => ({
-        value,
-        label: value,
-        count,
-      })),
-      cities: ALLOWED_CITIES.filter((c) => (cityCounts.get(c) ?? 0) > 0).map((c) => ({
-        value: c,
-        label: c,
-        count: cityCounts.get(c) ?? 0,
-      })),
+      states: [...stateCounts.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([value, count]) => ({
+          value,
+          label: value,
+          count,
+        })),
+      cities: [...cityCounts.entries()]
+        .sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]))
+        .map(([value, info]) => ({
+          value,
+          label: value,
+          count: info.count,
+          state: info.state,
+        })),
       collegeTypes: [...typeCounts.entries()]
         .sort((a, b) => b[1] - a[1])
         .map(([value, count]) => ({
@@ -672,16 +715,29 @@ export async function queryColleges(
         .eq('status', 'PUBLISHED')
         .is('deleted_at', null);
 
-      if (params.state) {
-        query = query.ilike('college_locations.state', params.state);
-      } else if (!params.city) {
-        query = query.ilike('college_locations.state', ALLOWED_STATE);
-      }
+      if (params.region === 'delhi-ncr') {
+        if (params.state) {
+          query = query.ilike('college_locations.state', params.state);
+        } else {
+          query = query.in('college_locations.state', [...DELHI_NCR_STATES]);
+        }
 
-      if (params.city) {
-        query = query.ilike('college_locations.city', params.city);
-      } else if (!params.state || params.state === ALLOWED_STATE) {
-        query = query.in('college_locations.city', [...ALLOWED_CITIES]);
+        if (params.city) {
+          query = query.ilike('college_locations.city', params.city);
+        } else if (params.state && DELHI_NCR_CITIES_BY_STATE[params.state]) {
+          query = query.in('college_locations.city', [
+            ...DELHI_NCR_CITIES_BY_STATE[params.state],
+          ]);
+        } else {
+          query = query.in('college_locations.city', [...DELHI_NCR_CITIES]);
+        }
+      } else {
+        if (params.state) {
+          query = query.ilike('college_locations.state', params.state);
+        }
+        if (params.city) {
+          query = query.ilike('college_locations.city', params.city);
+        }
       }
 
       if (params.type && params.type.length > 0) {
@@ -915,6 +971,8 @@ export async function getTopCollegesByCity(
 export async function getRecommendedColleges(options?: {
   excludeCollegeId?: string;
   preferredStreams?: string[];
+  preferredState?: string | null;
+  preferredCity?: string | null;
   limit?: number;
 }): Promise<CollegeListItem[]> {
   if (!isSupabaseServerConfigured()) return [];
@@ -923,6 +981,8 @@ export async function getRecommendedColleges(options?: {
   const preferredSet = new Set(
     (options?.preferredStreams ?? []).map((s) => s.trim().toLowerCase()).filter(Boolean)
   );
+  const prefState = options?.preferredState?.trim().toLowerCase() || '';
+  const prefCity = options?.preferredCity?.trim().toLowerCase() || '';
 
   try {
     const supabase = createPublicSupabaseClient();
@@ -930,15 +990,20 @@ export async function getRecommendedColleges(options?: {
       .from('colleges')
       .select(LIST_SELECT)
       .eq('status', 'PUBLISHED')
-      .is('deleted_at', null)
-      .ilike('college_locations.state', ALLOWED_STATE)
-      .in('college_locations.city', [...ALLOWED_CITIES]);
+      .is('deleted_at', null);
+
+    if (!prefState && !prefCity) {
+      query = query
+        .ilike('college_locations.state', ALLOWED_STATE)
+        .in('college_locations.city', [...ALLOWED_CITIES]);
+    }
 
     if (options?.excludeCollegeId) {
       query = query.neq('id', options.excludeCollegeId);
     }
 
-    const fetchLimit = preferredSet.size > 0 ? Math.max(limit * 3, 24) : limit;
+    const fetchLimit =
+      preferredSet.size > 0 || prefState || prefCity ? Math.max(limit * 4, 28) : limit;
     const { data, error } = await query
       .order('is_featured', { ascending: false })
       .order('featured_rank', { ascending: true, nullsFirst: false })
@@ -951,12 +1016,16 @@ export async function getRecommendedColleges(options?: {
     const ratingMap = await fetchRatingStatsMap(rows.map((r) => String(r.id)));
     const mapped = rows.map((r) => mapCollegeRowToListItem(r, ratingMap));
 
-    if (preferredSet.size > 0) {
+    if (preferredSet.size > 0 || prefState || prefCity) {
       mapped.sort((a, b) => {
-        const aMatch = a.courses.some((c) => preferredSet.has(c.stream.toLowerCase())) ? 1 : 0;
-        const bMatch = b.courses.some((c) => preferredSet.has(c.stream.toLowerCase())) ? 1 : 0;
-        if (bMatch !== aMatch) return bMatch - aMatch;
-        return 0;
+        const score = (item: CollegeListItem) => {
+          let s = 0;
+          if (prefCity && item.location?.city?.toLowerCase() === prefCity) s += 3;
+          if (prefState && item.location?.state?.toLowerCase() === prefState) s += 2;
+          if (item.courses.some((c) => preferredSet.has(c.stream.toLowerCase()))) s += 1;
+          return s;
+        };
+        return score(b) - score(a);
       });
     }
 
@@ -1141,7 +1210,7 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       slug: String(college.slug),
       code: college.code ?? null,
       logo_url: resolveLocalCollegeLogo(college.logo_url),
-      cover_image_url: college.cover_image_url ?? null,
+      cover_image_url: resolveCampusCoverUrl(college.cover_image_url),
       college_type: college.college_type,
       category: college.category ?? null,
       established_year: college.established_year ?? null,
@@ -1220,6 +1289,280 @@ export async function getPublishedCollegeSlugsForSitemap(): Promise<
         slug: String(row.slug),
         updated_at: row.updated_at ? String(row.updated_at) : null,
       }));
+  } catch {
+    return [];
+  }
+}
+
+export interface CollegePickerOption {
+  id: string;
+  name: string;
+  slug: string;
+  city: string | null;
+  state: string | null;
+  college_type: CollegeType;
+}
+
+/**
+ * Fetches published college items by ID for Wishlist and saved lists, preserving order.
+ */
+export async function getCollegesForWishlist(ids: string[]): Promise<CollegeListItem[]> {
+  const cleanIds = Array.from(new Set(ids.filter(Boolean)));
+  if (cleanIds.length === 0 || !isSupabaseServerConfigured()) return [];
+
+  try {
+    const supabase = createPublicSupabaseClient();
+    const { data, error } = await supabase
+      .from('colleges')
+      .select(LIST_SELECT)
+      .eq('status', 'PUBLISHED')
+      .is('deleted_at', null)
+      .in('id', cleanIds);
+
+    if (error || !data) return [];
+
+    const rows = data as Array<Record<string, unknown>>;
+    const ratingMap = await fetchRatingStatsMap(rows.map((r) => String(r.id)));
+    const byId = new Map<string, CollegeListItem>();
+
+    for (const row of rows) {
+      const mapped = mapCollegeRowToListItem(row, ratingMap);
+      byId.set(mapped.id, mapped);
+    }
+
+    return cleanIds
+      .map((id) => byId.get(id))
+      .filter((item): item is CollegeListItem => Boolean(item));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Fetches up to 4 published colleges with full comparison details, preserving ID order.
+ */
+export async function getCollegesForComparison(ids: string[]): Promise<CollegeDetail[]> {
+  const cleanIds = Array.from(new Set(ids.filter(Boolean))).slice(0, 4);
+  if (cleanIds.length === 0 || !isSupabaseServerConfigured()) return [];
+
+  try {
+    const supabase = createPublicSupabaseClient();
+    const { data: collegeRows, error } = await supabase
+      .from('colleges')
+      .select('*')
+      .eq('status', 'PUBLISHED')
+      .is('deleted_at', null)
+      .in('id', cleanIds);
+
+    if (error || !collegeRows || collegeRows.length === 0) return [];
+
+    const foundIds = collegeRows.map((c) => String(c.id));
+
+    const [
+      locRes,
+      coursesRes,
+      feesRes,
+      admissionsRes,
+      placementsRes,
+      rankingsRes,
+      facilitiesRes,
+      ratingMap,
+    ] = await Promise.all([
+      supabase.from('college_locations').select('*').in('college_id', foundIds),
+      supabase
+        .from('college_courses')
+        .select('*, courses (id, name, slug, stream, level, degree, duration, status, deleted_at)')
+        .in('college_id', foundIds),
+      supabase.from('college_fees').select('*').in('college_id', foundIds),
+      supabase
+        .from('college_admissions')
+        .select('*')
+        .in('college_id', foundIds)
+        .eq('status', 'PUBLISHED')
+        .order('academic_year', { ascending: false }),
+      supabase
+        .from('college_placements')
+        .select('*')
+        .in('college_id', foundIds)
+        .order('placement_year', { ascending: false }),
+      supabase
+        .from('college_rankings')
+        .select('*')
+        .in('college_id', foundIds)
+        .order('ranking_year', { ascending: false }),
+      supabase
+        .from('college_facilities')
+        .select('*')
+        .in('college_id', foundIds)
+        .eq('is_available', true)
+        .order('name', { ascending: true }),
+      fetchRatingStatsMap(foundIds),
+    ]);
+
+    const groupByCollege = (rows: Array<Record<string, unknown>> | null | undefined) => {
+      const grouped = new Map<string, Array<Record<string, unknown>>>();
+      for (const row of rows ?? []) {
+        const cid = String(row.college_id ?? '');
+        if (!cid) continue;
+        const list = grouped.get(cid) ?? [];
+        list.push(row);
+        grouped.set(cid, list);
+      }
+      return grouped;
+    };
+
+    const locByCollege = new Map<string, Record<string, unknown>>();
+    for (const row of (locRes.data ?? []) as Array<Record<string, unknown>>) {
+      const cid = String(row.college_id ?? '');
+      if (cid && !locByCollege.has(cid)) locByCollege.set(cid, row);
+    }
+
+    const coursesByCollege = groupByCollege(coursesRes.data as Array<Record<string, unknown>>);
+    const feesByCollege = groupByCollege(feesRes.data as Array<Record<string, unknown>>);
+    const admissionsByCollege = groupByCollege(admissionsRes.data as Array<Record<string, unknown>>);
+    const placementsByCollege = groupByCollege(placementsRes.data as Array<Record<string, unknown>>);
+    const rankingsByCollege = groupByCollege(rankingsRes.data as Array<Record<string, unknown>>);
+    const facilitiesByCollege = groupByCollege(facilitiesRes.data as Array<Record<string, unknown>>);
+
+    const detailById = new Map<string, CollegeDetail>();
+
+    for (const college of collegeRows as Array<Record<string, unknown>>) {
+      const cid = String(college.id);
+      const location = normalizeLocation(locByCollege.get(cid) ?? null);
+      const { courses, startingAnnualFee, highestAnnualFee, feeCurrency, generalFees } =
+        mapCoursesAndFees(coursesByCollege.get(cid) ?? [], feesByCollege.get(cid) ?? []);
+
+      const admissions: CollegeAdmissionSummary[] = (admissionsByCollege.get(cid) ?? []).map(
+        (a) => ({
+          id: String(a.id),
+          academic_year: a.academic_year ? String(a.academic_year) : null,
+          notification_title: a.notification_title ? String(a.notification_title) : null,
+          admission_process: a.admission_process ? String(a.admission_process) : null,
+          eligibility_criteria: a.eligibility_criteria ? String(a.eligibility_criteria) : null,
+          entrance_exams: Array.isArray(a.entrance_exams)
+            ? a.entrance_exams.map(String).filter(Boolean)
+            : [],
+          application_start_date: a.application_start_date ? String(a.application_start_date) : null,
+          application_end_date: a.application_end_date ? String(a.application_end_date) : null,
+          application_url: isValidHttpUrl(a.application_url ? String(a.application_url) : null)
+            ? String(a.application_url)
+            : null,
+          counselling_details: a.counselling_details ? String(a.counselling_details) : null,
+          required_documents: a.required_documents ? String(a.required_documents) : null,
+        })
+      );
+
+      const placements = mapPlacements(placementsByCollege.get(cid) ?? []);
+      const rankings = mapRankings(rankingsByCollege.get(cid) ?? []);
+      const facilities: CollegeFacilitySummary[] = (facilitiesByCollege.get(cid) ?? []).map(
+        (f) => ({
+          id: String(f.id),
+          name: String(f.name),
+          is_available: Boolean(f.is_available),
+          description: f.description ? String(f.description) : null,
+        })
+      );
+
+      const rating = ratingMap.get(cid) ?? { average_rating: null, review_count: 0 };
+      const firstAppUrl =
+        admissions.map((a) => a.application_url).find((u) => isValidHttpUrl(u)) ?? null;
+
+      detailById.set(cid, {
+        id: cid,
+        name: String(college.name ?? ''),
+        slug: String(college.slug ?? ''),
+        code: college.code ? String(college.code) : null,
+        logo_url: resolveLocalCollegeLogo(college.logo_url),
+        cover_image_url: resolveCampusCoverUrl(college.cover_image_url),
+        college_type: college.college_type as CollegeType,
+        category: college.category ? String(college.category) : null,
+        established_year:
+          college.established_year != null ? Number(college.established_year) : null,
+        official_website: isValidHttpUrl(
+          college.official_website ? String(college.official_website) : null
+        )
+          ? String(college.official_website)
+          : null,
+        contact_email: college.contact_email ? String(college.contact_email) : null,
+        contact_phone: college.contact_phone ? String(college.contact_phone) : null,
+        affiliated_university: college.affiliated_university
+          ? String(college.affiliated_university)
+          : null,
+        accreditation: college.accreditation ? String(college.accreditation) : null,
+        is_featured: Boolean(college.is_featured),
+        featured_rank:
+          college.featured_rank != null ? Number(college.featured_rank) : null,
+        brochure_url: isValidHttpUrl(
+          college.brochure_url ? String(college.brochure_url) : null
+        )
+          ? String(college.brochure_url)
+          : null,
+        short_description: college.short_description ? String(college.short_description) : null,
+        full_description: college.full_description ? String(college.full_description) : null,
+        about_college: college.about_college ? String(college.about_college) : null,
+        key_highlights: college.key_highlights ? String(college.key_highlights) : null,
+        mission: college.mission ? String(college.mission) : null,
+        vision: college.vision ? String(college.vision) : null,
+        location,
+        courses,
+        starting_annual_fee: startingAnnualFee,
+        highest_annual_fee: highestAnnualFee,
+        fee_currency: feeCurrency,
+        general_fees: generalFees,
+        latest_placement: placements[0] ?? null,
+        latest_ranking: rankings[0] ?? null,
+        rating,
+        application_url: firstAppUrl,
+        admissions,
+        placements,
+        rankings,
+        facilities,
+        gallery: [],
+        reviews: [],
+        faqs: [],
+        seo: null,
+      });
+    }
+
+    return cleanIds
+      .map((id) => detailById.get(id))
+      .filter((item): item is CollegeDetail => Boolean(item));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Lightweight list of published colleges for the comparison college picker.
+ */
+export async function getPublishedCollegePickerOptions(): Promise<CollegePickerOption[]> {
+  if (!isSupabaseServerConfigured()) return [];
+
+  try {
+    const supabase = createPublicSupabaseClient();
+    const { data, error } = await supabase
+      .from('colleges')
+      .select('id, name, slug, college_type, college_locations(city, state)')
+      .eq('status', 'PUBLISHED')
+      .is('deleted_at', null)
+      .order('name', { ascending: true });
+
+    if (error || !data) return [];
+
+    return (data as Array<Record<string, unknown>>).map((row) => {
+      const locRaw = Array.isArray(row.college_locations)
+        ? row.college_locations[0]
+        : row.college_locations;
+      const loc = locRaw && typeof locRaw === 'object' ? (locRaw as Record<string, unknown>) : null;
+      return {
+        id: String(row.id),
+        name: String(row.name ?? ''),
+        slug: String(row.slug ?? ''),
+        city: loc?.city ? String(loc.city) : null,
+        state: loc?.state ? String(loc.state) : null,
+        college_type: row.college_type as CollegeType,
+      };
+    });
   } catch {
     return [];
   }
