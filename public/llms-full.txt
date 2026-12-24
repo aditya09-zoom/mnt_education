@@ -1,0 +1,226 @@
+# MMT Education (CampusGuide) — Complete Public Directory Reference
+
+## 1. Platform Overview
+**MMT Education** (also branded **CampusGuide**) is an educational discovery, comparison, and admission-guidance web application covering **89 published institutions** across **19+ Indian states and union territories**, including flagship Pan-India **Management Colleges (MBA/PGDM, BBA/BMS/IPM, Executive MBA)** alongside Delhi NCR & Uttar Pradesh **Engineering, Medical, Law, and Liberal Arts** institutions.
+
+Official Production URL: https://web-phi-ashen-42.vercel.app/
+
+Students and parents use MMT Education to:
+- Search and filter published institutions by state, region (`Delhi NCR`), city, academic stream, course, ownership type (`GOVERNMENT`, `PRIVATE`, `DEEMED`), annual tuition bracket, accreditation, and placement metrics.
+- Compare up to 4 colleges side by side on `/compare` across fees, placement packages, accreditations, rankings, entrance exams, and facilities.
+- Inspect dedicated institutional profiles covering Overview, Courses & Fees, Admissions, Placements, Rankings & Accreditations, Campus Facilities, Gallery, FAQs, and approved Student Reviews.
+- Save shortlisted institutions to their personal Wishlist (`/profile/wishlist`) and book authenticated 1-on-1 Free Admission Counselling (`/free-counselling`).
+
+---
+
+## 2. Website Navigation & Page Directory
+
+| Page | Canonical URL | Purpose |
+|---|---|---|
+| Home | https://web-phi-ashen-42.vercel.app/ | Platform overview, streams, entrance exams (JEE Main, NEET, CUET, CAT, CLAT, UPTAC), admission steps, and FAQs. |
+| Uttar Pradesh Directory Hub | https://web-phi-ashen-42.vercel.app/colleges | Pillar hub for exploring colleges across Uttar Pradesh with live catalog counts and FAQs. |
+| Delhi NCR College Directory | https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr | Regional discovery listing across New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, Faridabad, and Sonipat. |
+| Compare Colleges Tool | https://web-phi-ashen-42.vercel.app/compare | Side-by-side matrix comparing up to 4 colleges on fees, packages, courses, rankings, and facilities. |
+| Engineering / B.Tech Colleges in Delhi NCR | https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr&stream=Engineering | Filterable Engineering listing across IIT Delhi, DTU, NSUT, IIIT-D, NIT Delhi, JIIT, JSS, KIET & more. |
+| Engineering / B.Tech Colleges in UP | https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&stream=Engineering | Filterable Engineering listing in Noida, Greater Noida, and Ghaziabad. |
+| Management Colleges (Pan-India) | https://web-phi-ashen-42.vercel.app/management-colleges | Pan-India directory of MBA/PGDM, BBA/BMS/IPM, and Executive MBA colleges across 19 states. |
+| MBA & PGDM Colleges (India) | https://web-phi-ashen-42.vercel.app/mba-colleges | Filterable MBA & PGDM colleges accepting CAT, XAT, GMAT, NMAT, SNAP, and CMAT. |
+| BBA, BMS & IPM Colleges (India) | https://web-phi-ashen-42.vercel.app/bba-colleges | Undergraduate BBA, BMS, BBA FIA, and 5-year Integrated IPM colleges accepting CUET, IPMAT, JIPMAT, NPAT & SET. |
+| Executive MBA Colleges (India) | https://web-phi-ashen-42.vercel.app/executive-mba-colleges | 1-year residential & weekend Executive MBA (PGPX, EPGP, MBAEx, PGPMAX, GMP) with work experience filters. |
+| Management / MBA Colleges in Delhi NCR | https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr&stream=Management | Compare FMS Delhi, MDI Gurgaon, IIFT Delhi, IMT Ghaziabad, IMI New Delhi & SSCBS Delhi. |
+| Law Colleges in UP & NCR | https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&stream=Law | Filterable Law directory offering B.A. LL.B., B.B.A. LL.B., LL.B., and LL.M. |
+| Delhi Colleges | https://web-phi-ashen-42.vercel.app/colleges?state=Delhi | Verified public & central universities located in Delhi / New Delhi. |
+| Haryana NCR Colleges | https://web-phi-ashen-42.vercel.app/colleges?state=Haryana | Verified universities located in Gurugram, Faridabad, and Sonipat. |
+| Noida Colleges | https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Noida | City-specific college discovery for Noida. |
+| Greater Noida Colleges | https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Greater%20Noida | City-specific college discovery for Greater Noida. |
+| Ghaziabad Colleges | https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Ghaziabad | City-specific college discovery for Ghaziabad. |
+| Medical / MBBS Colleges in Delhi NCR | https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr&stream=Medical | Compare Govt & Private MBBS/MD/MS colleges across Delhi, Greater Noida, Ghaziabad, Gurugram & Faridabad. |
+| Medical / MBBS Colleges in UP | https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&stream=Medical | Compare KGMU, Dr. RMLIMS, SGPGIMS, GIMS, Sharda SMSR, NIIMS & more across UP. |
+| Lucknow Medical Colleges | https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Lucknow&stream=Medical | Browse verified government & private medical colleges in Lucknow. |
+| Education Blog | https://web-phi-ashen-42.vercel.app/blog | Student admission guides, fees vs placement comparisons, and career planning articles. |
+| Free Admission Counselling | https://web-phi-ashen-42.vercel.app/free-counselling | Authenticated student portal for 1-on-1 counselling booking. |
+| Terms & Conditions | https://web-phi-ashen-42.vercel.app/terms-and-conditions | Website usage rules, eligibility, disclaimers, and Indian governing law terms. |
+| Privacy Policy | https://web-phi-ashen-42.vercel.app/privacy-policy | Data collection, authentication cookies, analytics, and RLS protections. |
+| Grievance Redressal | https://web-phi-ashen-42.vercel.app/grievance-redressal | Structured complaint, data deletion, and factual correction portal. |
+
+---
+
+## 3. Verified Published Colleges (89 Institutions: 34 Pan-India Management + 33 Engineering/Law/NCR + 22 Medical)
+
+### A. Delhi Institutions (9)
+1. **Indian Institute of Technology Delhi (IIT Delhi)** — New Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/iit-delhi
+2. **Delhi Technological University (DTU)** — Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/delhi-technological-university-delhi
+3. **Netaji Subhas University of Technology (NSUT)** — Dwarka, New Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/netaji-subhas-university-of-technology-dwarka
+4. **Indraprastha Institute of Information Technology, Delhi (IIIT-Delhi)** — New Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/iiit-delhi
+5. **National Institute of Technology Delhi (NIT Delhi)** — New Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/nit-delhi
+6. **Jamia Millia Islamia** — New Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/jamia-millia-islamia-new-delhi
+7. **National Law University, Delhi (NLU Delhi)** — New Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/national-law-university-delhi
+8. **Guru Gobind Singh Indraprastha University (GGSIPU)** — Dwarka, New Delhi, Delhi (`GOVERNMENT`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/ggsipu-dwarka-new-delhi
+9. **Indian Institute of Foreign Trade (IIFT Delhi)** — New Delhi, Delhi (`DEEMED`)
+   - URL: https://web-phi-ashen-42.vercel.app/colleges/iift-delhi
+
+### B. Haryana NCR Institutions (5)
+10. **Management Development Institute (MDI Gurgaon)** — Gurugram, Haryana (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/mdi-gurgaon
+11. **The NorthCap University (NCU Gurugram)** — Gurugram, Haryana (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/the-northcap-university-gurugram
+12. **Ashoka University** — Sonipat, Haryana (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/ashoka-university-sonipat
+13. **O.P. Jindal Global University (JGU)** — Sonipat, Haryana (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/op-jindal-global-university-sonipat
+14. **J.C. Bose University of Science and Technology, YMCA** — Faridabad, Haryana (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/jc-bose-university-ymca-faridabad
+
+### C. Uttar Pradesh NCR Institutions (19)
+#### Ghaziabad
+15. **Institute of Management Technology (IMT Ghaziabad)** — Ghaziabad, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/imt-ghaziabad
+16. **KIET Group of Institutions (KIET University), Ghaziabad** — Ghaziabad, Uttar Pradesh (`DEEMED`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/kiet-group-of-institutions-ghaziabad
+
+#### Noida
+17. **Jaypee Institute of Information Technology (JIIT)** — Noida, Uttar Pradesh (`DEEMED`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/jaypee-institute-of-information-technology-noida
+18. **Amity University, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/amity-university-noida
+19. **Amity Law School, Amity University** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/amity-law-school-amity-university-noida
+20. **JSS Academy of Technical Education, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/jss-academy-of-technical-education-noida
+21. **JSS University, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/jss-university-noida
+22. **Mahatma Gandhi Mission's College of Engineering and Technology, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/mgm-college-of-engineering-and-technology-noida
+23. **Maharishi University of Information Technology, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/maharishi-university-of-information-technology-noida
+24. **PW Institute of Innovation, Noida** — Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/pw-institute-of-innovation-noida
+
+#### Greater Noida
+25. **GLA University, Noida Campus** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/gla-university-noida-greater-noida
+26. **Global Institute of Information Technology, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/global-institute-of-information-technology-greater-noida
+27. **NIU Campus – powered by Sunstone, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/niu-campus-powered-by-sunstone-greater-noida
+28. **Priyadarshini College of Computer Sciences, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/priyadarshini-college-of-computer-sciences-greater-noida
+29. **Sarvottam Institute of Technology and Management, Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/sarvottam-institute-of-technology-and-management-greater-noida
+30. **Lloyd Law College** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/lloyd-law-college-greater-noida
+31. **School of Law, Bennett University** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/school-of-law-bennett-university-greater-noida
+32. **School of Law, Galgotias University** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/school-of-law-galgotias-university-greater-noida
+33. **School of Law and Legal Affairs, Noida International University** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/school-of-law-and-legal-affairs-noida-international-university-greater-noida
+
+### D. Medical Colleges — Delhi, Delhi NCR, Uttar Pradesh & Lucknow (22)
+34. **All India Institute of Medical Sciences (AIIMS), New Delhi** — New Delhi, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/aiims-new-delhi
+35. **Maulana Azad Medical College (MAMC), New Delhi** — New Delhi, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/maulana-azad-medical-college-new-delhi
+36. **Vardhman Mahavir Medical College (VMMC) & Safdarjung Hospital, New Delhi** — New Delhi, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/vmmc-safdarjung-hospital-new-delhi
+37. **University College of Medical Sciences (UCMS), Delhi** — Delhi, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/university-college-of-medical-sciences-delhi
+38. **Lady Hardinge Medical College (LHMC), New Delhi** — New Delhi, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/lady-hardinge-medical-college-new-delhi
+39. **ABVIMS & Dr. Ram Manohar Lohia Hospital, New Delhi** — New Delhi, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/abvims-dr-rml-hospital-new-delhi
+40. **Dr. Baba Saheb Ambedkar Medical College & Hospital, Rohini** — Rohini, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/dr-baba-saheb-ambedkar-medical-college-rohini-delhi
+41. **North Delhi Municipal Corporation Medical College & Hindu Rao Hospital** — Delhi, Delhi (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/ndmc-medical-college-hindu-rao-hospital-delhi
+42. **Army College of Medical Sciences (ACMS), Delhi Cantt** — New Delhi, Delhi (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/army-college-of-medical-sciences-delhi-cantt
+43. **Hamdard Institute of Medical Sciences and Research (HIMSR), New Delhi** — New Delhi, Delhi (`DEEMED`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/hamdard-institute-of-medical-sciences-and-research-new-delhi
+44. **Government Institute of Medical Sciences (GIMS), Greater Noida** — Greater Noida, Uttar Pradesh (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/government-institute-of-medical-sciences-greater-noida
+45. **School of Medical Sciences and Research (SMSR), Sharda University** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/school-of-medical-sciences-and-research-sharda-university-greater-noida
+46. **Noida International Institute of Medical Sciences (NIIMS), Greater Noida** — Greater Noida, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/noida-international-institute-of-medical-sciences-greater-noida
+47. **Santosh Medical College and Hospital, Ghaziabad** — Ghaziabad, Uttar Pradesh (`DEEMED`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/santosh-medical-college-ghaziabad
+48. **ESIC Medical College and Hospital, Faridabad** — Faridabad, Haryana (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/esic-medical-college-and-hospital-faridabad
+49. **SGT Medical College, Hospital & Research Institute, Gurugram** — Gurugram, Haryana (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/sgt-medical-college-hospital-and-research-institute-gurugram
+50. **King George's Medical University (KGMU), Lucknow** — Lucknow, Uttar Pradesh (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/king-georges-medical-university-lucknow
+51. **Dr. Ram Manohar Lohia Institute of Medical Sciences (Dr. RMLIMS), Lucknow** — Lucknow, Uttar Pradesh (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/dr-ram-manohar-lohia-institute-of-medical-sciences-lucknow
+52. **Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGIMS), Lucknow** — Lucknow, Uttar Pradesh (`GOVERNMENT`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/sgpgims-lucknow
+53. **Era's Lucknow Medical College and Hospital, Lucknow** — Lucknow, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/eras-lucknow-medical-college-and-hospital-lucknow
+54. **Integral Institute of Medical Sciences and Research (IIMS&R), Lucknow** — Lucknow, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/integral-institute-of-medical-sciences-and-research-lucknow
+55. **T.S. Misra Medical College and Hospital, Lucknow** — Lucknow, Uttar Pradesh (`PRIVATE`)
+    - URL: https://web-phi-ashen-42.vercel.app/colleges/ts-misra-medical-college-and-hospital-lucknow
+
+### E. Pan-India Management Institutions — MBA, BBA & Executive MBA (24 New + NCR Hubs)
+56. **Indian Institute of Management Ahmedabad (IIMA)** — Ahmedabad, Gujarat (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-ahmedabad
+57. **Indian Institute of Management Bangalore (IIMB)** — Bengaluru, Karnataka (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-bangalore
+58. **Indian Institute of Management Calcutta (IIMC)** — Kolkata, West Bengal (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-calcutta
+59. **Indian Institute of Management Lucknow (IIML)** — Lucknow, Uttar Pradesh (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-lucknow
+60. **Indian Institute of Management Kozhikode (IIMK)** — Kozhikode, Kerala (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-kozhikode
+61. **Indian Institute of Management Mumbai (IIMM)** — Mumbai, Maharashtra (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-mumbai
+62. **Indian Institute of Management Indore (IIMI)** — Indore, Madhya Pradesh (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-indore
+63. **XLRI - Xavier School of Management, Jamshedpur** — Jamshedpur, Jharkhand (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/xlri-jamshedpur
+64. **Faculty of Management Studies (FMS), University of Delhi** — New Delhi, Delhi (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/fms-delhi
+65. **S. P. Jain Institute of Management and Research (SPJIMR)** — Mumbai, Maharashtra (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/spjimr-mumbai
+66. **Indian School of Business (ISB)** — Hyderabad, Telangana (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/isb-hyderabad
+67. **Narsee Monjee Institute of Management Studies (NMIMS), Mumbai** — Mumbai, Maharashtra (`DEEMED`) — https://web-phi-ashen-42.vercel.app/colleges/nmims-mumbai
+68. **Symbiosis Institute of Business Management (SIBM Pune)** — Pune, Maharashtra (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/sibm-pune
+69. **Jamnalal Bajaj Institute of Management Studies (JBIMS)** — Mumbai, Maharashtra (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/jbims-mumbai
+70. **Department of Management Studies (DoMS), IIT Madras** — Chennai, Tamil Nadu (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iit-madras-doms
+71. **Department of Management Sciences (IME), IIT Kanpur** — Kanpur, Uttar Pradesh (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iit-kanpur-ime
+72. **Indian Institute of Management Udaipur (IIMU)** — Udaipur, Rajasthan (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-udaipur
+73. **Indian Institute of Management Tiruchirappalli (IIM Trichy)** — Tiruchirappalli, Tamil Nadu (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-tiruchirappalli
+74. **Indian Institute of Management Bodh Gaya (IIMBG)** — Bodh Gaya, Bihar (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-bodh-gaya
+75. **Indian Institute of Management Amritsar (IIM Amritsar)** — Amritsar, Punjab (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-amritsar
+76. **Indian Institute of Management Kashipur (IIM Kashipur)** — Kashipur, Uttarakhand (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-kashipur
+77. **Indian Institute of Management Sirmaur (IIM Sirmaur)** — Paonta Sahib, Himachal Pradesh (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-sirmaur
+78. **Indian Institute of Management Visakhapatnam (IIMV)** — Visakhapatnam, Andhra Pradesh (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/iim-visakhapatnam
+79. **XIM University (Xavier Institute of Management, XIMB)** — Bhubaneswar, Odisha (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/xim-university-bhubaneswar
+80. **Christ University (School of Business & Management), Bengaluru** — Bengaluru, Karnataka (`DEEMED`) — https://web-phi-ashen-42.vercel.app/colleges/christ-university-bengaluru
+81. **Shaheed Sukhdev College of Business Studies (SSCBS), Delhi** — New Delhi, Delhi (`GOVERNMENT`) — https://web-phi-ashen-42.vercel.app/colleges/sscbs-delhi
+82. **Symbiosis Centre for Management Studies (SCMS Pune)** — Pune, Maharashtra (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/scms-pune
+83. **Symbiosis Centre for Management Studies (SCMS Noida)** — Noida, Uttar Pradesh (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/scms-noida
+84. **T. A. Pai Management Institute (TAPMI), Manipal** — Manipal, Karnataka (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/tapmi-manipal
+85. **Institute of Management, Nirma University** — Ahmedabad, Gujarat (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/nirma-university-ahmedabad
+86. **Loyola Institute of Business Administration (LIBA), Chennai** — Chennai, Tamil Nadu (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/liba-chennai
+87. **ICFAI Business School (IBS Hyderabad)** — Hyderabad, Telangana (`DEEMED`) — https://web-phi-ashen-42.vercel.app/colleges/ibs-hyderabad
+88. **International Management Institute (IMI New Delhi)** — New Delhi, Delhi (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/imi-new-delhi
+89. **St. Xavier's University, Kolkata (Xavier Business School)** — Kolkata, West Bengal (`PRIVATE`) — https://web-phi-ashen-42.vercel.app/colleges/st-xaviers-university-kolkata
+
+---
+
+## 4. Public Frequently Asked Questions (AEO & GEO)
+- **Which cities and regions are currently covered by MMT Education?**
+  MMT Education covers 55 published public and private colleges across Delhi NCR and Uttar Pradesh, including New Delhi, Noida, Greater Noida, Ghaziabad, Lucknow, Gurugram, Faridabad, and Sonipat.
+- **How do I compare colleges side by side?**
+  Visit https://web-phi-ashen-42.vercel.app/compare or click Compare on any college card to compare up to 4 institutions across annual fees, average/highest placement packages, courses, rankings, accreditations, and campus facilities.
+- **Which entrance exams are covered across listed courses?**
+  Key entrance exams referenced across institutions include JEE Main, JEE Advanced, JAC Delhi, UPTAC, CLAT, AILET, CUET, NEET, CAT, and XAT.
+- **How can students request free admission counselling?**
+  Students sign in or create a free account via https://web-phi-ashen-42.vercel.app/login or https://web-phi-ashen-42.vercel.app/signup and submit their counselling request at https://web-phi-ashen-42.vercel.app/free-counselling.
+
+---
+
+## 5. Content & Entity Guidelines
+- Official brand names: `MMT Education`, `CampusGuide`.
+- Only published colleges with `status = 'PUBLISHED'` and `deleted_at IS NULL` are surfaced publicly.
+- Tuition fees, entrance criteria, placement statistics, and official accreditations are tied to specific institutions and academic years inside the MMT Education database; missing fields display `Not Available` rather than estimates.
