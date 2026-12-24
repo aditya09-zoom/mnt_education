@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminApi, logActivity } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { findDuplicateByNameOrSlug, isUniqueViolationError } from '@/lib/validation/duplicates';
 
 export async function GET(req: NextRequest) {
   const { error } = await requireAdminApi('blogs:read');
@@ -10,13 +11,18 @@ export async function GET(req: NextRequest) {
 
   const search = req.nextUrl.searchParams.get('search') || '';
   const status = req.nextUrl.searchParams.get('status') || '';
+  const page = Math.max(1, Number(req.nextUrl.searchParams.get('page') || 1));
+  const limit = Math.min(100, Math.max(1, Number(req.nextUrl.searchParams.get('limit') || 20)));
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
 
   const supabase = await createServerSupabaseClient();
   let query = supabase
     .from('blogs')
     .select('*, blog_categories(id, name)', { count: 'exact' })
     .is('deleted_at', null)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .range(from, to);
 
   if (search) query = query.ilike('title', `%${search}%`);
   if (status) query = query.eq('status', status);
@@ -28,11 +34,12 @@ export async function GET(req: NextRequest) {
 
   const { data: categories } = await supabase.from('blog_categories').select('*').order('name');
 
+  const total = count ?? 0;
   return NextResponse.json({
     success: true,
     data: data ?? [],
     categories: categories ?? [],
-    meta: { total: count ?? 0 },
+    meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
   });
 }
 
@@ -51,6 +58,17 @@ export async function POST(req: NextRequest) {
   }
 
   const supabase = await createServerSupabaseClient();
+  const duplicateError = await findDuplicateByNameOrSlug(supabase, {
+    table: 'blogs',
+    nameColumn: 'title',
+    nameValue: String(body.title),
+    slugValue: String(body.slug),
+    label: 'Blog',
+  });
+  if (duplicateError) {
+    return NextResponse.json({ success: false, error: duplicateError }, { status: 409 });
+  }
+
   const { data, error: insErr } = await supabase
     .from('blogs')
     .insert({
@@ -74,6 +92,12 @@ export async function POST(req: NextRequest) {
     .single();
 
   if (insErr) {
+    if (isUniqueViolationError(insErr)) {
+      return NextResponse.json(
+        { success: false, error: `Data already present: Blog "${body.title}" already exists.` },
+        { status: 409 }
+      );
+    }
     return NextResponse.json({ success: false, error: insErr.message }, { status: 400 });
   }
 

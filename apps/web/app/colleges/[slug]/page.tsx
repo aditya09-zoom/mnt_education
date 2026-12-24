@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/colleges/Breadcrumbs';
+import { CollegeImage } from '@/components/colleges/CollegeImage';
 import {
   CompareToggleButton,
   WishlistButton,
@@ -17,6 +17,7 @@ import {
 import { getCollegeBySlug, getRecommendedColleges } from '@/lib/colleges/queries';
 import { RecommendedCollegesSection } from '@/components/colleges/RecommendedCollegesSection';
 import { SplitHeading } from '@/components/animations/SplitHeading';
+import { LoadingLinkButton } from '@/components/LoadingButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { RelatedPages } from '@/components/seo/RelatedPages';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -156,10 +157,29 @@ export default async function CollegeDetailPage({
   const hasGallery = college.gallery.length > 0;
   const hasFaqs = college.faqs.length > 0;
 
+  const isMedicalCollege =
+    (college.category ?? '').toLowerCase().includes('medical') ||
+    college.courses.some((c) => c.stream.toLowerCase() === 'medical');
+  const mbbsCourse = college.courses.find(
+    (c) =>
+      c.degree.toUpperCase() === 'MBBS' ||
+      c.name.toUpperCase().includes('MBBS')
+  );
+  const mbbsSeats = college.medical_details?.mbbs_intake ?? mbbsCourse?.total_seats ?? null;
+  const medDetails = college.medical_details;
+  const hospitalFacility = college.facilities.find((f) =>
+    f.name.toLowerCase().includes('hospital')
+  );
+  const hasMedicalSection = Boolean(
+    isMedicalCollege &&
+      (medDetails || hospitalFacility || mbbsSeats != null)
+  );
+
   const sections: SectionNavItem[] = [
     ...(hasOverview ? [{ id: 'overview', label: 'Overview' }] : []),
     ...(hasCoursesAndFees ? [{ id: 'courses-fees', label: 'Courses & Fees' }] : []),
     ...(hasAdmissions ? [{ id: 'admissions', label: 'Admissions' }] : []),
+    ...(hasMedicalSection ? [{ id: 'medical-hospital', label: 'Hospital & Clinical' }] : []),
     ...(hasPlacements ? [{ id: 'placements', label: 'Placements' }] : []),
     ...(hasRankings ? [{ id: 'rankings', label: 'Rankings' }] : []),
     ...(hasFacilities ? [{ id: 'facilities', label: 'Facilities' }] : []),
@@ -269,11 +289,17 @@ export default async function CollegeDetailPage({
           <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
             <div className="mb-5">
               <Link
-                href="/colleges"
+                href={
+                  isMedicalCollege
+                    ? buildCollegesUrl({ state: stateLabel, stream: 'Medical' })
+                    : parentHubHref
+                }
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-mmt-green hover:underline"
               >
                 <span aria-hidden="true">←</span>
-                Back to Colleges in Uttar Pradesh
+                {isMedicalCollege
+                  ? `Back to Medical Colleges in ${stateLabel}`
+                  : `Back to Colleges in ${stateLabel}`}
               </Link>
             </div>
 
@@ -281,51 +307,16 @@ export default async function CollegeDetailPage({
               {/* Mobile-First Top / Desktop Right Side: Campus Hero Photograph */}
               <div className="order-1 lg:order-2 lg:col-span-5">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-mmt-neutral shadow-[0_14px_34px_-12px_rgba(6,75,53,0.16)] sm:aspect-[4/3]">
-                  {college.cover_image_url ? (
-                    college.cover_image_url.startsWith('https://') ||
-                    college.cover_image_url.startsWith('/') ? (
-                      <Image
-                        src={college.cover_image_url}
-                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 100vw, 42vw"
-                        className="object-cover object-center"
-                      />
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={college.cover_image_url}
-                        alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
-                        fetchPriority="high"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    )
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-mmt-neutral via-white to-mmt-tint/70 px-6 text-center">
-                      <div className="grid h-16 w-16 place-items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
-                        {college.logo_url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={college.logo_url}
-                            alt={`${college.name} emblem`}
-                            className="h-full w-full object-contain"
-                          />
-                        ) : (
-                          <span className="text-sm font-extrabold text-mmt-green">
-                            {college.name.slice(0, 2).toUpperCase()}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-3 text-sm font-semibold text-mmt-green">
-                        {college.name}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500">
-                        {locationLine ? `${locationLine} • ` : ''}
-                        Verified campus photograph pending
-                      </p>
-                    </div>
-                  )}
+                  <CollegeImage
+                    src={college.cover_image_url}
+                    alt={`Campus building of ${college.name}${city ? `, ${city}` : ''}.`}
+                    collegeName={college.name}
+                    variant="hero"
+                    locationText={locationLine}
+                    fallbackLogoSrc={college.logo_url}
+                    priority
+                    className="h-full w-full"
+                  />
                   <span
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-mmt-green via-mmt-gold to-mmt-green/60"
                     aria-hidden="true"
@@ -336,26 +327,26 @@ export default async function CollegeDetailPage({
               {/* Mobile Second / Desktop Left Side: Logo, Identity, Intro & Desktop CTAs */}
               <div className="order-2 min-w-0 text-center sm:text-left lg:order-1 lg:col-span-7">
                 <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
-                  {college.logo_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={college.logo_url}
-                      alt={`${college.name} logo`}
-                      width={80}
-                      height={80}
-                      className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-white object-contain p-1.5 shadow-sm sm:h-20 sm:w-20"
-                    />
-                  ) : (
-                    <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-mmt-tint text-sm font-extrabold text-mmt-green sm:h-20 sm:w-20">
-                      {college.name.slice(0, 2).toUpperCase()}
-                    </div>
-                  )}
+                  <CollegeImage
+                    src={college.logo_url}
+                    alt={`${college.name} logo`}
+                    collegeName={college.name}
+                    variant="logo"
+                    priority
+                    className="h-16 w-16 rounded-2xl text-sm shadow-sm sm:h-20 sm:w-20"
+                    imgClassName="p-1.5"
+                  />
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                  <div className="min-w-0 flex-1 text-center">
+                    <div className="flex flex-wrap items-center justify-center gap-2">
                       <span className="rounded-md bg-mmt-tint px-2.5 py-0.5 text-xs font-bold text-mmt-green">
                         {formatCollegeType(college.college_type)}
                       </span>
+                      {isMedicalCollege && (
+                        <span className="rounded-md border border-mmt-green/25 bg-white px-2.5 py-0.5 text-xs font-bold text-mmt-green">
+                          Medical
+                        </span>
+                      )}
                       {college.accreditation && (
                         <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-mmt-neutral px-2.5 py-0.5 text-xs font-semibold text-mmt-black">
                           <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
@@ -419,33 +410,41 @@ export default async function CollegeDetailPage({
                 {/* Desktop Hero CTAs (on mobile/tablet these actions live in the Sticky Bottom Bar) */}
                 <div className="mt-5 hidden flex-wrap items-center justify-center gap-2.5 sm:justify-start lg:flex">
                   {college.application_url ? (
-                    <a
+                    <LoadingLinkButton
                       href={college.application_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest"
+                      external
+                      variant="primary"
+                      size="md"
+                      rounded="full"
+                      loadingText="Opening..."
                     >
                       Apply Now <span className="text-mmt-gold-soft" aria-hidden="true">↗</span>
-                    </a>
+                    </LoadingLinkButton>
                   ) : (
                     college.official_website && (
-                      <a
+                      <LoadingLinkButton
                         href={college.official_website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest"
+                        external
+                        variant="primary"
+                        size="md"
+                        rounded="full"
+                        loadingText="Opening..."
                       >
                         Visit Official Website <span className="text-mmt-gold-soft" aria-hidden="true">↗</span>
-                      </a>
+                      </LoadingLinkButton>
                     )
                   )}
 
-                  <Link
+                  <LoadingLinkButton
                     href={`/free-counselling?college=${encodeURIComponent(college.slug)}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-gold bg-white px-5 py-2.5 text-sm font-semibold text-mmt-green transition hover:bg-mmt-tint/60"
+                    variant="secondary"
+                    size="md"
+                    rounded="full"
+                    loadingText="Opening..."
+                    className="border-mmt-gold"
                   >
                     Admission Enquiry
-                  </Link>
+                  </LoadingLinkButton>
 
                   <WishlistButton
                     collegeId={college.id}
@@ -460,21 +459,28 @@ export default async function CollegeDetailPage({
                   />
 
                   {college.brochure_url && (
-                    <a
+                    <LoadingLinkButton
                       href={college.brochure_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-mmt-black transition hover:border-mmt-green hover:text-mmt-green"
+                      external
+                      variant="ghost"
+                      size="md"
+                      rounded="full"
+                      loadingText="Opening..."
+                      className="border-slate-300 bg-white"
                     >
                       Download Brochure
-                    </a>
+                    </LoadingLinkButton>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Quick Stats Strip (only render real available metrics) */}
-            {(startingFeeText || avgPkgText || college.courses.length > 0) && (
+            {(startingFeeText ||
+              avgPkgText ||
+              college.courses.length > 0 ||
+              mbbsSeats != null ||
+              medDetails?.hospital_beds != null) && (
               <dl className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-4">
                 {college.courses.length > 0 && (
                   <div>
@@ -495,24 +501,46 @@ export default async function CollegeDetailPage({
                     </dd>
                   </div>
                 )}
-                {avgPkgText && (
+                {avgPkgText ? (
                   <div>
                     <dt className="text-xs font-medium text-slate-500">
                       Avg. Placement Package
                     </dt>
                     <dd className="mt-0.5 text-base font-bold text-navy">{avgPkgText}</dd>
                   </div>
+                ) : (
+                  mbbsSeats != null && (
+                    <div>
+                      <dt className="text-xs font-medium text-slate-500">
+                        MBBS Seat Intake
+                      </dt>
+                      <dd className="mt-0.5 text-base font-bold text-navy">
+                        {mbbsSeats} Seats / yr
+                      </dd>
+                    </div>
+                  )
                 )}
-                {college.latest_ranking && (
+                {medDetails?.hospital_beds != null && !avgPkgText ? (
                   <div>
                     <dt className="text-xs font-medium text-slate-500">
-                      Latest Ranking
+                      Teaching Hospital
                     </dt>
                     <dd className="mt-0.5 text-base font-bold text-navy">
-                      {college.latest_ranking.agency}{' '}
-                      {college.latest_ranking.rank_position}
+                      {medDetails.hospital_beds.toLocaleString('en-IN')}+ Beds
                     </dd>
                   </div>
+                ) : (
+                  college.latest_ranking && (
+                    <div>
+                      <dt className="text-xs font-medium text-slate-500">
+                        Latest Ranking
+                      </dt>
+                      <dd className="mt-0.5 text-base font-bold text-navy">
+                        {college.latest_ranking.agency}{' '}
+                        {college.latest_ranking.rank_position}
+                      </dd>
+                    </div>
+                  )
                 )}
               </dl>
             )}
@@ -758,10 +786,39 @@ export default async function CollegeDetailPage({
                               scope="row"
                               className="px-4 py-3.5 font-bold text-navy"
                             >
-                              <div>{c.name}</div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span>{c.name}</span>
+                                {c.program_group && (
+                                  <span className="rounded-full bg-mmt-tint px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-mmt-green">
+                                    {c.program_group}
+                                  </span>
+                                )}
+                              </div>
                               <div className="mt-0.5 text-xs font-medium text-slate-500">
                                 {[c.degree, c.specialization].filter(Boolean).join(' • ')}
                               </div>
+                              {c.work_experience_required && (
+                                <div className="mt-1 inline-flex items-center rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                                  Work Exp: {c.work_experience_required}
+                                </div>
+                              )}
+                              {c.course_description && (
+                                <p className="mt-1 max-w-xs text-[11px] font-normal leading-relaxed text-slate-500">
+                                  {c.course_description}
+                                </p>
+                              )}
+                              {c.application_url && (
+                                <div className="mt-1.5">
+                                  <a
+                                    href={c.application_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
+                                  >
+                                    Program Page ↗
+                                  </a>
+                                </div>
+                              )}
                             </th>
                             <td className="whitespace-nowrap px-4 py-3.5 text-slate-700">
                               {c.duration || '—'}
@@ -869,14 +926,16 @@ export default async function CollegeDetailPage({
                         </div>
 
                         {adm.application_url && (
-                          <a
+                          <LoadingLinkButton
                             href={adm.application_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-mmt-green bg-mmt-green px-4 py-2 text-xs font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest sm:text-sm"
+                            external
+                            variant="primary"
+                            size="sm"
+                            rounded="full"
+                            loadingText="Opening..."
                           >
                             Apply Now <span aria-hidden="true">↗</span>
-                          </a>
+                          </LoadingLinkButton>
                         )}
                       </div>
 
@@ -947,6 +1006,155 @@ export default async function CollegeDetailPage({
                   );
                 })}
               </div>
+            </section>
+          )}
+
+          {/* E2. Attached Teaching Hospital & Medical Clinical Details */}
+          {hasMedicalSection && (
+            <section
+              id="medical-hospital"
+              tabIndex={-1}
+              aria-labelledby="medical-hospital-heading"
+              className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <SplitHeading
+                as="h2"
+                id="medical-hospital-heading"
+                greenText="Medical"
+                blackText="& Hospital Details"
+                align="left"
+                className="text-xl sm:text-2xl"
+              />
+
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {(medDetails?.attached_hospital || hospitalFacility) && (
+                  <div className="rounded-xl border border-slate-200 bg-mmt-neutral/60 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      Attached Teaching Hospital
+                    </div>
+                    <p className="mt-1.5 text-sm font-bold text-navy">
+                      {medDetails?.attached_hospital || hospitalFacility?.name}
+                    </p>
+                    {hospitalFacility?.description && !medDetails?.clinical_facilities && (
+                      <p className="mt-1 text-xs text-slate-600">
+                        {hospitalFacility.description}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {medDetails?.hospital_beds != null && (
+                  <div className="rounded-xl border border-slate-200 bg-mmt-neutral/60 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      Hospital Bed Capacity
+                    </div>
+                    <p className="mt-1.5 text-lg font-extrabold text-mmt-green">
+                      {medDetails.hospital_beds.toLocaleString('en-IN')}+ Beds
+                    </p>
+                  </div>
+                )}
+
+                {(mbbsSeats != null || medDetails?.pg_seats != null) && (
+                  <div className="rounded-xl border border-slate-200 bg-mmt-neutral/60 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      Seat Intake
+                    </div>
+                    <p className="mt-1.5 text-sm font-bold text-navy">
+                      {mbbsSeats != null ? `${mbbsSeats} MBBS Seats` : ''}
+                      {mbbsSeats != null && medDetails?.pg_seats != null ? ' • ' : ''}
+                      {medDetails?.pg_seats != null ? `${medDetails.pg_seats} PG Seats` : ''}
+                    </p>
+                  </div>
+                )}
+
+                {medDetails?.recognized_by && (
+                  <div className="rounded-xl border border-slate-200 bg-mmt-neutral/60 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      Regulatory Recognition
+                    </div>
+                    <p className="mt-1.5 text-sm font-semibold text-navy">
+                      {medDetails.recognized_by}
+                    </p>
+                  </div>
+                )}
+
+                {medDetails?.counselling_authority && (
+                  <div className="rounded-xl border border-slate-200 bg-mmt-neutral/60 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      Counselling Authority
+                    </div>
+                    <p className="mt-1.5 text-sm font-semibold text-navy">
+                      {medDetails.counselling_authority}
+                    </p>
+                  </div>
+                )}
+
+                {medDetails?.neet_requirement && (
+                  <div className="rounded-xl border border-slate-200 bg-mmt-neutral/60 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      NEET Eligibility Requirement
+                    </div>
+                    <p className="mt-1.5 text-sm text-slate-700">
+                      {medDetails.neet_requirement}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {(medDetails?.clinical_facilities ||
+                medDetails?.internship_details ||
+                medDetails?.counselling_process) && (
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  {medDetails?.clinical_facilities && (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4">
+                      <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                        Clinical &amp; Diagnostic Facilities
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                        {medDetails.clinical_facilities}
+                      </p>
+                    </div>
+                  )}
+                  {medDetails?.internship_details && (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4">
+                      <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                        Compulsory Rotating Medical Internship (CRMI)
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                        {medDetails.internship_details}
+                      </p>
+                    </div>
+                  )}
+                  {medDetails?.counselling_process && (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 md:col-span-2">
+                      <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                        Counselling &amp; Seat Matrix Overview
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                        {medDetails.counselling_process}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {medDetails && medDetails.medical_departments.length > 0 && (
+                <div className="mt-4 border-t border-slate-100 pt-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Medical Departments
+                  </h3>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {medDetails.medical_departments.map((dept) => (
+                      <span
+                        key={dept}
+                        className="rounded-lg border border-slate-200 bg-mmt-neutral px-3 py-1 text-xs font-medium text-navy"
+                      >
+                        {dept}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           )}
 
@@ -1186,12 +1394,13 @@ export default async function CollegeDetailPage({
                     key={item.id}
                     className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <CollegeImage
                       src={item.image_url}
                       alt={item.title || item.caption || `${college.name} campus view`}
-                      loading="lazy"
-                      className="aspect-[16/10] w-full object-cover"
+                      collegeName={college.name}
+                      variant="gallery"
+                      fallbackLogoSrc={college.logo_url}
+                      className="aspect-[16/10] w-full"
                     />
                     {(item.title || item.caption) && (
                       <figcaption className="px-3.5 py-2.5 text-xs text-slate-600">
@@ -1329,18 +1538,22 @@ export default async function CollegeDetailPage({
 
         <RecommendedCollegesSection
           items={recommendedColleges}
-          headingGreen="Related Colleges"
+          headingGreen={isMedicalCollege ? 'Related Medical' : 'Related Colleges'}
           headingBlack={
-            state && state !== ALLOWED_STATE
-              ? `in ${city || state} & Delhi NCR`
-              : 'in Noida & Greater Noida'
+            isMedicalCollege
+              ? `Colleges in ${city || stateLabel} & NCR`
+              : state && state !== ALLOWED_STATE
+                ? `in ${city || state} & Delhi NCR`
+                : 'in Noida & Greater Noida'
           }
           description={
-            state && state !== ALLOWED_STATE
-              ? `Explore other published colleges in ${city || state} and across Delhi NCR.`
-              : preferredStreams.includes('Engineering')
-                ? 'Explore other published B.Tech & Engineering colleges in Noida, Greater Noida, and Uttar Pradesh.'
-                : 'Explore other published colleges in Noida and Greater Noida, Uttar Pradesh.'
+            isMedicalCollege
+              ? `Explore other verified medical colleges offering MBBS, MD/MS programs across ${city || stateLabel}, Uttar Pradesh, and Delhi NCR.`
+              : state && state !== ALLOWED_STATE
+                ? `Explore other published colleges in ${city || state} and across Delhi NCR.`
+                : preferredStreams.includes('Engineering')
+                  ? 'Explore other published B.Tech & Engineering colleges in Noida, Greater Noida, and Uttar Pradesh.'
+                  : 'Explore other published colleges in Noida and Greater Noida, Uttar Pradesh.'
           }
           className="mt-10 border-t border-slate-200 bg-white py-12"
         />

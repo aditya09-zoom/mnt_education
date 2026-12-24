@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -21,11 +21,13 @@ export function CollegesLandingHero({
   filterOptions: CollegeFilterOptions;
 }) {
   const router = useRouter();
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [isPending, startTransition] = useTransition();
   const [q, setQ] = useState('');
-  const [state, setState] = useState<string>(ALLOWED_STATE);
+  const [state, setState] = useState<string>('');
   const [city, setCity] = useState('');
   const [stream, setStream] = useState('');
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   const availableStates =
     filterOptions.states.length > 0
@@ -48,11 +50,28 @@ export function CollegesLandingHero({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isPending) return;
+
+    const trimmedQ = q.trim();
+    if (!trimmedQ && !state && !city && !stream) {
+      setValidationError(
+        'Please enter a college name or select a location or stream.'
+      );
+      searchInputRef.current?.focus();
+      return;
+    }
+
+    if (trimmedQ.length === 1) {
+      setValidationError('Please enter at least 2 characters to search.');
+      searchInputRef.current?.focus();
+      return;
+    }
+
+    setValidationError(null);
     const isNcr = state === DELHI_NCR_REGION;
     const url = buildCollegesUrl(
       {
         region: isNcr ? DELHI_NCR_REGION : undefined,
-        q: q.trim() || undefined,
+        q: trimmedQ || undefined,
         state: !isNcr && state ? state : undefined,
         city: city || undefined,
         stream: stream || undefined,
@@ -105,9 +124,12 @@ export function CollegesLandingHero({
         <div>
           <form
             onSubmit={handleSubmit}
+            noValidate
             role="search"
             aria-label="Search colleges in Uttar Pradesh"
-            className="rounded-2xl border border-slate-200/90 bg-white p-3 shadow-md sm:p-4"
+            className={`rounded-2xl border bg-white p-3 shadow-md sm:p-4 ${
+              validationError ? 'border-red-300 ring-2 ring-red-100' : 'border-slate-200/90'
+            }`}
           >
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
               <div className="sm:col-span-2 lg:col-span-4">
@@ -115,12 +137,22 @@ export function CollegesLandingHero({
                   Search colleges
                 </label>
                 <input
+                  ref={searchInputRef}
                   id="landing-college-search"
                   type="search"
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
+                  aria-invalid={Boolean(validationError && !q.trim())}
+                  aria-describedby={validationError ? 'landing-search-error' : undefined}
+                  onChange={(e) => {
+                    setQ(e.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
                   placeholder="Search by college name, course, or city..."
-                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-4 py-2.5 text-sm text-mmt-black placeholder:text-slate-400 focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+                  className={`min-h-[44px] w-full rounded-xl border bg-mmt-neutral/60 px-4 py-2.5 text-sm text-mmt-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${
+                    validationError && q.trim().length < 2
+                      ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                      : 'border-slate-200 focus:border-mmt-green focus:ring-mmt-green/15'
+                  }`}
                 />
               </div>
 
@@ -134,9 +166,11 @@ export function CollegesLandingHero({
                   onChange={(e) => {
                     setState(e.target.value);
                     setCity('');
+                    if (validationError) setValidationError(null);
                   }}
                   className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 >
+                  <option value="">Select Location / State</option>
                   <option value={ALLOWED_STATE}>{ALLOWED_STATE}</option>
                   <option value={DELHI_NCR_REGION}>Delhi NCR (All)</option>
                   {availableStates
@@ -156,7 +190,10 @@ export function CollegesLandingHero({
                 <select
                   id="landing-city-select"
                   value={city}
-                  onChange={(e) => setCity(e.target.value)}
+                  onChange={(e) => {
+                    setCity(e.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
                   className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 >
                   <option value="">All Cities</option>
@@ -175,7 +212,10 @@ export function CollegesLandingHero({
                 <select
                   id="landing-stream-select"
                   value={stream}
-                  onChange={(e) => setStream(e.target.value)}
+                  onChange={(e) => {
+                    setStream(e.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
                   className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 >
                   <option value="">All Streams</option>
@@ -192,7 +232,7 @@ export function CollegesLandingHero({
                   type="submit"
                   isLoading={isPending}
                   loadingText="Searching..."
-                  rounded="xl"
+                  rounded="full"
                   size="md"
                   fullWidth
                 >
@@ -203,6 +243,16 @@ export function CollegesLandingHero({
                 </LoadingButton>
               </div>
             </div>
+
+            {validationError && (
+              <p
+                id="landing-search-error"
+                role="alert"
+                className="mt-2.5 text-left text-xs font-semibold text-red-600"
+              >
+                {validationError}
+              </p>
+            )}
           </form>
 
           {/* Quick Jump Links */}

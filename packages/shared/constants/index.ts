@@ -67,3 +67,92 @@ export const SCHOLARSHIP_AMOUNT_TYPES = [
 ] as const;
 
 export const STUDY_MODES = ['Regular', 'Online', 'Distance', 'Hybrid'] as const;
+
+export const COLLEGE_CATEGORIES = [
+  'Engineering',
+  'Medical',
+  'Law',
+  'Management',
+  'Other',
+] as const;
+
+export type CollegeCategoryOption = (typeof COLLEGE_CATEGORIES)[number];
+
+export const MEDICAL_COURSE_TYPES = [
+  'MBBS',
+  'MD',
+  'MS',
+  'BDS',
+  'MDS',
+  'DM',
+  'M.Ch',
+  'BAMS',
+  'BHMS',
+  'B.Sc Nursing',
+] as const;
+
+export const NEET_EXAMS = [
+  'NEET UG',
+  'NEET PG',
+  'NEET SS',
+  'INI-CET',
+] as const;
+
+export const MANAGEMENT_COURSE_GROUPS = [
+  'MBA',
+  'BBA',
+  'Executive MBA',
+] as const;
+
+export type ManagementCourseGroup = (typeof MANAGEMENT_COURSE_GROUPS)[number];
+
+export const MANAGEMENT_ENTRANCE_EXAMS = [
+  'CAT',
+  'XAT',
+  'GMAT',
+  'NMAT',
+  'SNAP',
+  'MAT',
+  'CMAT',
+  'ATMA',
+  'CUET UG',
+  'CUET PG',
+  'IPMAT',
+  'NPAT',
+  'SET',
+] as const;
+
+export const INDIAN_STATES = [
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chandigarh',
+  'Chhattisgarh',
+  'Delhi',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jammu and Kashmir',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Puducherry',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+] as const;

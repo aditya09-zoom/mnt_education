@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/colleges/Breadcrumbs';
-import { SplitHeading } from '@/components/animations/SplitHeading';
+import { HeadingType, SplitHeading } from '@/components/animations/SplitHeading';
 import { GrievanceFormClient } from '@/components/legal/GrievanceFormClient';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -52,7 +52,7 @@ export default function GrievanceRedressalPage() {
 
       <main className="bg-white py-10 sm:py-14">
         <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <header className="border-b border-slate-200 pb-6 text-center sm:text-left">
+          <header className="border-b border-slate-200 pb-6 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-3 py-1 text-xs font-semibold uppercase tracking-wider text-mmt-green">
               <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
               Transparency &amp; Support
@@ -79,9 +79,7 @@ export default function GrievanceRedressalPage() {
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700 sm:text-base">
             <section aria-labelledby="gr-1">
-              <h2 id="gr-1" className="text-lg font-bold text-mmt-green sm:text-xl">
-                1. Purpose of Grievance Redressal
-              </h2>
+              <HeadingType as="h2" id="gr-1" text="1. Purpose of Grievance Redressal" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Our Grievance Redressal mechanism ensures that genuine complaints, data
                 correction requests, copyright notices, and privacy requests are logged,
@@ -90,9 +88,7 @@ export default function GrievanceRedressalPage() {
             </section>
 
             <section aria-labelledby="gr-2">
-              <h2 id="gr-2" className="text-lg font-bold text-mmt-green sm:text-xl">
-                2. Types of Complaints Users Can Submit
-              </h2>
+              <HeadingType as="h2" id="gr-2" text="2. Types of Complaints Users Can Submit" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <ul className="mt-2.5 list-disc space-y-1.5 pl-6">
                 <li>
                   Factual inaccuracies in published college profiles (fees, courses,
@@ -122,9 +118,7 @@ export default function GrievanceRedressalPage() {
             </section>
 
             <section aria-labelledby="gr-3">
-              <h2 id="gr-3" className="text-lg font-bold text-mmt-green sm:text-xl">
-                3. Process for Submitting a Grievance
-              </h2>
+              <HeadingType as="h2" id="gr-3" text="3. Process for Submitting a Grievance" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 You may lodge a complaint either by submitting the online Grievance Form below
                 or by writing directly to our official grievance email once confirmed below.
@@ -134,9 +128,7 @@ export default function GrievanceRedressalPage() {
             </section>
 
             <section aria-labelledby="gr-4">
-              <h2 id="gr-4" className="text-lg font-bold text-mmt-green sm:text-xl">
-                4. Required Information for Complaint Submission
-              </h2>
+              <HeadingType as="h2" id="gr-4" text="4. Required Information for Complaint Submission" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 To help our review team investigate swiftly, include:
               </p>
@@ -154,9 +146,7 @@ export default function GrievanceRedressalPage() {
             </section>
 
             <section aria-labelledby="gr-5">
-              <h2 id="gr-5" className="text-lg font-bold text-mmt-green sm:text-xl">
-                5. Contact Email
-              </h2>
+              <HeadingType as="h2" id="gr-5" text="5. Contact Email" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Written complaints or supporting documents may be addressed to:{' '}
                 <strong className="text-mmt-black">
@@ -167,9 +157,7 @@ export default function GrievanceRedressalPage() {
             </section>
 
             <section aria-labelledby="gr-6">
-              <h2 id="gr-6" className="text-lg font-bold text-mmt-green sm:text-xl">
-                6. Expected Response Timeline
-              </h2>
+              <HeadingType as="h2" id="gr-6" text="6. Expected Response Timeline" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Acknowledgment and resolution timelines:{' '}
                 <strong className="text-mmt-black">
@@ -181,9 +169,7 @@ export default function GrievanceRedressalPage() {
             </section>
 
             <section aria-labelledby="gr-7">
-              <h2 id="gr-7" className="text-lg font-bold text-mmt-green sm:text-xl">
-                7. Escalation Process
-              </h2>
+              <HeadingType as="h2" id="gr-7" text="7. Escalation Process" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 If your initial grievance submission is not resolved satisfactorily within the
                 published timeline, reply to your existing ticket or submit a follow-up noting{' '}
@@ -193,9 +179,7 @@ export default function GrievanceRedressalPage() {
             </section>
 
             <section aria-labelledby="gr-8">
-              <h2 id="gr-8" className="text-lg font-bold text-mmt-green sm:text-xl">
-                8. Grievance Officer Details
-              </h2>
+              <HeadingType as="h2" id="gr-8" text="8. Grievance Officer Details" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <div className="mt-3 rounded-2xl border border-slate-200 bg-mmt-neutral/60 p-5 text-sm">
                 <p>
                   <strong className="text-mmt-black">Grievance Officer Name:</strong>{' '}
@@ -224,12 +208,16 @@ export default function GrievanceRedressalPage() {
               </div>
             </section>
 
-            <section aria-labelledby="gr-form-heading" className="border-t border-slate-200 pt-8">
-              <h2 id="gr-form-heading" className="text-xl font-bold text-mmt-black sm:text-2xl">
-                <span className="text-mmt-green">Submit a Grievance </span>
-                <span className="text-mmt-black">Online</span>
-              </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
+            <section aria-labelledby="gr-form-heading" className="border-t border-slate-200 pt-8 text-center">
+              <SplitHeading
+                as="h2"
+                id="gr-form-heading"
+                greenText="Submit a Grievance"
+                blackText="Online"
+                showGoldLine
+                className="text-xl sm:text-2xl"
+              />
+              <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600">
                 Complete the form below to log a complaint or data correction request
                 directly with MMT Education.
               </p>

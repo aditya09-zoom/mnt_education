@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminApi, logActivity } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { findDuplicateByNameOrSlug, isUniqueViolationError } from '@/lib/validation/duplicates';
 import { courseSchema } from '@shared/schemas';
 
 export async function GET(req: NextRequest) {
@@ -61,6 +62,17 @@ export async function POST(req: NextRequest) {
   }
 
   const supabase = await createServerSupabaseClient();
+  const duplicateError = await findDuplicateByNameOrSlug(supabase, {
+    table: 'courses',
+    nameColumn: 'name',
+    nameValue: parsed.data.name,
+    slugValue: parsed.data.slug,
+    label: 'Course',
+  });
+  if (duplicateError) {
+    return NextResponse.json({ success: false, error: duplicateError }, { status: 409 });
+  }
+
   const { data, error: insErr } = await supabase
     .from('courses')
     .insert({
@@ -74,6 +86,12 @@ export async function POST(req: NextRequest) {
     .single();
 
   if (insErr) {
+    if (isUniqueViolationError(insErr)) {
+      return NextResponse.json(
+        { success: false, error: `Data already present: Course "${parsed.data.name}" already exists.` },
+        { status: 409 }
+      );
+    }
     return NextResponse.json({ success: false, error: insErr.message }, { status: 400 });
   }
 

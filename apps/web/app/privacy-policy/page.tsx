@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/colleges/Breadcrumbs';
-import { SplitHeading } from '@/components/animations/SplitHeading';
+import { HeadingType, SplitHeading } from '@/components/animations/SplitHeading';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/seo/schema';
@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
 
       <main className="bg-white py-10 sm:py-14">
         <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <header className="border-b border-slate-200 pb-6 text-center sm:text-left">
+          <header className="border-b border-slate-200 pb-6 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-3 py-1 text-xs font-semibold uppercase tracking-wider text-mmt-green">
               <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
               Data Protection &amp; Privacy
@@ -82,9 +82,7 @@ export default function PrivacyPolicyPage() {
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700 sm:text-base">
             <section aria-labelledby="pp-1">
-              <h2 id="pp-1" className="text-lg font-bold text-mmt-green sm:text-xl">
-                1. Introduction
-              </h2>
+              <HeadingType as="h2" id="pp-1" text="1. Introduction" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 We respect your privacy and are committed to transparent handling of
                 personal data submitted while researching colleges, reading articles,
@@ -95,9 +93,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-2">
-              <h2 id="pp-2" className="text-lg font-bold text-mmt-green sm:text-xl">
-                2. Information Collected From Users
-              </h2>
+              <HeadingType as="h2" id="pp-2" text="2. Information Collected From Users" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Depending on how you interact with MMT Education, we collect information
                 directly submitted through registration, counselling, or grievance forms,
@@ -107,9 +103,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-3">
-              <h2 id="pp-3" className="text-lg font-bold text-mmt-green sm:text-xl">
-                3. Personal Information (Name, Email, Mobile Number)
-              </h2>
+              <HeadingType as="h2" id="pp-3" text="3. Personal Information (Name, Email, Mobile Number)" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 When you register an account or submit an enquiry or grievance, we collect
                 identifying contact details including your <strong>Full Name</strong>,{' '}
@@ -119,9 +113,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-4">
-              <h2 id="pp-4" className="text-lg font-bold text-mmt-green sm:text-xl">
-                4. Account Registration Information
-              </h2>
+              <HeadingType as="h2" id="pp-4" text="4. Account Registration Information" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Student account signups and logins are managed via Supabase Authentication
                 (`auth.users`) alongside your student profile record (`profiles`), which
@@ -132,9 +124,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-5">
-              <h2 id="pp-5" className="text-lg font-bold text-mmt-green sm:text-xl">
-                5. College Enquiry and Counselling Form Information
-              </h2>
+              <HeadingType as="h2" id="pp-5" text="5. College Enquiry and Counselling Form Information" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 When logged-in students submit a booking via{' '}
                 <Link
@@ -151,9 +141,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-6">
-              <h2 id="pp-6" className="text-lg font-bold text-mmt-green sm:text-xl">
-                6. Device, Browser and Usage Information
-              </h2>
+              <HeadingType as="h2" id="pp-6" text="6. Device, Browser and Usage Information" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Standard web servers and optional analytics tools may automatically record
                 non-identifying technical telemetry such as browser type, viewport/device
@@ -163,9 +151,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-7">
-              <h2 id="pp-7" className="text-lg font-bold text-mmt-green sm:text-xl">
-                7. How Personal Information Is Used
-              </h2>
+              <HeadingType as="h2" id="pp-7" text="7. How Personal Information Is Used" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <ul className="mt-2.5 list-disc space-y-1.5 pl-6">
                 <li>To authenticate student accounts and secure access to `/free-counselling`.</li>
                 <li>To record and track counselling requests and grievance submissions.</li>
@@ -175,9 +161,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-8">
-              <h2 id="pp-8" className="text-lg font-bold text-mmt-green sm:text-xl">
-                8. Communication and Enquiry Follow-Ups
-              </h2>
+              <HeadingType as="h2" id="pp-8" text="8. Communication and Enquiry Follow-Ups" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 When you request Free Counselling or submit a grievance, MMT Education
                 counsellors or authorized administrators may contact you via phone call, SMS,
@@ -187,9 +171,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-9">
-              <h2 id="pp-9" className="text-lg font-bold text-mmt-green sm:text-xl">
-                9. College Recommendations and Educational Guidance
-              </h2>
+              <HeadingType as="h2" id="pp-9" text="9. College Recommendations and Educational Guidance" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Academic preferences you select (such as stream like Engineering or Law, or
                 location like Noida and Greater Noida) help us present relevant college
@@ -198,9 +180,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-10">
-              <h2 id="pp-10" className="text-lg font-bold text-mmt-green sm:text-xl">
-                10. Cookies and Similar Technologies
-              </h2>
+              <HeadingType as="h2" id="pp-10" text="10. Cookies and Similar Technologies" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 MMT Education uses essential HTTP/browser cookies managed by Supabase SSR to
                 keep signed-in students authenticated across page refreshes and route
@@ -211,9 +191,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-11">
-              <h2 id="pp-11" className="text-lg font-bold text-mmt-green sm:text-xl">
-                11. Analytics and Website Performance Tracking
-              </h2>
+              <HeadingType as="h2" id="pp-11" text="11. Analytics and Website Performance Tracking" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 When configured by the website administrator, aggregate page-view and
                 non-personally-identifiable interaction events (for example, indicating that
@@ -224,9 +202,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-12">
-              <h2 id="pp-12" className="text-lg font-bold text-mmt-green sm:text-xl">
-                12. Sharing of Information With Service Providers or Partners
-              </h2>
+              <HeadingType as="h2" id="pp-12" text="12. Sharing of Information With Service Providers or Partners" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 We do not sell student contact lists indiscriminately. However, information
                 may be processed by or shared with:
@@ -250,9 +226,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-13">
-              <h2 id="pp-13" className="text-lg font-bold text-mmt-green sm:text-xl">
-                13. Data Storage and Security
-              </h2>
+              <HeadingType as="h2" id="pp-13" text="13. Data Storage and Security" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Account credentials and student enquiries are stored inside hosted Supabase
                 PostgreSQL infrastructure protected by Row Level Security (RLS) policies, so
@@ -265,9 +239,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-14">
-              <h2 id="pp-14" className="text-lg font-bold text-mmt-green sm:text-xl">
-                14. Data Retention
-              </h2>
+              <HeadingType as="h2" id="pp-14" text="14. Data Retention" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 We retain student profile and enquiry records for as long as needed to
                 deliver counselling support, maintain platform records, or fulfill statutory
@@ -276,9 +248,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-15">
-              <h2 id="pp-15" className="text-lg font-bold text-mmt-green sm:text-xl">
-                15. User Rights and Requests
-              </h2>
+              <HeadingType as="h2" id="pp-15" text="15. User Rights and Requests" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Subject to applicable Indian data protection law (including principles under
                 the Digital Personal Data Protection framework, where applicable), you may
@@ -289,9 +259,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-16">
-              <h2 id="pp-16" className="text-lg font-bold text-mmt-green sm:text-xl">
-                16. Account Deletion and Data Deletion Requests
-              </h2>
+              <HeadingType as="h2" id="pp-16" text="16. Account Deletion and Data Deletion Requests" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Registered students can log out at any time from Free Counselling and may
                 request deletion of their account profile and stored counselling records by
@@ -307,9 +275,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-17">
-              <h2 id="pp-17" className="text-lg font-bold text-mmt-green sm:text-xl">
-                17. Children&apos;s Privacy and Information Handling
-              </h2>
+              <HeadingType as="h2" id="pp-17" text="17. Children&apos;s Privacy and Information Handling" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Many college applicants researching undergraduate courses are minors aged
                 16–18. Visitors under 18 years of age should create accounts or submit
@@ -320,9 +286,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-18">
-              <h2 id="pp-18" className="text-lg font-bold text-mmt-green sm:text-xl">
-                18. Third-Party Website Privacy
-              </h2>
+              <HeadingType as="h2" id="pp-18" text="18. Third-Party Website Privacy" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Clicking external links to university admissions portals or official college
                 websites directs you outside MMT Education. Those external sites operate under
@@ -332,9 +296,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-19">
-              <h2 id="pp-19" className="text-lg font-bold text-mmt-green sm:text-xl">
-                19. Policy Updates
-              </h2>
+              <HeadingType as="h2" id="pp-19" text="19. Policy Updates" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 We may revise this Privacy Policy as platform features, analytics tools, or
                 applicable Indian regulations evolve. Material updates will be reflected on
@@ -343,9 +305,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section aria-labelledby="pp-20">
-              <h2 id="pp-20" className="text-lg font-bold text-mmt-green sm:text-xl">
-                20. Contact Details for Privacy-Related Questions
-              </h2>
+              <HeadingType as="h2" id="pp-20" text="20. Contact Details for Privacy-Related Questions" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <div className="mt-3 rounded-2xl border border-slate-200 bg-mmt-neutral/60 p-5 text-sm">
                 <p>
                   <strong className="text-mmt-black">Privacy Contact / Entity:</strong> MMT

@@ -5,8 +5,10 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/colleges/Breadcrumbs';
-import { SplitHeading } from '@/components/animations/SplitHeading';
+import { LoadingLinkButton } from '@/components/LoadingButton';
+import { HeadingType, SplitHeading } from '@/components/animations/SplitHeading';
 import { WishlistButton } from '@/components/colleges/CollegeCardActions';
+import { CollegeImage } from '@/components/colleges/CollegeImage';
 import { useStudentPortal } from '@/components/student/StudentPortalProvider';
 import {
   formatCollegeType,
@@ -293,6 +295,40 @@ const COMPARISON_ROWS: ComparisonRowDef[] = [
     ),
   },
   {
+    id: 'mbbs-intake',
+    label: 'MBBS Seat Intake',
+    getComparableKey: (c) => {
+      const mbbs = c.courses.find((cr) => cr.degree.toUpperCase() === 'MBBS');
+      const seats = c.medical_details?.mbbs_intake ?? mbbs?.total_seats;
+      return seats != null ? String(seats) : '';
+    },
+    renderValue: (c) => {
+      const mbbs = c.courses.find((cr) => cr.degree.toUpperCase() === 'MBBS');
+      const seats = c.medical_details?.mbbs_intake ?? mbbs?.total_seats;
+      return seats != null ? `${seats} Seats / yr` : 'Not Available';
+    },
+  },
+  {
+    id: 'attached-hospital',
+    label: 'Attached Hospital & Beds',
+    getComparableKey: (c) =>
+      (c.medical_details?.attached_hospital || '').toLowerCase(),
+    renderValue: (c) => {
+      const hosp = c.medical_details?.attached_hospital;
+      const beds = c.medical_details?.hospital_beds;
+      if (hosp && beds != null) {
+        return `${hosp} (${beds.toLocaleString('en-IN')}+ Beds)`;
+      }
+      if (hosp) return hosp;
+      const hospFac = c.facilities.find((f) =>
+        f.name.toLowerCase().includes('hospital')
+      );
+      return hospFac
+        ? hospFac.description || hospFac.name
+        : 'Not Available';
+    },
+  },
+  {
     id: 'hostel',
     label: 'Hostel Facility',
     getComparableKey: (c) => getHostelLabel(c).toLowerCase(),
@@ -468,9 +504,9 @@ export function CompareClient({
               ]}
             />
 
-            <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="text-center sm:text-left">
-                <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <div className="mt-4 flex flex-col gap-5 lg:items-center">
+              <div className="text-center">
+                <div className="flex flex-wrap items-center justify-center gap-2">
                   <span className="inline-flex items-center rounded-full border border-mmt-gold/50 bg-mmt-tint/70 px-3 py-1 text-xs font-bold text-mmt-green">
                     Side-by-Side Comparison
                   </span>
@@ -483,12 +519,12 @@ export function CompareClient({
                   as="h1"
                   greenText="Compare"
                   blackText="Colleges"
-                  align="left"
-                  mobileCenter="sm"
+                  align="center"
+                  immediate
                   className="mt-3 text-3xl sm:text-4xl"
                 />
 
-                <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mx-0 sm:text-base">
+                <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
                   Evaluate fees, average placements, accreditations, entrance exams, and campus
                   facilities across up to 4 institutions in one structured view.
                 </p>
@@ -520,7 +556,9 @@ export function CompareClient({
                     <option value="">
                       {colleges.length >= maxCompare
                         ? 'Max 4 colleges selected'
-                        : `+ Add College (${availableOptions.length} available)`}
+                        : availableOptions.length === 0 && pickerSearch.trim()
+                          ? `No colleges match "${pickerSearch.trim()}"`
+                          : `+ Add College (${availableOptions.length} available)`}
                     </option>
                     {availableOptions.map((opt) => (
                       <option key={opt.id} value={opt.id}>
@@ -561,20 +599,14 @@ export function CompareClient({
                     </button>
 
                     <div className="flex items-start gap-2.5 pr-7">
-                      {college.logo_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={college.logo_url}
-                          alt={`${college.name} logo`}
-                          width={40}
-                          height={40}
-                          className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-0.5"
-                        />
-                      ) : (
-                        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-mmt-tint text-[11px] font-extrabold text-mmt-green">
-                          {college.name.slice(0, 2).toUpperCase()}
-                        </div>
-                      )}
+                      <CollegeImage
+                        src={college.logo_url}
+                        alt={`${college.name} logo`}
+                        collegeName={college.name}
+                        variant="logo"
+                        className="h-10 w-10 rounded-lg text-[11px]"
+                        imgClassName="p-0.5"
+                      />
                       <div className="min-w-0">
                         <Link
                           href={`/colleges/${college.slug}`}
@@ -635,20 +667,25 @@ export function CompareClient({
                   <path d="M4 4l5 5" />
                 </svg>
               </div>
-              <h2 className="mt-4 text-xl font-extrabold text-mmt-black">
-                No Colleges Selected for Comparison
-              </h2>
+              <HeadingType
+                as="h2"
+                text="No Colleges Selected for Comparison"
+                className="mt-4 text-xl font-extrabold text-mmt-black"
+              />
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
                 Choose up to 4 colleges from the selector above or click &ldquo;Compare&rdquo; on
                 any college card to evaluate fees, placements, courses, and facilities side by side.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <Link
+                <LoadingLinkButton
                   href="/colleges"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-mmt-green px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-mmt-forest"
+                  variant="primary"
+                  size="md"
+                  rounded="full"
+                  loadingText="Opening..."
                 >
                   Browse Colleges →
-                </Link>
+                </LoadingLinkButton>
                 <button
                   type="button"
                   onClick={() => pickerSelectRef.current?.focus()}
@@ -661,13 +698,13 @@ export function CompareClient({
           ) : (
             <div className="space-y-4">
               {/* Highlight & Filter Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-sm">
-                <h2
+              <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 text-center shadow-sm sm:flex-row">
+                <HeadingType
+                  as="h2"
                   id="compare-table-heading"
+                  text="Detailed Parameter Comparison"
                   className="text-sm font-bold text-mmt-black sm:text-base"
-                >
-                  Detailed Parameter Comparison
-                </h2>
+                />
 
                 <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-mmt-black sm:text-sm">
                   <label className="flex cursor-pointer items-center gap-2">
@@ -718,20 +755,14 @@ export function CompareClient({
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-center gap-2.5">
-                              {college.logo_url ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  src={college.logo_url}
-                                  alt={`${college.name} logo`}
-                                  width={44}
-                                  height={44}
-                                  className="h-11 w-11 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"
-                                />
-                              ) : (
-                                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 bg-mmt-tint text-xs font-extrabold text-mmt-green">
-                                  {college.name.slice(0, 2).toUpperCase()}
-                                </div>
-                              )}
+                              <CollegeImage
+                                src={college.logo_url}
+                                alt={`${college.name} logo`}
+                                collegeName={college.name}
+                                variant="logo"
+                                className="h-11 w-11 rounded-xl text-xs"
+                                imgClassName="p-1"
+                              />
                               <div className="min-w-0">
                                 <Link
                                   href={`/colleges/${college.slug}`}

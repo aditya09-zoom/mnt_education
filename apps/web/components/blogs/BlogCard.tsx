@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { BlogListItem } from '@/lib/blogs/types';
 import { formatDateReadable } from '@/lib/colleges/format';
+import TextType from '@/components/animations/TextType';
+import { LoadingLinkButton } from '@/components/LoadingButton';
 
 export function BlogCard({
   blog,
@@ -49,8 +51,29 @@ export function BlogCard({
                 <span className="text-slate-500">{blog.reading_time_minutes} min read</span>
               </div>
 
-              <h2 className="mt-4 text-xl font-bold leading-snug text-mmt-black transition group-hover:text-mmt-green sm:text-2xl lg:text-[26px]">
-                <Link href={`/blog/${blog.slug}`}>{blog.title}</Link>
+              <h2 className="mt-4 text-center text-xl font-bold leading-snug text-mmt-black transition group-hover:text-mmt-green sm:text-2xl lg:text-[26px]">
+                <Link href={`/blog/${blog.slug}`} className="inline-block w-full">
+                  <TextType
+                    text={[blog.title]}
+                    typingSpeed={75}
+                    pauseDuration={1500}
+                    deletingSpeed={50}
+                    deleteMode="backspace"
+                    typeEffect="none"
+                    mistakes={0}
+                    cursorStyle="underscore"
+                    cursorGlide
+                    showCursor
+                    cursorColor="currentColor"
+                    prefixColor="currentColor"
+                    cursorBlinkDuration={0.5}
+                    cursorCharacter="_"
+                    prefix=""
+                    startOnVisible
+                    loop
+                    reserveSpace
+                  />
+                </Link>
               </h2>
 
               {blog.short_description && (
@@ -64,15 +87,19 @@ export function BlogCard({
               <span className="text-xs font-medium text-slate-500">
                 By {blog.author_name || 'MMT Education Editorial Team'}
               </span>
-              <Link
+              <LoadingLinkButton
                 href={`/blog/${blog.slug}`}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:border-mmt-gold/70 hover:bg-mmt-forest"
+                variant="primary"
+                size="sm"
+                rounded="full"
+                loadingText="Opening..."
+                className="min-h-[42px] px-5 py-2 text-xs"
               >
                 <span>Read More</span>
                 <span className="text-mmt-gold-soft" aria-hidden="true">
                   →
                 </span>
-              </Link>
+              </LoadingLinkButton>
             </div>
           </div>
         </div>

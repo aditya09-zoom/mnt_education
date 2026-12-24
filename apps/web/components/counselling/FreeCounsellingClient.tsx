@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient, isSupabaseBrowserConfigured } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/seo/analytics";
+import { HeadingType, SplitHeading } from "@/components/animations/SplitHeading";
 import { LoadingButton } from "@/components/LoadingButton";
 
 export interface CounsellingCollegeOption {
@@ -101,6 +102,10 @@ export default function FreeCounsellingClient({
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [enquiries, setEnquiries] = useState<CounsellingEnquiryItem[]>(initialEnquiries);
 
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+
   const selectedCollege = useMemo(
     () => colleges.find((c) => c.id === selectedCollegeId) ?? null,
     [colleges, selectedCollegeId]
@@ -144,7 +149,12 @@ export default function FreeCounsellingClient({
 
     const errors = validate();
     setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) return;
+    if (Object.keys(errors).length > 0) {
+      if (errors.studentName) nameRef.current?.focus();
+      else if (errors.phone) phoneRef.current?.focus();
+      else if (errors.email) emailRef.current?.focus();
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -238,12 +248,16 @@ export default function FreeCounsellingClient({
         </div>
 
         {/* Hero Heading */}
-        <div className="mb-10 max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-tight text-mmt-black sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
-            <span className="text-mmt-green">Book Your Free </span>
-            <span className="text-mmt-black">Admission Counselling</span>
-          </h1>
-          <div className="mt-3 h-0.5 w-16 rounded-full bg-mmt-gold" aria-hidden="true" />
+        <div className="mx-auto mb-10 max-w-3xl text-center">
+          <SplitHeading
+            as="h1"
+            greenText="Book Your Free"
+            blackText="Admission Counselling"
+            align="center"
+            immediate
+            showGoldLine
+            className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
+          />
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             Share your preferred course, location, or shortlisted college. Our MMT Education
             counsellors provide transparent guidance on eligibility, fees, scholarships, and
@@ -255,8 +269,12 @@ export default function FreeCounsellingClient({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Form Card */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_36px_-14px_rgba(6,75,53,0.12)] sm:p-8 lg:col-span-7">
-            <div className="mb-6">
-              <h2 className="text-xl font-bold text-mmt-black">Counselling Request Form</h2>
+            <div className="mb-6 text-center">
+              <HeadingType
+                as="h2"
+                text="Counselling Request Form"
+                className="text-xl font-bold text-mmt-black"
+              />
               <p className="mt-1 text-sm text-slate-500">
                 Signed in as <span className="font-medium text-slate-700">{user.email}</span>
               </p>
@@ -288,16 +306,22 @@ export default function FreeCounsellingClient({
                     Full Name <span className="text-red-600">*</span>
                   </label>
                   <input
+                    ref={nameRef}
                     id="counselling-name"
                     type="text"
                     autoComplete="name"
                     value={studentName}
+                    aria-invalid={Boolean(fieldErrors.studentName)}
                     onChange={(e) => {
                       setStudentName(e.target.value);
                       if (fieldErrors.studentName) setFieldErrors((p) => ({ ...p, studentName: "" }));
                     }}
                     placeholder="Enter your full name"
-                    className="min-h-[46px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-mmt-black outline-none transition focus:border-mmt-green focus:ring-2 focus:ring-mmt-green/15"
+                    className={`min-h-[46px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-mmt-black outline-none transition focus:ring-2 ${
+                      fieldErrors.studentName
+                        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                        : "border-slate-300 focus:border-mmt-green focus:ring-mmt-green/15"
+                    }`}
                   />
                   {fieldErrors.studentName && (
                     <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.studentName}</p>
@@ -309,17 +333,23 @@ export default function FreeCounsellingClient({
                     Mobile Number <span className="text-red-600">*</span>
                   </label>
                   <input
+                    ref={phoneRef}
                     id="counselling-phone"
                     type="tel"
                     inputMode="numeric"
                     autoComplete="tel"
                     value={phone}
+                    aria-invalid={Boolean(fieldErrors.phone)}
                     onChange={(e) => {
                       setPhone(e.target.value);
                       if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: "" }));
                     }}
                     placeholder="10-digit mobile number"
-                    className="min-h-[46px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-mmt-black outline-none transition focus:border-mmt-green focus:ring-2 focus:ring-mmt-green/15"
+                    className={`min-h-[46px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-mmt-black outline-none transition focus:ring-2 ${
+                      fieldErrors.phone
+                        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                        : "border-slate-300 focus:border-mmt-green focus:ring-mmt-green/15"
+                    }`}
                   />
                   {fieldErrors.phone && (
                     <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.phone}</p>
@@ -332,16 +362,22 @@ export default function FreeCounsellingClient({
                   Email Address <span className="text-red-600">*</span>
                 </label>
                 <input
+                  ref={emailRef}
                   id="counselling-email"
                   type="email"
                   autoComplete="email"
                   value={email}
+                  aria-invalid={Boolean(fieldErrors.email)}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: "" }));
                   }}
                   placeholder="you@example.com"
-                  className="min-h-[46px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-mmt-black outline-none transition focus:border-mmt-green focus:ring-2 focus:ring-mmt-green/15"
+                  className={`min-h-[46px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-mmt-black outline-none transition focus:ring-2 ${
+                    fieldErrors.email
+                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                      : "border-slate-300 focus:border-mmt-green focus:ring-mmt-green/15"
+                  }`}
                 />
                 {fieldErrors.email && (
                   <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.email}</p>
@@ -435,8 +471,12 @@ export default function FreeCounsellingClient({
           {/* Sidebar: Counselling Process & Submitted Requests */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-mmt-neutral/70 p-6">
-              <h2 className="text-lg font-bold text-mmt-black">How Our Free Counselling Works</h2>
-              <div className="mt-2 h-0.5 w-12 rounded-full bg-mmt-gold" aria-hidden="true" />
+              <HeadingType
+                as="h2"
+                text="How Our Free Counselling Works"
+                className="text-lg font-bold text-mmt-black"
+              />
+              <div className="mx-auto mt-2 h-0.5 w-12 rounded-full bg-mmt-gold" aria-hidden="true" />
               <div className="mt-5 space-y-4">
                 {roadmapSteps.map((item) => (
                   <div
@@ -456,8 +496,12 @@ export default function FreeCounsellingClient({
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-bold text-mmt-black">Your Counselling Requests</h2>
+              <div className="flex flex-col items-center justify-center gap-2 text-center">
+                <HeadingType
+                  as="h2"
+                  text="Your Counselling Requests"
+                  className="text-lg font-bold text-mmt-black"
+                />
                 <span className="rounded-full bg-mmt-tint px-2.5 py-0.5 text-xs font-semibold text-mmt-green">
                   {enquiries.length}
                 </span>

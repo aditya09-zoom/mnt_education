@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminApi, logActivity } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { syncCollegeChildRelations } from '@/lib/colleges/persistence';
+import { syncCollegeChildRelations, isMissingTableError } from '@/lib/colleges/persistence';
+import { safeSoftOrPendingDelete } from '@/lib/undo';
+import { findDuplicateCollege, isUniqueViolationError } from '@/lib/validation/duplicates';
 import { collegeBasicSchema } from '@shared/schemas';
 
 export async function GET(
@@ -39,7 +41,7 @@ export async function GET(
     return NextResponse.json({ success: false, error: 'College not found' }, { status: 404 });
   }
 
-  const [seoRes, ratingRes] = await Promise.all([
+  const [seoRes, ratingRes, medicalRes] = await Promise.all([
     supabase
       .from('seo_metadata')
       .select('*')
@@ -51,12 +53,23 @@ export async function GET(
       .select('average_rating, review_count')
       .eq('college_id', id)
       .maybeSingle(),
+    supabase
+      .from('college_medical_details')
+      .select('*')
+      .eq('college_id', id)
+      .maybeSingle(),
   ]);
+
+  const medicalDetails =
+    medicalRes.error && isMissingTableError(medicalRes.error)
+      ? null
+      : (medicalRes.data ?? null);
 
   return NextResponse.json({
     success: true,
     data: {
       ...college,
+      medical_details: medicalDetails,
       seo: seoRes.data ?? null,
       rating_stats: ratingRes.data ?? { average_rating: null, review_count: 0 },
     },
@@ -109,6 +122,15 @@ export async function PATCH(
         { success: false, error: parsed.error.issues[0]?.message || 'Validation failed' },
         { status: 400 }
       );
+    }
+
+    const duplicateError = await findDuplicateCollege(supabase, {
+      name: parsed.data.name,
+      slug: parsed.data.slug,
+      excludeId: id,
+    });
+    if (duplicateError) {
+      return NextResponse.json({ success: false, error: duplicateError }, { status: 409 });
     }
 
     const updateFields: Record<string, unknown> = {
@@ -203,25 +225,16 @@ export async function DELETE(
 
   const { id } = await params;
   const supabase = await createServerSupabaseClient();
-
-  const { data, error: delErr } = await supabase
-    .from('colleges')
-    .update({ deleted_at: new Date().toISOString() })
-    .eq('id', id)
-    .select('name')
-    .single();
-
-  if (delErr) {
-    return NextResponse.json({ success: false, error: delErr.message }, { status: 400 });
-  }
-
-  await logActivity({
-    adminId: session.userId,
-    action: 'deleted',
+  const res = await safeSoftOrPendingDelete({
+    supabase,
     module: 'colleges',
-    entityId: id,
-    entityLabel: data?.name,
+    id,
+    adminId: session.userId,
   });
 
-  return NextResponse.json({ success: true });
+  if (!res.ok) {
+    return NextResponse.json({ success: false, error: res.error }, { status: res.status || 400 });
+  }
+
+  return NextResponse.json({ success: true, mode: res.mode, deleteToken: res.deleteToken });
 }

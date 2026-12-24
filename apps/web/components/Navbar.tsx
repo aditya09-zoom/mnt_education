@@ -57,7 +57,8 @@ const topCollegeStreams: StreamCategory[] = [
     label: "Top Management Colleges",
     shortLabel: "Management",
     streamParam: "Management",
-    description: "MBA, PGDM & BBA business schools with placement records",
+    description:
+      "Pan-India MBA/PGDM, BBA/BMS/IPM & Executive MBA business schools by fees, exams & placements",
   },
   {
     id: "commerce",
@@ -143,6 +144,34 @@ const featuredCollegeLinks: FeaturedCollegeLink[] = [
     stateLabel: "Greater Noida, UP",
     stream: "Law",
     href: "/colleges/school-of-law-and-legal-affairs-noida-international-university-greater-noida",
+  },
+  {
+    label: "AIIMS New Delhi",
+    city: "New Delhi",
+    stateLabel: "New Delhi, Delhi",
+    stream: "Medical",
+    href: "/colleges/aiims-new-delhi",
+  },
+  {
+    label: "King George's Medical University (KGMU)",
+    city: "Lucknow",
+    stateLabel: "Lucknow, UP",
+    stream: "Medical",
+    href: "/colleges/king-georges-medical-university-lucknow",
+  },
+  {
+    label: "GIMS Greater Noida",
+    city: "Greater Noida",
+    stateLabel: "Greater Noida, UP",
+    stream: "Medical",
+    href: "/colleges/government-institute-of-medical-sciences-greater-noida",
+  },
+  {
+    label: "Maulana Azad Medical College (MAMC)",
+    city: "New Delhi",
+    stateLabel: "New Delhi, Delhi",
+    stream: "Medical",
+    href: "/colleges/maulana-azad-medical-college-new-delhi",
   },
 ];
 
@@ -559,13 +588,17 @@ export default function Navbar() {
                                     return (
                                       <li key={stream.id}>
                                         <Link
-                                          href={buildCollegeHref({
-                                            state: "Uttar Pradesh",
-                                            stream: stream.streamParam,
-                                            view: stream.streamParam
-                                              ? undefined
-                                              : "all",
-                                          })}
+                                          href={
+                                            stream.id === "management"
+                                              ? "/management-colleges"
+                                              : buildCollegeHref({
+                                                  state: "Uttar Pradesh",
+                                                  stream: stream.streamParam,
+                                                  view: stream.streamParam
+                                                    ? undefined
+                                                    : "all",
+                                                })
+                                          }
                                           onMouseEnter={() =>
                                             setSelectedStreamId(stream.id)
                                           }
@@ -714,19 +747,51 @@ export default function Navbar() {
                                     </p>
                                   </div>
                                   <Link
-                                    href={buildCollegeHref({
-                                      state: "Uttar Pradesh",
-                                      stream: activeStream.streamParam,
-                                      view: activeStream.streamParam
-                                        ? undefined
-                                        : "all",
-                                    })}
+                                    href={
+                                      activeStream.id === "management"
+                                        ? "/management-colleges"
+                                        : buildCollegeHref({
+                                            state: "Uttar Pradesh",
+                                            stream: activeStream.streamParam,
+                                            view: activeStream.streamParam
+                                              ? undefined
+                                              : "all",
+                                          })
+                                    }
                                     onClick={closeDesktopDropdown}
                                     className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mmt-green px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-mmt-forest"
                                   >
                                     View All <span aria-hidden="true">→</span>
                                   </Link>
                                 </div>
+
+                                {activeStream.id === "management" && (
+                                  <div className="mb-3 rounded-xl border border-slate-100 bg-mmt-neutral/60 p-2.5">
+                                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-mmt-green">
+                                      Management Programs (Pan-India)
+                                    </p>
+                                    <div className="grid grid-cols-2 gap-1.5">
+                                      {[
+                                        { label: "All Management Colleges", href: "/management-colleges" },
+                                        { label: "MBA / PGDM Colleges", href: "/mba-colleges" },
+                                        { label: "BBA / BMS / IPM Colleges", href: "/bba-colleges" },
+                                        { label: "Executive MBA Colleges", href: "/executive-mba-colleges" },
+                                        { label: "Maharashtra MBA & BBA", href: "/management-colleges/maharashtra" },
+                                        { label: "Delhi Management Hub", href: "/management-colleges/delhi" },
+                                      ].map((item) => (
+                                        <Link
+                                          key={item.href}
+                                          href={item.href}
+                                          onClick={closeDesktopDropdown}
+                                          className="flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-navy transition hover:bg-tint hover:text-brand"
+                                        >
+                                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-mmt-gold" aria-hidden="true" />
+                                          <span className="truncate">{item.label}</span>
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
 
                                 <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                                   {activeStream.streamParam
@@ -756,13 +821,23 @@ export default function Navbar() {
                                 </div>
 
                                 {(activeStream.id === "law" ||
+                                  activeStream.id === "medical" ||
                                   activeStream.id === "all-up") && (
                                   <div className="mt-4 border-t border-slate-100 pt-3">
                                     <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                                      Featured Institutions in UP
+                                      {activeStream.id === "medical"
+                                        ? "Featured Medical Institutions"
+                                        : "Featured Institutions in UP"}
                                     </p>
                                     <ul className="space-y-1">
-                                      {featuredCollegeLinks
+                                      {(activeStream.id === "medical"
+                                        ? featuredCollegeLinks.filter(
+                                            (c) => c.stream === "Medical"
+                                          )
+                                        : featuredCollegeLinks.filter(
+                                            (c) => c.stream !== "Medical"
+                                          )
+                                      )
                                         .slice(0, 3)
                                         .map((col) => (
                                           <li key={col.href}>
@@ -1232,15 +1307,44 @@ export default function Navbar() {
                                   {topCollegeStreams.map((stream) => (
                                     <li key={stream.id}>
                                       <Link
-                                        href={buildCollegeHref({
-                                          state: "Uttar Pradesh",
-                                          stream: stream.streamParam,
-                                        })}
+                                        href={
+                                          stream.id === "management"
+                                            ? "/management-colleges"
+                                            : buildCollegeHref({
+                                                state: "Uttar Pradesh",
+                                                stream: stream.streamParam,
+                                              })
+                                        }
                                         onClick={closeMobileDrawer}
                                         className="flex min-h-[40px] items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-mmt-black transition hover:bg-mmt-tint hover:text-mmt-green"
                                       >
                                         {stream.label}
                                       </Link>
+                                      {stream.id === "management" && (
+                                        <div className="mb-1 ml-3 mt-0.5 flex flex-wrap gap-1.5 border-l-2 border-mmt-gold/50 pl-2.5">
+                                          <Link
+                                            href="/mba-colleges"
+                                            onClick={closeMobileDrawer}
+                                            className="rounded-full bg-mmt-neutral px-2.5 py-1 text-xs font-semibold text-mmt-green"
+                                          >
+                                            MBA / PGDM
+                                          </Link>
+                                          <Link
+                                            href="/bba-colleges"
+                                            onClick={closeMobileDrawer}
+                                            className="rounded-full bg-mmt-neutral px-2.5 py-1 text-xs font-semibold text-mmt-green"
+                                          >
+                                            BBA / IPM
+                                          </Link>
+                                          <Link
+                                            href="/executive-mba-colleges"
+                                            onClick={closeMobileDrawer}
+                                            className="rounded-full bg-mmt-neutral px-2.5 py-1 text-xs font-semibold text-mmt-green"
+                                          >
+                                            Executive MBA
+                                          </Link>
+                                        </div>
+                                      )}
                                     </li>
                                   ))}
                                 </ul>

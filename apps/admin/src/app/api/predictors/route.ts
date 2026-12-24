@@ -10,18 +10,29 @@ export async function GET(req: NextRequest) {
 
   const year = req.nextUrl.searchParams.get('year');
   const category = req.nextUrl.searchParams.get('category');
+  const page = Math.max(1, Number(req.nextUrl.searchParams.get('page') || 1));
+  const limit = Math.min(100, Math.max(1, Number(req.nextUrl.searchParams.get('limit') || 20)));
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
 
   const supabase = await createServerSupabaseClient();
-  let query = supabase
-    .from('cutoff_data')
-    .select('*, colleges(id, name), courses(id, name), exams(id, name)')
-    .order('academic_year', { ascending: false })
-    .order('round_number', { ascending: true });
+  const buildQuery = (withDeletedFilter: boolean) => {
+    let q = supabase
+      .from('cutoff_data')
+      .select('*, colleges(id, name), courses(id, name), exams(id, name)', { count: 'exact' })
+      .order('academic_year', { ascending: false })
+      .order('round_number', { ascending: true })
+      .range(from, to);
+    if (withDeletedFilter) q = q.is('deleted_at', null);
+    if (year) q = q.eq('academic_year', Number(year));
+    if (category) q = q.eq('category_name', category);
+    return q;
+  };
 
-  if (year) query = query.eq('academic_year', Number(year));
-  if (category) query = query.eq('category_name', category);
-
-  const { data, error: dbErr } = await query;
+  let { data, count, error: dbErr } = await buildQuery(true);
+  if (dbErr && /deleted_at/i.test(dbErr.message)) {
+    ({ data, count, error: dbErr } = await buildQuery(false));
+  }
   if (dbErr) {
     return NextResponse.json({ success: false, error: dbErr.message }, { status: 500 });
   }
@@ -31,10 +42,12 @@ export async function GET(req: NextRequest) {
     .select('*')
     .order('name');
 
+  const total = count ?? 0;
   return NextResponse.json({
     success: true,
     data: data ?? [],
     categories: predictorCategories ?? [],
+    meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
   });
 }
 
@@ -53,6 +66,32 @@ export async function POST(req: NextRequest) {
   }
 
   const supabase = await createServerSupabaseClient();
+  let cutoffDupQuery = supabase
+    .from('cutoff_data')
+    .select('id')
+    .eq('college_id', body.college_id)
+    .eq('academic_year', Number(body.academic_year))
+    .eq('round_number', Number(body.round_number || 1))
+    .ilike('category_name', String(body.category_name).trim())
+    .ilike('domicile', String(body.domicile || 'All India').trim())
+    .limit(1);
+  cutoffDupQuery = body.course_id
+    ? cutoffDupQuery.eq('course_id', body.course_id)
+    : cutoffDupQuery.is('course_id', null);
+  cutoffDupQuery = body.exam_id
+    ? cutoffDupQuery.eq('exam_id', body.exam_id)
+    : cutoffDupQuery.is('exam_id', null);
+  const { data: existingCutoff } = await cutoffDupQuery;
+  if (existingCutoff && existingCutoff.length > 0) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'Data already present: Cutoff record for this college, course, exam, year, round, and category already exists.',
+      },
+      { status: 409 }
+    );
+  }
+
   const { data, error: insErr } = await supabase
     .from('cutoff_data')
     .insert({

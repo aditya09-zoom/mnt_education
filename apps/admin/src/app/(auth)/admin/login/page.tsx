@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -15,7 +15,7 @@ import {
   Building2,
   BookOpen,
 } from 'lucide-react';
-import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { useToast } from '@/components/ui/ToastNotification';
 
 export default function AdminLoginPage() {
@@ -29,6 +29,41 @@ export default function AdminLoginPage() {
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [remainingAttempts, setRemainingAttempts] = useState<number | null>(null);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  const [lockSecondsLeft, setLockSecondsLeft] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get('error') === 'unauthorized') {
+      setError('Access denied. Only authorized administrators can enter the Admin Panel.');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!lockedUntil) {
+      setLockSecondsLeft(0);
+      return;
+    }
+    const updateCountdown = () => {
+      const secs = Math.max(0, Math.ceil((lockedUntil - Date.now()) / 1000));
+      setLockSecondsLeft(secs);
+      if (secs <= 0) {
+        setLockedUntil(null);
+        setRemainingAttempts(null);
+        setError(null);
+      }
+    };
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+    return () => clearInterval(timer);
+  }, [lockedUntil]);
+
+  const isLocked = Boolean(lockedUntil && lockSecondsLeft > 0);
+  const formattedCountdown = `${String(Math.floor(lockSecondsLeft / 60)).padStart(2, '0')}:${String(
+    lockSecondsLeft % 60
+  ).padStart(2, '0')}`;
 
   const handleDemoLogin = async () => {
     setError(null);
@@ -51,6 +86,7 @@ export default function AdminLoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLocked) return;
     setError(null);
 
     if (!supabaseReady) {
@@ -60,42 +96,41 @@ export default function AdminLoginPage() {
 
     setLoading(true);
     try {
-      const supabase = createClient();
-      const { data, error: signInError } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
       });
+      const json = await res.json();
 
-      if (signInError || !data.user) {
-        throw new Error(signInError?.message || 'Invalid email or password.');
+      if (!res.ok || !json.success) {
+        if (typeof json.remainingAttempts === 'number') {
+          setRemainingAttempts(json.remainingAttempts);
+        }
+        if (json.rateLimited && json.lockedUntil) {
+          setLockedUntil(Number(json.lockedUntil));
+        } else if (res.status === 429 && json.retryAfterSeconds) {
+          setLockedUntil(Date.now() + Number(json.retryAfterSeconds) * 1000);
+        }
+        throw new Error(json.error || 'Invalid email or password.');
       }
 
-      // Verify user has an active admin_profiles record
-      const { data: adminProfile, error: profileError } = await supabase
-        .from('admin_profiles')
-        .select('id, is_active, full_name')
-        .eq('id', data.user.id)
-        .single();
+      setRemainingAttempts(null);
+      setLockedUntil(null);
 
-      if (profileError || !adminProfile) {
-        await supabase.auth.signOut();
-        throw new Error(
-          'Access denied. This account does not have administrator privileges.'
-        );
-      }
-
-      if (!adminProfile.is_active) {
-        await supabase.auth.signOut();
-        throw new Error(
-          'Your administrator account is currently inactive. Contact a Super Admin.'
-        );
-      }
+      const nextPath =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('next') || '/admin/dashboard'
+          : '/admin/dashboard';
 
       toast({
-        title: `Welcome back, ${adminProfile.full_name}`,
+        title: `Welcome back, ${json.admin?.fullName || 'Admin'}`,
         variant: 'success',
       });
-      router.push('/admin/dashboard');
+      router.push(nextPath.startsWith('/admin') ? nextPath : '/admin/dashboard');
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in');
@@ -186,9 +221,23 @@ export default function AdminLoginPage() {
           )}
 
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-brand-danger">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
+            <div
+              role="alert"
+              className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-3.5 text-xs font-medium text-red-700"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
+              <div className="space-y-1">
+                <p>{error}</p>
+                {isLocked ? (
+                  <p className="font-semibold text-red-800">
+                    Try again in {formattedCountdown}
+                  </p>
+                ) : remainingAttempts !== null && remainingAttempts > 0 ? (
+                  <p className="text-[11px] text-red-600">
+                    Attempts remaining: {remainingAttempts} of 5
+                  </p>
+                ) : null}
+              </div>
             </div>
           )}
 
@@ -269,7 +318,7 @@ export default function AdminLoginPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || isLocked}
               className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-brand-blue px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 disabled:opacity-60 transition-colors"
             >
               {loading ? (
@@ -277,6 +326,8 @@ export default function AdminLoginPage() {
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Verifying credentials...
                 </>
+              ) : isLocked ? (
+                `Locked (${formattedCountdown})`
               ) : (
                 'Sign in to Admin Panel'
               )}

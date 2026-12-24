@@ -21,7 +21,9 @@ export function DataTable<T extends { id: string }>({
   page = 1,
   totalPages = 1,
   total = 0,
+  limit = 20,
   onPageChange,
+  onLimitChange,
   sortBy,
   onSort,
   selectable,
@@ -36,7 +38,9 @@ export function DataTable<T extends { id: string }>({
   page?: number;
   totalPages?: number;
   total?: number;
+  limit?: number;
   onPageChange?: (page: number) => void;
+  onLimitChange?: (limit: number) => void;
   sortBy?: string;
   onSort?: (key: string) => void;
   selectable?: boolean;
@@ -146,7 +150,9 @@ export function DataTable<T extends { id: string }>({
           page={page}
           totalPages={totalPages}
           total={total}
+          limit={limit}
           onPageChange={onPageChange}
+          onLimitChange={onLimitChange}
         />
       )}
     </div>

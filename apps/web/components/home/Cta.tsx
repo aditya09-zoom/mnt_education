@@ -16,8 +16,8 @@ export default function Cta() {
             aria-hidden="true"
           />
           <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="text-center lg:col-span-6 lg:text-left">
-              <div className="flex justify-center lg:justify-start">
+            <div className="text-center lg:col-span-6">
+              <div className="flex justify-center">
                 <Label tone="gold">Start Your College Search</Label>
               </div>
               <SplitHeading
@@ -25,16 +25,15 @@ export default function Cta() {
                 id="home-cta-heading"
                 greenText="Confused About Which"
                 blackText="College To Pick?"
-                align="left"
-                mobileCenter
+                align="center"
                 className="mt-3 text-2xl leading-tight sm:text-3xl lg:text-4xl"
               />
-              <p className="mx-auto mt-4 max-w-xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base lg:mx-0">
+              <p className="mx-auto mt-4 max-w-xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
                 Explore top colleges in Uttar Pradesh &amp; Delhi NCR, compare verified
                 courses, annual tuition fees, entrance criteria, and placement outcomes
                 in one place.
               </p>
-              <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-mmt-black sm:text-sm lg:justify-start">
+              <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-mmt-black sm:text-sm">
                 {[
                   "Verified Campus Data",
                   "City & Fee Filters",
@@ -51,7 +50,7 @@ export default function Cta() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
                 <Button href="/free-counselling">Book Free Counselling</Button>
                 <Button href="/colleges?state=Uttar%20Pradesh" variant="secondary">
                   Browse Colleges

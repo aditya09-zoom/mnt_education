@@ -371,7 +371,7 @@ export default async function BlogDetailPage({
               {/* Final Counselling CTA */}
               <section
                 aria-labelledby="blog-cta-heading"
-                className="relative mt-10 overflow-hidden rounded-3xl border border-mmt-green/20 bg-white p-6 text-center shadow-md sm:p-8 sm:text-left"
+                className="relative mt-10 overflow-hidden rounded-3xl border border-mmt-green/20 bg-white p-6 text-center shadow-md sm:p-8"
               >
                 <div className="absolute inset-x-0 top-0 h-1 bg-mmt-gold" aria-hidden="true" />
                 <SplitHeading
@@ -379,16 +379,15 @@ export default async function BlogDetailPage({
                   id="blog-cta-heading"
                   greenText="Need Help Shortlisting"
                   blackText="Your Ideal College?"
-                  align="left"
-                  mobileCenter="sm"
+                  align="center"
                   className="text-xl sm:text-2xl"
                 />
-                <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mx-0 sm:text-base">
+                <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
                   Connect with MMT Education advisors for transparent guidance on course
                   eligibility, annual tuition costs, and admission deadlines across Noida,
                   Greater Noida, and Delhi NCR.
                 </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start">
+                <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <Link
                     href="/free-counselling"
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:border-mmt-gold/70 hover:bg-mmt-forest"
@@ -414,18 +413,16 @@ export default async function BlogDetailPage({
             aria-labelledby="recommended-blogs-heading"
             className="mx-auto mt-14 max-w-7xl border-t border-slate-100 px-4 pt-12 sm:px-6 lg:px-8"
           >
-            <div className="mb-6 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:items-end sm:text-left">
-              <div>
+            <div className="mb-6 flex flex-col items-center justify-center gap-3 text-center">
+              <div className="w-full">
                 <SplitHeading
                   as="h2"
                   id="recommended-blogs-heading"
                   greenText="Recommended"
                   blackText="Education Guides"
-                  align="left"
-                  mobileCenter="sm"
+                  align="center"
                   className="text-2xl sm:text-3xl"
                 />
-                <div className="mx-auto mt-2 h-0.5 w-14 rounded-full bg-mmt-gold sm:mx-0" aria-hidden="true" />
               </div>
               <Link
                 href="/blog"

@@ -3,15 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --brand-navy: #14213D;
-  --brand-blue: #2457C5;
-  --brand-light-blue: #EAF2FF;
+  --brand-navy: #0B1B3F;
+  --brand-blue: #2F5BEA;
+  --brand-light-blue: #EEF3FF;
   --brand-bg: #F6F8FC;
   --brand-card: #FFFFFF;
-  --brand-text: #14213D;
+  --brand-text: #0B1B3F;
   --brand-secondary: #64748B;
   --brand-border: #E5EAF2;
-  --brand-amber: #E6B45C;
+  --brand-gold: #F5B83D;
+  --brand-accent: #F97316;
+  --brand-amber: #F5B83D;
 }
 
 html,

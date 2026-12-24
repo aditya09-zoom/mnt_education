@@ -10,6 +10,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { FormField } from '@/components/ui/FormSection';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 import { formatCurrencyINR, formatDateShort } from '@shared/utils';
 import { SCHOLARSHIP_AMOUNT_TYPES, SCHOLARSHIP_TYPES } from '@shared/constants';
 
@@ -56,12 +57,15 @@ export default function ScholarshipsPage() {
   const [status, setStatus] = useState('');
   const [scholarshipType, setScholarshipType] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<ScholarshipRow | null>(null);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ScholarshipRow | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
 
@@ -71,7 +75,7 @@ export default function ScholarshipsPage() {
     try {
       const params = new URLSearchParams({
         page: String(page),
-        limit: '20',
+        limit: String(limit),
       });
       if (search) params.set('search', search);
       if (status) params.set('status', status);
@@ -95,19 +99,33 @@ export default function ScholarshipsPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, status, scholarshipType]);
+  }, [page, limit, search, status, scholarshipType]);
 
   useEffect(() => {
     fetchData();
   }, [fetchData]);
 
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'scholarships',
+    onAfterMutation: fetchData,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
+
   const openCreate = () => {
+    setFormError(null);
     setEditing(null);
     setForm(EMPTY_FORM);
     setModalOpen(true);
   };
 
   const openEdit = (row: ScholarshipRow) => {
+    setFormError(null);
     setEditing(row);
     setForm({
       college_id: row.college_id,
@@ -127,6 +145,7 @@ export default function ScholarshipsPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     setSaving(true);
     try {
       const endpoint = editing ? `/api/scholarships/${editing.id}` : '/api/scholarships';
@@ -148,21 +167,27 @@ export default function ScholarshipsPage() {
       setModalOpen(false);
       fetchData();
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Error', variant: 'error' });
+      const msg = err instanceof Error ? err.message : 'Error';
+      setFormError(msg);
+      toast({ title: msg, variant: 'error' });
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/scholarships/${id}`, { method: 'DELETE' });
-    const json = await res.json();
-    if (res.ok && json.success) {
-      toast({ title: 'Scholarship deleted', variant: 'success' });
+  const handleDelete = async (row: ScholarshipRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/scholarships/${row.id}`,
+      successTitle: 'Scholarship deleted successfully.',
+      undoDescription: `"${row.name}" was removed.`,
+    });
+    if (ok) {
       setDeleteTarget(null);
-      fetchData();
-    } else {
-      toast({ title: json.error || 'Delete failed', variant: 'error' });
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
@@ -288,11 +313,16 @@ export default function ScholarshipsPage() {
       ) : (
         <DataTable
           columns={columns}
-          data={rows}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
           loading={loading}
           page={page}
           totalPages={totalPages}
           total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
           onPageChange={setPage}
           emptyTitle="No scholarships yet"
           emptyDescription="Add college scholarships to display financial aid options on college profiles."
@@ -315,6 +345,11 @@ export default function ScholarshipsPage() {
               </button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
+              {formError && (
+                <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                  {formError}
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <FormField label="College" required>
                   <select
@@ -472,7 +507,8 @@ export default function ScholarshipsPage() {
         title="Delete Scholarship"
         description={`Are you sure you want to delete "${deleteTarget?.name}"?`}
         confirmLabel="Delete"
-        onConfirm={() => deleteTarget && handleDelete(deleteTarget.id)}
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
     </div>

@@ -22,7 +22,7 @@ import { formatCollegeType } from '@/lib/colleges/format';
 import { CollegeCard } from './CollegeCard';
 import { CollegeCardSkeletonGrid } from './CollegeCardSkeleton';
 import { SplitHeading } from '../animations/SplitHeading';
-import { LoadingButton } from '../LoadingButton';
+import { LoadingButton, LoadingLinkButton } from '../LoadingButton';
 import { useStudentPortal } from '../student/StudentPortalProvider';
 
 interface Props {
@@ -34,6 +34,13 @@ interface Props {
   limit: number;
   totalPages: number;
   error: string | null;
+  basePath?: string;
+  panIndiaDefault?: boolean;
+  lockedStream?: string;
+  lockedCourse?: string;
+  lockedState?: string;
+  customSectionTitle?: string;
+  customSectionSubtitle?: string;
 }
 
 interface FilterSectionProps {
@@ -61,14 +68,26 @@ export function CollegeListingClient({
   limit,
   totalPages,
   error,
+  basePath = '/colleges',
+  panIndiaDefault = false,
+  lockedStream,
+  lockedCourse,
+  lockedState,
+  customSectionTitle,
+  customSectionSubtitle,
 }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeParams, setActiveParams] = useState<CollegeFilterParams>(params);
   const { compareIds, maxCompare, clearCompare } = useStudentPortal();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setActiveParams(params);
+  }, [params]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -84,21 +103,37 @@ export function CollegeListingClient({
 
   const navigateWithParams = (patch: Partial<CollegeFilterParams>) => {
     const next: CollegeFilterParams = {
-      ...params,
+      ...activeParams,
       ...patch,
       page: patch.page ?? 1,
     };
-    const url = buildCollegesUrl(next, '/colleges', { forceListing: true });
+    setActiveParams(next);
+    const urlNext: CollegeFilterParams = {
+      ...next,
+      stream: lockedStream ? undefined : next.stream,
+      course: lockedCourse ? undefined : next.course,
+      state: lockedState ? undefined : next.state,
+    };
+    const url = buildCollegesUrl(urlNext, basePath, {
+      forceListing: basePath === '/colleges',
+    });
     startTransition(() => {
       router.push(url, { scroll: false });
     });
   };
 
   const clearAllFilters = () => {
+    const resetParams: CollegeFilterParams = {
+      sort: activeParams.sort,
+      ...(lockedStream ? { stream: activeParams.stream } : {}),
+      ...(lockedCourse ? { course: activeParams.course } : {}),
+      ...(lockedState ? { state: activeParams.state } : {}),
+    };
+    setActiveParams(resetParams);
     const url = buildCollegesUrl(
-      { sort: params.sort },
-      '/colleges',
-      { forceListing: true }
+      { sort: activeParams.sort },
+      basePath,
+      { forceListing: basePath === '/colleges' }
     );
     startTransition(() => {
       router.push(url, { scroll: false });
@@ -107,20 +142,28 @@ export function CollegeListingClient({
   };
 
   const toggleCollegeType = (typeVal: string) => {
-    const current = new Set(params.type ?? []);
-    if (current.has(typeVal)) {
-      current.delete(typeVal);
+    const upper = typeVal.toUpperCase();
+    const current = new Set(
+      (activeParams.type ?? []).map((t) => t.toUpperCase())
+    );
+    if (current.has(upper)) {
+      current.delete(upper);
     } else {
-      current.add(typeVal);
+      current.add(upper);
     }
     navigateWithParams({ type: current.size > 0 ? [...current] : undefined });
   };
 
-  const activeFilterCount = countActiveFilters(params);
+  const activeFilterCount = countActiveFilters({
+    ...activeParams,
+    stream: lockedStream ? undefined : activeParams.stream,
+    course: lockedCourse ? undefined : activeParams.course,
+    state: lockedState ? undefined : activeParams.state,
+  });
 
-  const visibleCourseOptions = params.stream
+  const visibleCourseOptions = activeParams.stream
     ? options.courses.filter(
-        (c) => c.stream.toLowerCase() === params.stream!.toLowerCase()
+        (c) => c.stream.toLowerCase() === activeParams.stream!.toLowerCase()
       )
     : options.courses;
 
@@ -138,95 +181,121 @@ export function CollegeListingClient({
 
   const activeRegionLabel =
     params.state ||
-    (params.region === DELHI_NCR_REGION ? 'Delhi NCR' : ALLOWED_STATE);
+    (params.region === DELHI_NCR_REGION
+      ? 'Delhi NCR'
+      : panIndiaDefault
+        ? 'India'
+        : ALLOWED_STATE);
   const locationLabel = params.city
     ? `${params.city}, ${activeRegionLabel}`
     : activeRegionLabel;
 
-  const listingGreenHeading = params.stream
-    ? `${params.stream} Colleges`
-    : 'Best Colleges';
-  const listingBlackHeading = `in ${locationLabel}`;
+  const listingGreenHeading =
+    customSectionTitle ??
+    (params.stream ? `${params.stream} Colleges` : 'Best Colleges');
+  const listingBlackHeading = customSectionTitle ? '' : `in ${locationLabel}`;
 
   // Build removable active filter chips
   const activeChips: Array<{ key: string; label: string; onRemove: () => void }> = [];
-  if (params.region) {
+  if (activeParams.region) {
     activeChips.push({
       key: 'region',
       label: 'Region: Delhi NCR',
       onRemove: () => navigateWithParams({ region: undefined }),
     });
   }
-  if (params.q) {
+  if (activeParams.q) {
     activeChips.push({
       key: 'q',
-      label: `Search: "${params.q}"`,
+      label: `Search: "${activeParams.q}"`,
       onRemove: () => navigateWithParams({ q: undefined }),
     });
   }
-  if (params.state) {
+  if (activeParams.state && !lockedState) {
     activeChips.push({
       key: 'state',
-      label: `State: ${params.state}`,
-      onRemove: () => navigateWithParams({ state: undefined }),
+      label: `State: ${activeParams.state}`,
+      onRemove: () => navigateWithParams({ state: undefined, city: undefined }),
     });
   }
-  if (params.city) {
+  if (activeParams.city) {
     activeChips.push({
       key: 'city',
-      label: `City: ${params.city}`,
+      label: `City: ${activeParams.city}`,
       onRemove: () => navigateWithParams({ city: undefined }),
     });
   }
-  for (const t of params.type ?? []) {
+  for (const t of activeParams.type ?? []) {
     activeChips.push({
       key: `type-${t}`,
       label: `Type: ${formatCollegeType(t)}`,
       onRemove: () => toggleCollegeType(t),
     });
   }
-  if (params.stream) {
+  if (activeParams.stream && !lockedStream) {
     activeChips.push({
       key: 'stream',
-      label: `Stream: ${params.stream}`,
+      label: `Stream: ${activeParams.stream}`,
       onRemove: () => navigateWithParams({ stream: undefined }),
     });
   }
-  if (params.course) {
-    const matchedCourse = options.courses.find((c) => c.slug === params.course);
+  if (activeParams.course && !lockedCourse) {
+    const matchedCourse = options.courses.find((c) => c.slug === activeParams.course);
     activeChips.push({
       key: 'course',
-      label: `Course: ${matchedCourse?.name ?? params.course}`,
+      label: `Course: ${matchedCourse?.name ?? activeParams.course}`,
       onRemove: () => navigateWithParams({ course: undefined }),
     });
   }
-  if (params.fee) {
+  if (activeParams.mode) {
+    activeChips.push({
+      key: 'mode',
+      label: `Mode: ${activeParams.mode}`,
+      onRemove: () => navigateWithParams({ mode: undefined }),
+    });
+  }
+  if (activeParams.exam) {
+    activeChips.push({
+      key: 'exam',
+      label: `Exam: ${activeParams.exam}`,
+      onRemove: () => navigateWithParams({ exam: undefined }),
+    });
+  }
+  if (activeParams.specialization) {
+    activeChips.push({
+      key: 'specialization',
+      label: `Specialization: ${activeParams.specialization}`,
+      onRemove: () => navigateWithParams({ specialization: undefined }),
+    });
+  }
+  if (activeParams.fee) {
     const feeLabel =
-      FEE_RANGE_DEFS.find((f) => f.value === params.fee)?.label ?? params.fee;
+      FEE_RANGE_DEFS.find((f) => f.value === activeParams.fee)?.label ??
+      activeParams.fee;
     activeChips.push({
       key: 'fee',
       label: `Fees: ${feeLabel}`,
       onRemove: () => navigateWithParams({ fee: undefined }),
     });
   }
-  if (params.accreditation) {
+  if (activeParams.accreditation) {
     activeChips.push({
       key: 'accreditation',
-      label: `Accreditation: ${params.accreditation}`,
+      label: `Accreditation: ${activeParams.accreditation}`,
       onRemove: () => navigateWithParams({ accreditation: undefined }),
     });
   }
-  if (params.placement) {
+  if (activeParams.placement) {
     const pLabel =
-      PLACEMENT_FILTER_DEFS.find((p) => p.value === params.placement)?.label ??
-      params.placement;
+      PLACEMENT_FILTER_DEFS.find((p) => p.value === activeParams.placement)?.label ??
+      activeParams.placement;
     activeChips.push({
       key: 'placement',
       label: `Placements: ${pLabel}`,
       onRemove: () => navigateWithParams({ placement: undefined }),
     });
   }
-  if (params.featured) {
+  if (activeParams.featured) {
     activeChips.push({
       key: 'featured',
       label: 'Featured Only',
@@ -245,7 +314,7 @@ export function CollegeListingClient({
           <span className="flex items-center gap-2 text-navy">
             <input
               type="checkbox"
-              checked={params.region === DELHI_NCR_REGION}
+              checked={activeParams.region === DELHI_NCR_REGION}
               onChange={(e) =>
                 navigateWithParams({
                   region: e.target.checked ? DELHI_NCR_REGION : undefined,
@@ -260,45 +329,46 @@ export function CollegeListingClient({
       </FilterGroup>
 
       {/* Location: State & City */}
-      {(options.states.length > 0 || options.cities.length > 0) && (
+      {((!lockedState && options.states.length > 0) || options.cities.length > 0) && (
         <FilterGroup title="Location">
-          {options.states.map((st) => {
-            const stateActive =
-              params.state?.toLowerCase() === st.value.toLowerCase();
-            return (
-              <label
-                key={st.value}
-                className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50"
-              >
-                <span className="flex items-center gap-2 text-navy">
-                  <input
-                    type="radio"
-                    name="state-filter"
-                    checked={stateActive}
-                    onChange={() =>
-                      navigateWithParams({
-                        state: stateActive ? undefined : st.value,
-                        city: undefined,
-                      })
-                    }
-                    onClick={() => {
-                      if (stateActive) {
-                        navigateWithParams({ state: undefined, city: undefined });
-                      }
-                    }}
-                    className="h-4 w-4 border-slate-300 text-brand focus:ring-brand"
-                  />
-                  <span>{st.label}</span>
-                </span>
-                <span className="text-xs text-slate-400">{st.count}</span>
-              </label>
-            );
-          })}
+          {!lockedState && options.states.length > 0 && (
+            <div className="max-h-48 space-y-1 overflow-y-auto pr-1">
+              {options.states.map((st) => {
+                const stateActive =
+                  activeParams.state?.toLowerCase() === st.value.toLowerCase();
+                return (
+                  <label
+                    key={st.value}
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50"
+                  >
+                    <span className="flex items-center gap-2 text-navy">
+                      <input
+                        type="checkbox"
+                        checked={stateActive}
+                        onChange={() =>
+                          navigateWithParams({
+                            state: stateActive ? undefined : st.value,
+                            city: undefined,
+                          })
+                        }
+                        className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+                      />
+                      <span className="truncate">{st.label}</span>
+                    </span>
+                    <span className="text-xs text-slate-400">{st.count}</span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
 
           {options.cities.length > 0 && (
-            <div className="mt-2 border-t border-slate-100 pt-2">
+            <div
+              className={`${!lockedState && options.states.length > 0 ? 'mt-2 border-t border-slate-100 pt-2' : ''} max-h-48 space-y-1 overflow-y-auto pr-1`}
+            >
               {options.cities.map((c) => {
-                const active = params.city?.toLowerCase() === c.value.toLowerCase();
+                const active =
+                  activeParams.city?.toLowerCase() === c.value.toLowerCase();
                 return (
                   <label
                     key={c.value}
@@ -306,19 +376,17 @@ export function CollegeListingClient({
                   >
                     <span className="flex items-center gap-2 text-navy">
                       <input
-                        type="radio"
-                        name="city-filter"
+                        type="checkbox"
                         checked={active}
                         onChange={() =>
                           navigateWithParams({
                             city: active ? undefined : c.value,
-                            state: c.state || params.state,
+                            ...(active || lockedState
+                              ? {}
+                              : { state: c.state || activeParams.state }),
                           })
                         }
-                        onClick={() => {
-                          if (active) navigateWithParams({ city: undefined });
-                        }}
-                        className="h-4 w-4 border-slate-300 text-brand focus:ring-brand"
+                        className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
                       />
                       <span>{c.label}</span>
                     </span>
@@ -335,7 +403,9 @@ export function CollegeListingClient({
       {options.collegeTypes.length > 0 && (
         <FilterGroup title="Ownership / Type">
           {options.collegeTypes.map((t) => {
-            const checked = (params.type ?? []).includes(t.value);
+            const checked = (activeParams.type ?? []).some(
+              (val) => val.toUpperCase() === t.value.toUpperCase()
+            );
             return (
               <label
                 key={t.value}
@@ -358,10 +428,11 @@ export function CollegeListingClient({
       )}
 
       {/* Stream */}
-      {options.streams.length > 0 && (
+      {!lockedStream && options.streams.length > 0 && (
         <FilterGroup title="Stream">
           {options.streams.map((s) => {
-            const active = params.stream?.toLowerCase() === s.value.toLowerCase();
+            const active =
+              activeParams.stream?.toLowerCase() === s.value.toLowerCase();
             return (
               <label
                 key={s.value}
@@ -369,14 +440,14 @@ export function CollegeListingClient({
               >
                 <span className="flex items-center gap-2 text-navy">
                   <input
-                    type="radio"
-                    name="stream-filter"
+                    type="checkbox"
                     checked={active}
-                    onChange={() => navigateWithParams({ stream: s.value })}
-                    onClick={() => {
-                      if (active) navigateWithParams({ stream: undefined });
-                    }}
-                    className="h-4 w-4 border-slate-300 text-brand focus:ring-brand"
+                    onChange={() =>
+                      navigateWithParams({
+                        stream: active ? undefined : s.value,
+                      })
+                    }
+                    className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
                   />
                   <span>{s.label}</span>
                 </span>
@@ -388,11 +459,11 @@ export function CollegeListingClient({
       )}
 
       {/* Courses */}
-      {visibleCourseOptions.length > 0 && (
+      {!lockedCourse && visibleCourseOptions.length > 0 && (
         <FilterGroup title="Course">
           <div className="max-h-52 space-y-1 overflow-y-auto pr-1">
             {visibleCourseOptions.map((c) => {
-              const active = params.course === c.slug;
+              const active = activeParams.course === c.slug;
               return (
                 <label
                   key={c.id}
@@ -400,14 +471,14 @@ export function CollegeListingClient({
                 >
                   <span className="flex min-w-0 items-center gap-2 text-navy">
                     <input
-                      type="radio"
-                      name="course-filter"
+                      type="checkbox"
                       checked={active}
-                      onChange={() => navigateWithParams({ course: c.slug })}
-                      onClick={() => {
-                        if (active) navigateWithParams({ course: undefined });
-                      }}
-                      className="h-4 w-4 shrink-0 border-slate-300 text-brand focus:ring-brand"
+                      onChange={() =>
+                        navigateWithParams({
+                          course: active ? undefined : c.slug,
+                        })
+                      }
+                      className="h-4 w-4 shrink-0 rounded border-slate-300 text-brand focus:ring-brand"
                     />
                     <span className="truncate" title={c.name}>
                       {c.name}
@@ -425,7 +496,7 @@ export function CollegeListingClient({
       {options.feeRanges.length > 0 && (
         <FilterGroup title="Annual Fees">
           {options.feeRanges.map((f) => {
-            const active = params.fee === f.value;
+            const active = activeParams.fee === f.value;
             return (
               <label
                 key={f.value}
@@ -433,14 +504,12 @@ export function CollegeListingClient({
               >
                 <span className="flex items-center gap-2 text-navy">
                   <input
-                    type="radio"
-                    name="fee-filter"
+                    type="checkbox"
                     checked={active}
-                    onChange={() => navigateWithParams({ fee: f.value })}
-                    onClick={() => {
-                      if (active) navigateWithParams({ fee: undefined });
-                    }}
-                    className="h-4 w-4 border-slate-300 text-brand focus:ring-brand"
+                    onChange={() =>
+                      navigateWithParams({ fee: active ? undefined : f.value })
+                    }
+                    className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
                   />
                   <span>{f.label}</span>
                 </span>
@@ -457,7 +526,8 @@ export function CollegeListingClient({
           <div className="max-h-44 space-y-1 overflow-y-auto pr-1">
             {options.accreditations.map((a) => {
               const active =
-                params.accreditation?.toLowerCase() === a.value.toLowerCase();
+                activeParams.accreditation?.toLowerCase() ===
+                a.value.toLowerCase();
               return (
                 <label
                   key={a.value}
@@ -465,16 +535,14 @@ export function CollegeListingClient({
                 >
                   <span className="flex min-w-0 items-center gap-2 text-navy">
                     <input
-                      type="radio"
-                      name="accreditation-filter"
+                      type="checkbox"
                       checked={active}
                       onChange={() =>
-                        navigateWithParams({ accreditation: a.value })
+                        navigateWithParams({
+                          accreditation: active ? undefined : a.value,
+                        })
                       }
-                      onClick={() => {
-                        if (active) navigateWithParams({ accreditation: undefined });
-                      }}
-                      className="h-4 w-4 shrink-0 border-slate-300 text-brand focus:ring-brand"
+                      className="h-4 w-4 shrink-0 rounded border-slate-300 text-brand focus:ring-brand"
                     />
                     <span className="truncate">{a.label}</span>
                   </span>
@@ -486,11 +554,73 @@ export function CollegeListingClient({
         </FilterGroup>
       )}
 
+      {/* Study Mode */}
+      {options.studyModes.length > 0 && (
+        <FilterGroup title="Study Mode">
+          {options.studyModes.map((m) => {
+            const active =
+              activeParams.mode?.toLowerCase() === m.value.toLowerCase();
+            return (
+              <label
+                key={m.value}
+                className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50"
+              >
+                <span className="flex items-center gap-2 text-navy">
+                  <input
+                    type="checkbox"
+                    checked={active}
+                    onChange={() =>
+                      navigateWithParams({ mode: active ? undefined : m.value })
+                    }
+                    className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+                  />
+                  <span>{m.label}</span>
+                </span>
+                <span className="text-xs text-slate-400">{m.count}</span>
+              </label>
+            );
+          })}
+        </FilterGroup>
+      )}
+
+      {/* Entrance Exams */}
+      {options.entranceExams.length > 0 && (
+        <FilterGroup title="Entrance Exam">
+          <div className="max-h-48 space-y-1 overflow-y-auto pr-1">
+            {options.entranceExams.slice(0, 14).map((ex) => {
+              const active =
+                activeParams.exam?.toLowerCase() === ex.value.toLowerCase();
+              return (
+                <label
+                  key={ex.value}
+                  className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50"
+                >
+                  <span className="flex items-center gap-2 text-navy">
+                    <input
+                      type="checkbox"
+                      checked={active}
+                      onChange={() =>
+                        navigateWithParams({
+                          exam: active ? undefined : ex.value,
+                        })
+                      }
+                      className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+                    />
+                    <span className="truncate">{ex.label}</span>
+                  </span>
+                  <span className="text-xs text-slate-400">{ex.count}</span>
+                </label>
+              );
+            })}
+          </div>
+        </FilterGroup>
+      )}
+
       {/* Placements */}
       {options.placementFilters.length > 0 && (
         <FilterGroup title="Placements">
           {options.placementFilters.map((p) => {
-            const active = params.placement === p.value;
+            const active = activeParams.placement === p.value;
             return (
               <label
                 key={p.value}
@@ -498,14 +628,14 @@ export function CollegeListingClient({
               >
                 <span className="flex items-center gap-2 text-navy">
                   <input
-                    type="radio"
-                    name="placement-filter"
+                    type="checkbox"
                     checked={active}
-                    onChange={() => navigateWithParams({ placement: p.value })}
-                    onClick={() => {
-                      if (active) navigateWithParams({ placement: undefined });
-                    }}
-                    className="h-4 w-4 border-slate-300 text-brand focus:ring-brand"
+                    onChange={() =>
+                      navigateWithParams({
+                        placement: active ? undefined : p.value,
+                      })
+                    }
+                    className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
                   />
                   <span>{p.label}</span>
                 </span>
@@ -523,7 +653,7 @@ export function CollegeListingClient({
             <span className="flex items-center gap-2 text-navy">
               <input
                 type="checkbox"
-                checked={Boolean(params.featured)}
+                checked={Boolean(activeParams.featured)}
                 onChange={(e) =>
                   navigateWithParams({
                     featured: e.target.checked ? true : undefined,
@@ -547,20 +677,20 @@ export function CollegeListingClient({
       className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"
     >
       {/* Section Heading */}
-      <div className="mb-6 border-b border-slate-200 pb-5 text-center sm:text-left">
+      <div className="mb-6 border-b border-slate-200 pb-5 text-center">
         <SplitHeading
           as="h2"
           id="best-colleges-heading"
           greenText={listingGreenHeading}
           blackText={listingBlackHeading}
-          align="left"
-          mobileCenter="sm"
+          align="center"
           className="text-2xl sm:text-3xl"
         />
-        <p className="mx-auto mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-slate-600 sm:mx-0 sm:text-base">
-          {params.stream
-            ? `Browse verified ${params.stream.toLowerCase()} institutions across ${locationLabel}, compare degree specializations and tuition fees, and open detailed college profiles.`
-            : `Explore verified colleges across ${locationLabel} and filter by city, stream, course, ownership, accreditation, and annual fees.`}
+        <p className="mx-auto mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
+          {customSectionSubtitle ??
+            (params.stream
+              ? `Browse verified ${params.stream.toLowerCase()} institutions across ${locationLabel}, compare degree specializations and tuition fees, and open detailed college profiles.`
+              : `Explore verified colleges across ${locationLabel} and filter by city, stream, course, ownership, accreditation, and annual fees.`)}
         </p>
       </div>
 
@@ -750,13 +880,17 @@ export function CollegeListingClient({
                     >
                       Clear
                     </button>
-                    <Link
+                    <LoadingLinkButton
                       href="/compare"
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-mmt-green px-4 py-2 text-xs font-bold text-white transition hover:bg-mmt-forest"
+                      variant="primary"
+                      size="sm"
+                      rounded="xl"
+                      loadingText="Opening..."
+                      className="min-h-[38px] px-4 py-2 text-xs font-bold"
                     >
                       <span>Compare Colleges</span>
                       <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
-                    </Link>
+                    </LoadingLinkButton>
                   </div>
                 </div>
               )}
@@ -778,33 +912,51 @@ export function CollegeListingClient({
                     <strong className="text-navy">{totalPages}</strong>
                   </p>
                   <div className="flex items-center gap-1.5">
-                    <Link
-                      href={buildCollegesUrl(
-                        {
-                          ...params,
-                          page: Math.max(1, page - 1),
-                        },
-                        '/colleges',
-                        { forceListing: true }
-                      )}
-                      aria-disabled={page <= 1}
-                      className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold sm:text-sm ${
-                        page <= 1
-                          ? 'pointer-events-none border-slate-100 text-slate-300'
-                          : 'border-slate-200 text-navy hover:border-brand hover:text-brand'
-                      }`}
-                    >
-                      <span aria-hidden="true">←</span>
-                      Prev
-                    </Link>
+                    {page <= 1 ? (
+                      <span
+                        aria-disabled="true"
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-300 sm:text-sm"
+                      >
+                        <span aria-hidden="true">←</span>
+                        Prev
+                      </span>
+                    ) : (
+                      <LoadingLinkButton
+                        href={buildCollegesUrl(
+                          {
+                            ...params,
+                            stream: lockedStream ? undefined : params.stream,
+                            course: lockedCourse ? undefined : params.course,
+                            state: lockedState ? undefined : params.state,
+                            page: Math.max(1, page - 1),
+                          },
+                          basePath,
+                          { forceListing: basePath === '/colleges' }
+                        )}
+                        variant="ghost"
+                        size="sm"
+                        rounded="xl"
+                        loadingText="..."
+                        className="min-h-[34px] rounded-lg px-3 py-1.5 text-xs sm:text-sm"
+                      >
+                        <span aria-hidden="true">←</span>
+                        Prev
+                      </LoadingLinkButton>
+                    )}
 
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
                       <Link
                         key={pNum}
                         href={buildCollegesUrl(
-                          { ...params, page: pNum },
-                          '/colleges',
-                          { forceListing: true }
+                          {
+                            ...params,
+                            stream: lockedStream ? undefined : params.stream,
+                            course: lockedCourse ? undefined : params.course,
+                            state: lockedState ? undefined : params.state,
+                            page: pNum,
+                          },
+                          basePath,
+                          { forceListing: basePath === '/colleges' }
                         )}
                         aria-current={pNum === page ? 'page' : undefined}
                         className={`grid h-8 min-w-8 place-items-center rounded-lg px-2 text-xs font-semibold sm:text-sm ${
@@ -817,25 +969,37 @@ export function CollegeListingClient({
                       </Link>
                     ))}
 
-                    <Link
-                      href={buildCollegesUrl(
-                        {
-                          ...params,
-                          page: Math.min(totalPages, page + 1),
-                        },
-                        '/colleges',
-                        { forceListing: true }
-                      )}
-                      aria-disabled={page >= totalPages}
-                      className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold sm:text-sm ${
-                        page >= totalPages
-                          ? 'pointer-events-none border-slate-100 text-slate-300'
-                          : 'border-slate-200 text-navy hover:border-brand hover:text-brand'
-                      }`}
-                    >
-                      Next
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                    {page >= totalPages ? (
+                      <span
+                        aria-disabled="true"
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-300 sm:text-sm"
+                      >
+                        Next
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    ) : (
+                      <LoadingLinkButton
+                        href={buildCollegesUrl(
+                          {
+                            ...params,
+                            stream: lockedStream ? undefined : params.stream,
+                            course: lockedCourse ? undefined : params.course,
+                            state: lockedState ? undefined : params.state,
+                            page: Math.min(totalPages, page + 1),
+                          },
+                          basePath,
+                          { forceListing: basePath === '/colleges' }
+                        )}
+                        variant="ghost"
+                        size="sm"
+                        rounded="xl"
+                        loadingText="..."
+                        className="min-h-[34px] rounded-lg px-3 py-1.5 text-xs sm:text-sm"
+                      >
+                        Next
+                        <span aria-hidden="true">→</span>
+                      </LoadingLinkButton>
+                    )}
                   </div>
                 </nav>
               )}

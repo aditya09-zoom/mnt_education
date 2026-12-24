@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LoadingLinkButton } from "./LoadingButton";
 
 export function Label({
   children,
@@ -47,19 +47,13 @@ export function Button({
 }) {
   const resolved = variant ?? (gold ? "gold" : "primary");
 
-  const variantClass = {
-    primary:
-      "border border-mmt-green bg-mmt-green text-white shadow-sm hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest hover:shadow-md focus-visible:outline-mmt-green",
-    secondary:
-      "border border-mmt-green/45 bg-white text-mmt-green shadow-sm hover:-translate-y-0.5 hover:border-mmt-gold hover:bg-mmt-tint/50 hover:shadow-md focus-visible:outline-mmt-green",
-    gold:
-      "border border-mmt-gold bg-mmt-gold text-mmt-black shadow-sm hover:-translate-y-0.5 hover:bg-mmt-gold-soft hover:shadow-md focus-visible:outline-mmt-gold",
-  }[resolved];
-
   return (
-    <Link
+    <LoadingLinkButton
       href={href}
-      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${variantClass}`}
+      variant={resolved}
+      size="md"
+      rounded="full"
+      loadingText="Opening..."
     >
       <span>{children}</span>
       <span
@@ -68,7 +62,7 @@ export function Button({
       >
         →
       </span>
-    </Link>
+    </LoadingLinkButton>
   );
 }
 

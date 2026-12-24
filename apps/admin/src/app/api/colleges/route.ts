@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminApi, logActivity } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { syncCollegeChildRelations } from '@/lib/colleges/persistence';
+import { findDuplicateCollege, isUniqueViolationError } from '@/lib/validation/duplicates';
 import { collegeBasicSchema } from '@shared/schemas';
 
 export async function GET(req: NextRequest) {
@@ -15,6 +16,8 @@ export async function GET(req: NextRequest) {
   const state = searchParams.get('state') || '';
   const city = searchParams.get('city') || '';
   const collegeType = searchParams.get('collegeType') || '';
+  const category = searchParams.get('category') || '';
+  const courseSlug = searchParams.get('courseSlug') || '';
   const status = searchParams.get('status') || '';
   const featured = searchParams.get('featured') || '';
   const sortBy = searchParams.get('sortBy') || 'updated_at';
@@ -30,6 +33,22 @@ export async function GET(req: NextRequest) {
     ? 'college_locations!inner (city, state)'
     : 'college_locations (city, state)';
 
+  let courseCollegeIds: string[] | null = null;
+  if (courseSlug) {
+    const { data: ccMatch } = await supabase
+      .from('college_courses')
+      .select('college_id, courses!inner(slug)')
+      .eq('courses.slug', courseSlug);
+    courseCollegeIds = [...new Set((ccMatch ?? []).map((r) => String(r.college_id)))];
+    if (courseCollegeIds.length === 0) {
+      return NextResponse.json({
+        success: true,
+        data: [],
+        meta: { page, limit, total: 0, totalPages: 0 },
+      });
+    }
+  }
+
   let query = supabase
     .from('colleges')
     .select(
@@ -37,17 +56,32 @@ export async function GET(req: NextRequest) {
       id, name, slug, code, logo_url, cover_image_url, brochure_url, is_featured, featured_rank, college_type, category,
       established_year, status, verification_status, updated_at, created_at,
       ${locJoin},
-      college_courses (id),
+      college_courses (id, degree, courses (id, name, slug, degree, stream)),
       college_fees (annual_fee, currency)
     `,
       { count: 'exact' }
     )
     .is('deleted_at', null);
 
+  if (courseCollegeIds) {
+    query = query.in('id', courseCollegeIds);
+  }
+
   if (search) {
     query = query.or(`name.ilike.%${search}%,code.ilike.%${search}%,slug.ilike.%${search}%`);
   }
   if (collegeType) query = query.eq('college_type', collegeType);
+  if (category) {
+    if (category.toLowerCase() === 'other') {
+      query = query
+        .not('category', 'ilike', '%Engineering%')
+        .not('category', 'ilike', '%Medical%')
+        .not('category', 'ilike', '%Law%')
+        .not('category', 'ilike', '%Management%');
+    } else {
+      query = query.ilike('category', `%${category}%`);
+    }
+  }
   if (status) query = query.eq('status', status);
   if (featured === 'true') query = query.eq('is_featured', true);
   if (featured === 'false') query = query.eq('is_featured', false);
@@ -137,6 +171,14 @@ export async function POST(req: NextRequest) {
     }
 
     const supabase = await createServerSupabaseClient();
+    const duplicateError = await findDuplicateCollege(supabase, {
+      name: parsed.data.name,
+      slug: parsed.data.slug,
+    });
+    if (duplicateError) {
+      return NextResponse.json({ success: false, error: duplicateError }, { status: 409 });
+    }
+
     const targetStatus = body.status || 'DRAFT';
 
     // 1. Insert core college
@@ -167,6 +209,15 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (collegeErr || !college) {
+      if (isUniqueViolationError(collegeErr)) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Data already present: College "${parsed.data.name}" or slug "${parsed.data.slug}" already exists.`,
+          },
+          { status: 409 }
+        );
+      }
       return NextResponse.json(
         { success: false, error: collegeErr?.message || 'Failed to create college' },
         { status: 400 }

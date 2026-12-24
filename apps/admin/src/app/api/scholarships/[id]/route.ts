@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminApi, logActivity } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { safeSoftOrPendingDelete } from '@/lib/undo';
 import { collegeScholarshipSchema } from '@shared/schemas';
 
 export async function PATCH(
@@ -76,24 +77,15 @@ export async function DELETE(
 
   const { id } = await params;
   const supabase = await createServerSupabaseClient();
-  const { data, error: delErr } = await supabase
-    .from('college_scholarships')
-    .delete()
-    .eq('id', id)
-    .select('name')
-    .maybeSingle();
-
-  if (delErr) {
-    return NextResponse.json({ success: false, error: delErr.message }, { status: 400 });
-  }
-
-  await logActivity({
-    adminId: session.userId,
-    action: 'deleted',
+  const res = await safeSoftOrPendingDelete({
+    supabase,
     module: 'scholarships',
-    entityId: id,
-    entityLabel: data?.name,
+    id,
+    adminId: session.userId,
   });
 
-  return NextResponse.json({ success: true });
+  if (!res.ok) {
+    return NextResponse.json({ success: false, error: res.error }, { status: res.status || 400 });
+  }
+  return NextResponse.json({ success: true, mode: res.mode, deleteToken: res.deleteToken });
 }

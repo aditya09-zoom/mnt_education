@@ -344,6 +344,11 @@ export interface Database {
           entrance_exam: string | null;
           total_seats: number | null;
           study_mode: StudyMode | null;
+          program_group: string | null;
+          work_experience_required: string | null;
+          course_description: string | null;
+          application_url: string | null;
+          academic_year: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -358,6 +363,11 @@ export interface Database {
           entrance_exam?: string | null;
           total_seats?: number | null;
           study_mode?: StudyMode | null;
+          program_group?: string | null;
+          work_experience_required?: string | null;
+          course_description?: string | null;
+          application_url?: string | null;
+          academic_year?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -388,6 +398,7 @@ export interface Database {
           total_fee: number | null;
           currency: string;
           fee_notes: string | null;
+          academic_year: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -399,6 +410,7 @@ export interface Database {
           total_fee?: number | null;
           currency?: string;
           fee_notes?: string | null;
+          academic_year?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -416,6 +428,54 @@ export interface Database {
             columns: ['college_course_id'];
             isOneToOne: false;
             referencedRelation: 'college_courses';
+            referencedColumns: ['id'];
+          }
+        ];
+      };
+      college_medical_details: {
+        Row: {
+          id: string;
+          college_id: string;
+          medical_course_types: string[];
+          mbbs_intake: number | null;
+          pg_seats: number | null;
+          neet_requirement: string | null;
+          counselling_authority: string | null;
+          counselling_process: string | null;
+          internship_details: string | null;
+          attached_hospital: string | null;
+          hospital_beds: number | null;
+          clinical_facilities: string | null;
+          medical_departments: string[];
+          recognized_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          college_id: string;
+          medical_course_types?: string[];
+          mbbs_intake?: number | null;
+          pg_seats?: number | null;
+          neet_requirement?: string | null;
+          counselling_authority?: string | null;
+          counselling_process?: string | null;
+          internship_details?: string | null;
+          attached_hospital?: string | null;
+          hospital_beds?: number | null;
+          clinical_facilities?: string | null;
+          medical_departments?: string[];
+          recognized_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['college_medical_details']['Insert']>;
+        Relationships: [
+          {
+            foreignKeyName: 'college_medical_details_college_id_fkey';
+            columns: ['college_id'];
+            isOneToOne: true;
+            referencedRelation: 'colleges';
             referencedColumns: ['id'];
           }
         ];

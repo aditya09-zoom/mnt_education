@@ -20,20 +20,27 @@ export async function GET(req: NextRequest) {
   const to = from + limit - 1;
 
   const supabase = await createServerSupabaseClient();
-  let query = supabase
-    .from('college_scholarships')
-    .select('*, colleges(id, name)', { count: 'exact' })
-    .order('updated_at', { ascending: false })
-    .range(from, to);
+  const buildQuery = (withDeletedFilter: boolean) => {
+    let q = supabase
+      .from('college_scholarships')
+      .select('*, colleges(id, name)', { count: 'exact' })
+      .order('updated_at', { ascending: false })
+      .range(from, to);
 
-  if (status) query = query.eq('status', status);
-  if (scholarshipType) query = query.eq('scholarship_type', scholarshipType);
-  if (collegeId) query = query.eq('college_id', collegeId);
-  if (search) {
-    query = query.or(`name.ilike.%${search}%,description.ilike.%${search}%`);
+    if (withDeletedFilter) q = q.is('deleted_at', null);
+    if (status) q = q.eq('status', status);
+    if (scholarshipType) q = q.eq('scholarship_type', scholarshipType);
+    if (collegeId) q = q.eq('college_id', collegeId);
+    if (search) {
+      q = q.or(`name.ilike.%${search}%,description.ilike.%${search}%`);
+    }
+    return q;
+  };
+
+  let { data, count, error: dbErr } = await buildQuery(true);
+  if (dbErr && /deleted_at/i.test(dbErr.message)) {
+    ({ data, count, error: dbErr } = await buildQuery(false));
   }
-
-  const { data, count, error: dbErr } = await query;
   if (dbErr) {
     return NextResponse.json({ success: false, error: dbErr.message }, { status: 500 });
   }
@@ -45,7 +52,7 @@ export async function GET(req: NextRequest) {
       page,
       limit,
       total: count ?? 0,
-      totalPages: Math.ceil((count ?? 0) / limit),
+      totalPages: Math.max(1, Math.ceil((count ?? 0) / limit)),
     },
   });
 }
@@ -69,6 +76,22 @@ export async function POST(req: NextRequest) {
   }
 
   const supabase = await createServerSupabaseClient();
+  const { data: existingSch } = await supabase
+    .from('college_scholarships')
+    .select('id')
+    .eq('college_id', parsed.data.college_id)
+    .ilike('name', parsed.data.name.trim())
+    .limit(1);
+  if (existingSch && existingSch.length > 0) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: `Data already present: Scholarship "${parsed.data.name}" already exists for this college.`,
+      },
+      { status: 409 }
+    );
+  }
+
   const { data, error: insErr } = await supabase
     .from('college_scholarships')
     .insert({

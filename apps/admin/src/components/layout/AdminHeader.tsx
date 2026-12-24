@@ -39,6 +39,7 @@ export function AdminHeader({
       if (isSupabaseConfigured()) {
         const supabase = createClient();
         await supabase.auth.signOut();
+        await fetch('/api/auth/logout', { method: 'POST' });
       } else {
         await fetch('/api/auth/demo-login', { method: 'DELETE' });
       }

@@ -5,6 +5,7 @@ import { Upload, Copy, Trash2, Loader2 } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SearchBar, FilterDropdown } from '@/components/ui/SearchAndFilter';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { Pagination } from '@/components/ui/Pagination';
 import { EmptyState, ErrorState, LoadingSkeleton } from '@/components/ui/States';
 import { useToast } from '@/components/ui/ToastNotification';
 import { STORAGE_BUCKETS } from '@shared/constants';
@@ -40,6 +41,10 @@ export default function MediaLibraryPage() {
   const [search, setSearch] = useState('');
   const [folder, setFolder] = useState('');
   const [bucket, setBucket] = useState<string>('website-assets');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [uploading, setUploading] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<MediaItem | null>(null);
 
@@ -47,19 +52,24 @@ export default function MediaLibraryPage() {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams();
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+      });
       if (search) params.set('search', search);
       if (folder) params.set('folder', folder);
       const res = await fetch(`/api/media?${params.toString()}`);
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || 'Failed to load media');
       setItems(json.data);
+      setTotal(json.meta?.total ?? json.data.length);
+      setTotalPages(Math.max(1, json.meta?.totalPages ?? 1));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load media library');
     } finally {
       setLoading(false);
     }
-  }, [search, folder]);
+  }, [page, limit, search, folder]);
 
   useEffect(() => {
     fetchMedia();
@@ -98,7 +108,11 @@ export default function MediaLibraryPage() {
     if (res.ok) {
       toast({ title: 'Media deleted from storage', variant: 'success' });
       setDeleteTarget(null);
-      fetchMedia();
+      if (items.length <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      } else {
+        fetchMedia();
+      }
     }
   };
 
@@ -134,11 +148,21 @@ export default function MediaLibraryPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-border bg-white p-4 shadow-card">
-        <SearchBar value={search} onChange={setSearch} placeholder="Search file name..." />
+        <SearchBar
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="Search file name..."
+        />
         <FilterDropdown
           label="Folder"
           value={folder}
-          onChange={setFolder}
+          onChange={(v) => {
+            setFolder(v);
+            setPage(1);
+          }}
           options={FOLDERS.map((f) => ({ label: f, value: f }))}
         />
       </div>
@@ -150,38 +174,53 @@ export default function MediaLibraryPage() {
       ) : items.length === 0 ? (
         <EmptyState title="No media assets yet" description="Upload images or logos to Supabase Storage." />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {items.map((item) => (
-            <div key={item.id} className="rounded-xl border border-brand-border bg-white overflow-hidden shadow-card">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.public_url} alt={item.alt_text || item.file_name} className="h-40 w-full object-cover bg-brand-bg" />
-              <div className="p-3 space-y-2">
-                <p className="text-xs font-semibold text-brand-navy truncate" title={item.file_name}>
-                  {item.file_name}
-                </p>
-                <p className="text-[11px] text-brand-secondary">
-                  {item.bucket} • {(item.size_bytes / 1024).toFixed(1)} KB
-                </p>
-                <div className="flex items-center justify-between pt-1">
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(item.public_url)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-brand-blue hover:underline"
-                  >
-                    <Copy className="h-3.5 w-3.5" /> Copy URL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeleteTarget(item)}
-                    className="rounded p-1 text-brand-secondary hover:bg-red-50 hover:text-brand-danger"
-                    title="Delete"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {items.map((item) => (
+              <div key={item.id} className="rounded-xl border border-brand-border bg-white overflow-hidden shadow-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.public_url} alt={item.alt_text || item.file_name} className="h-40 w-full object-cover bg-brand-bg" />
+                <div className="p-3 space-y-2">
+                  <p className="text-xs font-semibold text-brand-navy truncate" title={item.file_name}>
+                    {item.file_name}
+                  </p>
+                  <p className="text-[11px] text-brand-secondary">
+                    {item.bucket} • {(item.size_bytes / 1024).toFixed(1)} KB
+                  </p>
+                  <div className="flex items-center justify-between pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(item.public_url)}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-brand-blue hover:underline"
+                    >
+                      <Copy className="h-3.5 w-3.5" /> Copy URL
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(item)}
+                      className="rounded p-1 text-brand-secondary hover:bg-red-50 hover:text-brand-danger"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <div className="overflow-hidden rounded-xl border border-brand-border shadow-card">
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              total={total}
+              limit={limit}
+              onLimitChange={(nextLimit) => {
+                setLimit(nextLimit);
+                setPage(1);
+              }}
+              onPageChange={setPage}
+            />
+          </div>
         </div>
       )}
 

@@ -4,9 +4,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Plus, Trash2, X, CheckCircle2 } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { DataTable, type Column } from '@/components/ui/DataTable';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { FormField } from '@/components/ui/FormSection';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 
 interface CutoffRow {
   id: string;
@@ -33,8 +35,15 @@ export default function PredictorsPage() {
   const [exams, setExams] = useState<Array<{ id: string; name: string }>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+  const [deleteTarget, setDeleteTarget] = useState<CutoffRow | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [form, setForm] = useState({
     college_id: '',
@@ -54,8 +63,9 @@ export default function PredictorsPage() {
     setLoading(true);
     setError(null);
     try {
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
       const [pRes, cRes, crsRes, eRes] = await Promise.all([
-        fetch('/api/predictors'),
+        fetch(`/api/predictors?${params.toString()}`),
         fetch('/api/colleges?limit=100'),
         fetch('/api/courses?limit=100'),
         fetch('/api/exams?limit=100'),
@@ -66,6 +76,8 @@ export default function PredictorsPage() {
       const eJson = await eRes.json();
       if (!pRes.ok || !pJson.success) throw new Error(pJson.error || 'Failed to load cutoff data');
       setRows(pJson.data);
+      setTotal(pJson.meta?.total ?? pJson.data.length);
+      setTotalPages(pJson.meta?.totalPages ?? 1);
       setColleges(cJson.data || []);
       setCourses(crsJson.data || []);
       setExams(eJson.data || []);
@@ -74,14 +86,27 @@ export default function PredictorsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [page, limit]);
 
   useEffect(() => {
     fetchData();
   }, [fetchData]);
 
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'predictors',
+    onAfterMutation: fetchData,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     setSaving(true);
     try {
       const res = await fetch('/api/predictors', {
@@ -95,17 +120,27 @@ export default function PredictorsPage() {
       setModalOpen(false);
       fetchData();
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Error', variant: 'error' });
+      const msg = err instanceof Error ? err.message : 'Error';
+      setFormError(msg);
+      toast({ title: msg, variant: 'error' });
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/predictors/${id}`, { method: 'DELETE' });
-    if (res.ok) {
-      toast({ title: 'Cutoff record deleted', variant: 'success' });
-      fetchData();
+  const handleDelete = async (row: CutoffRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/predictors/${row.id}`,
+      successTitle: 'Cutoff record deleted successfully.',
+      undoDescription: `${row.colleges?.name || 'College'} ${row.academic_year} Round ${row.round_number} cutoff removed.`,
+    });
+    if (ok) {
+      setDeleteTarget(null);
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
@@ -134,7 +169,7 @@ export default function PredictorsPage() {
       render: (r) => (
         <button
           type="button"
-          onClick={() => handleDelete(r.id)}
+          onClick={() => setDeleteTarget(r)}
           className="rounded p-1.5 text-brand-secondary hover:bg-red-50 hover:text-brand-danger"
           title="Delete"
         >
@@ -153,7 +188,10 @@ export default function PredictorsPage() {
         actions={
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={() => {
+              setFormError(null);
+              setModalOpen(true);
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
           >
             <Plus className="h-4 w-4" /> Add Cutoff Record
@@ -164,7 +202,21 @@ export default function PredictorsPage() {
       {error ? (
         <ErrorState message={error} onRetry={fetchData} />
       ) : (
-        <DataTable columns={columns} data={rows} loading={loading} emptyTitle="No cutoff records yet" />
+        <DataTable
+          columns={columns}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
+          loading={loading}
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
+          onPageChange={setPage}
+          emptyTitle="No cutoff records yet"
+        />
       )}
 
       {modalOpen && (
@@ -177,6 +229,11 @@ export default function PredictorsPage() {
               </button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
+              {formError && (
+                <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                  {formError}
+                </div>
+              )}
               <FormField label="College" required>
                 <select required value={form.college_id} onChange={(e) => setForm({ ...form, college_id: e.target.value })} className={inputClass}>
                   <option value="">Select college...</option>
@@ -238,6 +295,15 @@ export default function PredictorsPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete Cutoff Record"
+        description={`Delete cutoff record for "${deleteTarget?.colleges?.name || 'this college'}" (${deleteTarget?.academic_year})?`}
+        confirmLabel="Delete"
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

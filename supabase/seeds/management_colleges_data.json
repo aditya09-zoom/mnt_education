@@ -1,0 +1,3108 @@
+{
+  "courses": [
+    {
+      "name": "MBA / PGDM",
+      "slug": "mba-pgdm",
+      "level": "Postgraduate",
+      "stream": "Management",
+      "degree": "MBA / PGDM",
+      "duration": "2 Years",
+      "eligibility": "Bachelor's degree with minimum 50% marks (45% for reserved categories) + valid CAT / XAT / GMAT / NMAT / SNAP / CMAT score",
+      "entrance_exams": ["CAT", "XAT", "GMAT", "NMAT", "SNAP", "MAT", "CMAT"],
+      "description": "Two-year full-time Master of Business Administration (MBA) or Post Graduate Diploma in Management (PGDM) covering general management, finance, marketing, strategy, operations, and analytics."
+    },
+    {
+      "name": "BBA",
+      "slug": "bba",
+      "level": "Undergraduate",
+      "stream": "Management",
+      "degree": "BBA",
+      "duration": "3 Years",
+      "eligibility": "10+2 or equivalent from a recognized board + CUET UG / IPMAT / NPAT / SET / Institute Merit",
+      "entrance_exams": ["CUET", "IPMAT", "NPAT", "SET"],
+      "description": "Undergraduate Bachelor of Business Administration (BBA), BMS, and Integrated Programme in Management (IPM) programs building fundamentals in finance, marketing, and business analytics."
+    },
+    {
+      "name": "Executive MBA",
+      "slug": "executive-mba",
+      "level": "Postgraduate",
+      "stream": "Management",
+      "degree": "Executive MBA",
+      "duration": "1-2 Years",
+      "eligibility": "Bachelor's degree with minimum qualifying marks plus mandatory full-time post-qualification work experience and GMAT / GRE / CAT / EMAT score",
+      "entrance_exams": ["GMAT", "GRE", "CAT", "XAT"],
+      "description": "Executive Master of Business Administration (EPGP / PGPX / MBAEx / PGPMAX) designed for working professionals and mid-to-senior executives seeking leadership acceleration."
+    }
+  ],
+  "enrichExisting": [
+    {
+      "slug": "iift-delhi",
+      "addCourses": [
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive PGDM (EPGDIB)",
+          "specialization": "International Business & Global Trade",
+          "duration": "18 Months",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with minimum 50% marks plus minimum 3 years managerial/executive work experience",
+          "entrance_exam": "CAT / GMAT / Interview",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time managerial or executive work experience",
+          "course_description": "Weekend and hybrid executive management program tailored for mid-career professionals in international trade, strategy, and global operations.",
+          "application_url": "https://www.iift.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": null,
+          "total_fee": 750000,
+          "fee_notes": "Approximate total executive program tuition; verify latest notification on IIFT portal."
+        }
+      ]
+    },
+    {
+      "slug": "imt-ghaziabad",
+      "addCourses": [
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "PGDM Executive (ExPGDM)",
+          "specialization": "Executive Business Leadership & Strategy",
+          "duration": "18 Months",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + valid CAT / XAT / GMAT score + minimum 5 years full-time work experience",
+          "entrance_exam": "CAT / XAT / GMAT",
+          "total_seats": null,
+          "work_experience_required": "Minimum 5 years full-time post-qualification work experience",
+          "course_description": "AICTE-approved full-time residential Executive PGDM for experienced professionals transitioning into general management and leadership roles.",
+          "application_url": "https://www.imt.edu",
+          "academic_year": "2025-26",
+          "annual_fee": null,
+          "total_fee": 1450000,
+          "fee_notes": "Indicative executive program tuition including academic charges."
+        }
+      ]
+    },
+    {
+      "slug": "mdi-gurgaon",
+      "addCourses": [
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "PGDM-BM (Executive)",
+          "specialization": "Business Management for Working Executives",
+          "duration": "18 Months",
+          "study_mode": "Regular",
+          "eligibility": "3-year Bachelor's degree with 50% marks + CAT / XAT / GMAT / MDI Test + minimum 3 years executive work experience",
+          "entrance_exam": "CAT / XAT / GMAT",
+          "total_seats": 120,
+          "work_experience_required": "Minimum 3 years post-qualification executive, managerial, or entrepreneurial experience",
+          "course_description": "AACSB, AMBA, and AICTE-recognized executive management diploma building strategic leadership and functional mastery.",
+          "application_url": "https://www.mdi.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": null,
+          "total_fee": 1850000,
+          "fee_notes": "Official MDI PGDM-BM fee bracket; check batch brochure for exact breakdown."
+        }
+      ]
+    }
+  ],
+  "colleges": [
+    {
+      "name": "Indian Institute of Management Ahmedabad (IIMA)",
+      "slug": "iim-ahmedabad",
+      "code": "IIMA",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1961,
+      "official_website": "https://www.iima.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "EQUIS Accredited • NIRF #1 Management (2025)",
+      "is_featured": true,
+      "featured_rank": 1,
+      "short_description": "India's top-ranked management institute established in 1961 in Ahmedabad, offering the flagship MBA (PGP) and one-year Executive MBA (PGPX).",
+      "about_college": "<p>Indian Institute of Management Ahmedabad (IIMA), established in 1961, is an Institute of National Importance globally acclaimed for case-method management education, policy research, and executive leadership development across its Vastrapur campus designed by Louis Kahn.</p>",
+      "key_highlights": "<ul><li>Ranked #1 in NIRF Management Rankings 2024 and 2025</li><li>Flagship 2-year MBA (PGP) via CAT and 1-year residential MBA-PGPX for experienced executives</li><li>Strong global alumni network across consulting, investment banking, and technology leadership</li></ul>",
+      "information_source": "IIMA Official Portal & NIRF 2025",
+      "source_url": "https://www.iima.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Gujarat",
+        "city": "Ahmedabad",
+        "full_address": "Sargam Marg, Vastrapur, Ahmedabad, Gujarat 380015",
+        "pin_code": "380015"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA (PGP)",
+          "specialization": "Management (Finance, Consulting, Marketing, Strategy, Operations)",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with minimum 50% marks (45% SC/ST/PwD) + qualifying CAT score + AWT & Personal Interview",
+          "entrance_exam": "CAT / GMAT",
+          "total_seats": 408,
+          "work_experience_required": null,
+          "course_description": "Flagship two-year full-time residential MBA built on real-world case pedagogy and international exchange.",
+          "application_url": "https://www.iima.ac.in/academics/mba",
+          "academic_year": "2025-26",
+          "annual_fee": 1325000,
+          "total_fee": 2650000,
+          "fee_notes": "Two-year PGP total fee covering tuition, library, computing, and academic materials."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "MBA-PGPX (Executive)",
+          "specialization": "Global Executive Leadership & General Management",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + valid GMAT/GRE score + minimum 4 years full-time work experience + minimum age 25 years",
+          "entrance_exam": "GMAT / GRE",
+          "total_seats": 150,
+          "work_experience_required": "Minimum 4 years full-time work experience; minimum age 25 years",
+          "course_description": "One-year full-time residential Executive MBA designed for high-potential mid-career professionals and global leaders.",
+          "application_url": "https://www.iima.ac.in/academics/mba-pgpx",
+          "academic_year": "2025-26",
+          "annual_fee": 3620000,
+          "total_fee": 3620000,
+          "fee_notes": "Official PGPX batch fee for tuition and International Immersion module."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIMA MBA (PGP) & MBA-PGPX Admissions",
+          "admission_process": "PGP shortlisting uses CAT percentile and academic profile followed by Analytical Writing Test (AWT) and Personal Interview (PI). PGPX shortlists via GMAT/GRE score, essays, work history, and PI.",
+          "eligibility_criteria": "Graduation with >=50% marks; PGPX requires >=4 years experience and valid GMAT/GRE.",
+          "entrance_exams": ["CAT", "GMAT", "GRE"],
+          "application_url": "https://www.iima.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3522000,
+          "median_package": 3450000,
+          "highest_package": 11000000,
+          "placement_percentage": 100,
+          "top_recruiters": ["McKinsey & Company", "Boston Consulting Group", "Bain & Company", "Goldman Sachs", "Amazon", "Tata Administrative Services"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 1, "ranking_year": 2025, "nirf_ranking": 1, "accreditation": "EQUIS" }
+      ],
+      "facilities": ["Vikram Sarabhai Library", "Harvard-style Case Amphitheatres", "Residential Dormitories", "Sports Complex", "Bloomberg Terminals"],
+      "faqs": [
+        { "question": "Does IIM Ahmedabad offer both regular MBA and Executive MBA?", "answer": "Yes. IIMA offers the two-year flagship MBA (PGP) via CAT and the one-year full-time residential Executive MBA (MBA-PGPX) via GMAT or GRE for candidates with at least 4 years of work experience." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Bangalore (IIMB)",
+      "slug": "iim-bangalore",
+      "code": "IIMB",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1973,
+      "official_website": "https://www.iimb.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "EQUIS Accredited • NIRF #2 Management (2025)",
+      "is_featured": true,
+      "featured_rank": 2,
+      "short_description": "Premier public business school established in 1973 in Bengaluru, renowned for MBA, MBA Business Analytics, and Executive PGP.",
+      "about_college": "<p>Indian Institute of Management Bangalore (IIMB) is located on Bannerghatta Road in India's technology capital and offers flagship Postgraduate, Business Analytics, Executive MBA (EPGP), and Doctoral management programs.</p>",
+      "key_highlights": "<ul><li>Ranked #2 in NIRF Management Rankings 2025</li><li>Offers MBA (PGP), MBA in Business Analytics (PGPBA), and 1-year EPGP Executive MBA</li><li>Close ecosystem partnerships with Bengaluru startups and Fortune 500 GCCs</li></ul>",
+      "information_source": "IIMB Official Portal & NIRF 2025",
+      "source_url": "https://www.iimb.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Karnataka",
+        "city": "Bengaluru",
+        "full_address": "Bannerghatta Road, Bilekahalli, Bengaluru, Karnataka 560076",
+        "pin_code": "560076"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA (BA)",
+          "specialization": "General Management & Business Analytics",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + WAT & Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 540,
+          "work_experience_required": null,
+          "course_description": "Flagship two-year residential MBA and MBA in Business Analytics combining core business strategy, quantitative decision-making, and global exchange.",
+          "application_url": "https://www.iimb.ac.in/programmes/pgp",
+          "academic_year": "2025-26",
+          "annual_fee": 1300000,
+          "total_fee": 2600000,
+          "fee_notes": "Approximate 2-year tuition and residential academic fees for PGP."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "EPGP (Executive MBA)",
+          "specialization": "Executive Post Graduate Programme in Management",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Graduation with >=50% marks + minimum 5 years full-time work experience + valid GMAT/GRE score",
+          "entrance_exam": "GMAT / GRE",
+          "total_seats": 75,
+          "work_experience_required": "Minimum 5 years full-time work experience (preferred 5–12 years)",
+          "course_description": "One-year full-time residential Executive MBA including international immersion module for experienced professionals.",
+          "application_url": "https://www.iimb.ac.in/programmes/epgp",
+          "academic_year": "2025-26",
+          "annual_fee": 3368000,
+          "total_fee": 3368000,
+          "fee_notes": "Official EPGP program fee covering tuition and academic resources."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIMB MBA (CAT) & EPGP Admissions",
+          "admission_process": "Two-year MBA candidates apply through CAT followed by WAT & PI. EPGP candidates apply across three rounds using GMAT or GRE scores and Statement of Purpose.",
+          "eligibility_criteria": "50% in Bachelor's degree; EPGP requires 5+ years of work experience.",
+          "entrance_exams": ["CAT", "GMAT", "GRE"],
+          "application_url": "https://www.iimb.ac.in/admission"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3488000,
+          "median_package": 3250000,
+          "highest_package": 15400000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Accenture Strategy", "McKinsey & Company", "BCG", "Bain & Company", "Microsoft", "JP Morgan Chase"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 2, "ranking_year": 2025, "nirf_ranking": 2, "accreditation": "EQUIS" }
+      ],
+      "facilities": ["NSRCEL Startup Incubator", "Central Digital Library", "Smart Classrooms", "Student Hostels", "Sports & Swimming Complex"],
+      "faqs": [
+        { "question": "What work experience is needed for IIMB Executive MBA (EPGP)?", "answer": "IIM Bangalore requires a minimum of 5 years of full-time work experience after graduation along with a valid GMAT or GRE score for its one-year EPGP program." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Calcutta (IIMC)",
+      "slug": "iim-calcutta",
+      "code": "IIMC",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1961,
+      "official_website": "https://www.iimcal.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "AACSB, AMBA, EQUIS (Triple Crown) • NIRF #7 (2025)",
+      "is_featured": true,
+      "featured_rank": 3,
+      "short_description": "India's first IIM founded in 1961 in Joka, Kolkata, holding Triple Crown accreditation and renowned for Finance, Consulting, and MBAEx.",
+      "about_college": "<p>Indian Institute of Management Calcutta (IIMC) was established in November 1961 as India's first national management institute in collaboration with MIT Sloan and the Ford Foundation, famed for quantitative finance, strategy, and executive MBA education.</p>",
+      "key_highlights": "<ul><li>Triple Crown global accreditation (AACSB, AMBA, EQUIS)</li><li>Offers flagship 2-year MBA and 1-year residential Executive MBA (MBAEx)</li><li>Renowned Bloomberg-equipped Financial Research and Trading Lab</li></ul>",
+      "information_source": "IIM Calcutta Official Portal & NIRF 2025",
+      "source_url": "https://www.iimcal.ac.in",
+      "location": {
+        "country": "India",
+        "state": "West Bengal",
+        "city": "Kolkata",
+        "full_address": "Diamond Harbour Road, Joka, Kolkata, West Bengal 700104",
+        "pin_code": "700104"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA (PGP)",
+          "specialization": "Finance, Strategy, Consulting, Marketing & Quantitative Systems",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with minimum 50% marks + CAT + WAT & PI",
+          "entrance_exam": "CAT",
+          "total_seats": 480,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA recognized internationally for investment banking, finance, consulting, and analytics placements.",
+          "application_url": "https://www.iimcal.ac.in/programs/mba",
+          "academic_year": "2025-26",
+          "annual_fee": 1350000,
+          "total_fee": 2700000,
+          "fee_notes": "Total 2-year residential MBA program fee at Joka campus."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "MBAEx (Executive MBA)",
+          "specialization": "MBA for Executives with Global Immersion",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + valid GMAT score + minimum 5 years full-time work experience",
+          "entrance_exam": "GMAT",
+          "total_seats": 80,
+          "work_experience_required": "Minimum 5 years full-time professional experience",
+          "course_description": "Intensive one-year full-time residential Executive MBA designed for experienced managers pivoting to strategic CXO leadership.",
+          "application_url": "https://www.iimcal.ac.in/programs/mbaex",
+          "academic_year": "2025-26",
+          "annual_fee": 3350000,
+          "total_fee": 3350000,
+          "fee_notes": "Confirmed MBAEx program tuition fee excluding optional international travel extras."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIMC MBA & MBAEx Admissions",
+          "admission_process": "MBA admits via CAT percentile, 10th/12th weightage, WAT, and PI. MBAEx evaluates GMAT score, leadership experience, SOP, and personal interview.",
+          "eligibility_criteria": "Graduation >=50%; MBAEx requires GMAT and >=5 years work experience.",
+          "entrance_exams": ["CAT", "GMAT"],
+          "application_url": "https://www.iimcal.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3423000,
+          "median_package": 3367000,
+          "highest_package": 14500000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Boston Consulting Group", "McKinsey & Company", "Bain & Company", "Goldman Sachs", "Morgan Stanley", "Avendus Capital"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 7, "ranking_year": 2025, "nirf_ranking": 7, "accreditation": "AACSB / AMBA / EQUIS" }
+      ],
+      "facilities": ["Financial Research & Trading Lab", "B.C. Roy Memorial Library", "135-acre Residential Campus", "Auditorium & Sports Complex"],
+      "faqs": [
+        { "question": "Does IIM Calcutta require GMAT for MBAEx?", "answer": "Yes. IIM Calcutta accepts GMAT scores along with at least 5 years of full-time work experience for its 1-year MBAEx program." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Lucknow (IIML)",
+      "slug": "iim-lucknow",
+      "code": "IIML",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1984,
+      "official_website": "https://www.iiml.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "AACSB & AMBA Accredited • NIRF #5 (2025)",
+      "is_featured": true,
+      "featured_rank": 4,
+      "short_description": "Top-5 ranked IIM in Uttar Pradesh offering flagship PGP/MBA, Agri-Business Management, Sustainable Management, and IPMX Executive MBA.",
+      "about_college": "<p>Indian Institute of Management Lucknow (IIML), established in 1984, operates a sprawling residential campus in Lucknow alongside an executive-focused Noida campus delivering its one-year IPMX Executive MBA and Working Managers' Program.</p>",
+      "key_highlights": "<ul><li>Ranked #5 in NIRF Management Rankings 2025</li><li>Offers MBA, MBA-ABM, MBA-SM, and 1-year full-time Executive MBA (IPMX)</li><li>Dual-campus presence in Lucknow (Prabandh Nagar) and Noida NCR</li></ul>",
+      "information_source": "IIM Lucknow Official Portal & NIRF 2025",
+      "source_url": "https://www.iiml.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow",
+        "full_address": "Prabandh Nagar, IIM Road, Lucknow, Uttar Pradesh 226013",
+        "pin_code": "226013"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA (PGP / PGP-ABM / PGP-SM)",
+          "specialization": "General Management, Agri-Business & Sustainable Management",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + WAT & Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 550,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA across core management, agribusiness, and sustainability domains.",
+          "application_url": "https://www.iiml.ac.in/programmes/pgp",
+          "academic_year": "2025-26",
+          "annual_fee": 1037500,
+          "total_fee": 2075000,
+          "fee_notes": "Approximate 2-year PGP fee including tuition and campus facilities."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "IPMX (Executive MBA)",
+          "specialization": "International Programme in Management for Executives",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + valid GMAT/GRE score + minimum 5 years full-time executive work experience",
+          "entrance_exam": "GMAT / GRE",
+          "total_seats": 110,
+          "work_experience_required": "Minimum 5 years full-time executive or managerial work experience",
+          "course_description": "One-year full-time residential Executive MBA delivered primarily from IIM Lucknow's Noida campus with international immersion.",
+          "application_url": "https://www.iiml.ac.in/ipmx",
+          "academic_year": "2025-26",
+          "annual_fee": 2600000,
+          "total_fee": 2600000,
+          "fee_notes": "Official IPMX Executive MBA batch fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Lucknow PGP & IPMX Admissions",
+          "admission_process": "PGP admits via CAT percentile and WAT-PI. IPMX selects experienced executives via GMAT/GRE score and interviews.",
+          "eligibility_criteria": "Graduation >=50%; IPMX requires minimum 5 years work experience.",
+          "entrance_exams": ["CAT", "GMAT", "GRE"],
+          "application_url": "https://www.iiml.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3230000,
+          "median_package": 3000000,
+          "highest_package": 7500000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Accenture", "Deloitte", "Boston Consulting Group", "PwC", "Amazon", "Adobe"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 5, "ranking_year": 2025, "nirf_ranking": 5, "accreditation": "AACSB / AMBA" }
+      ],
+      "facilities": ["Gyanodaya Library", "Executive Management Development Centre", "Lucknow & Noida Campuses", "Student Hostels"],
+      "faqs": [
+        { "question": "Where is IIM Lucknow's Executive MBA (IPMX) taught?", "answer": "IIM Lucknow conducts its 1-year full-time residential IPMX Executive MBA at its Noida Campus in NCR." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Kozhikode (IIMK)",
+      "slug": "iim-kozhikode",
+      "code": "IIMK",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1996,
+      "official_website": "https://www.iimk.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "AMBA & EQUIS Accredited • NIRF #3 Management (2025)",
+      "is_featured": true,
+      "featured_rank": 5,
+      "short_description": "NIRF #3 management institute located on picturesque twin hillocks in Kozhikode, Kerala, offering PGP, PGP-Finance, PGP-LSM, and EPGP.",
+      "about_college": "<p>Indian Institute of Management Kozhikode (IIMK), established in 1996 by the Government of India, is consistently ranked among India's top 3 business schools (NIRF #3 in 2024 & 2025) and pioneered interactive executive distance learning in India.</p>",
+      "key_highlights": "<ul><li>Ranked #3 in NIRF Management Rankings 2024 and 2025</li><li>Offers specialized MBA tracks in Finance and Liberal Studies & Management alongside flagship PGP</li><li>Pioneer in Blended/Interactive Executive MBA (EPGP) across India</li></ul>",
+      "information_source": "IIM Kozhikode Official Portal & NIRF 2025",
+      "source_url": "https://www.iimk.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Kerala",
+        "city": "Kozhikode",
+        "full_address": "IIMK Campus P.O., Kunnamangalam, Kozhikode, Kerala 673570",
+        "pin_code": "673570"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGP / PGP-Finance / PGP-LSM",
+          "specialization": "Management, Finance & Liberal Studies",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT / GMAT",
+          "total_seats": 550,
+          "work_experience_required": null,
+          "course_description": "Full-time two-year postgraduate management education on IIMK's hill-top residential campus.",
+          "application_url": "https://www.iimk.ac.in/academics/pgp",
+          "academic_year": "2025-26",
+          "annual_fee": 1025000,
+          "total_fee": 2050000,
+          "fee_notes": "Total 2-year PGP fee excluding refundable caution deposits."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive MBA (EPGP)",
+          "specialization": "Executive General Management & Leadership",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 3 years managerial work experience + EMAT / CAT / GMAT",
+          "entrance_exam": "CAT / GMAT / EMAT",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time managerial, entrepreneurial, or professional experience",
+          "course_description": "Interactive hybrid Executive MBA combining live weekend virtual instruction and campus immersion modules for working executives.",
+          "application_url": "https://www.iimk.ac.in/academics/epgp",
+          "academic_year": "2025-26",
+          "annual_fee": 735000,
+          "total_fee": 1470000,
+          "fee_notes": "Approximate total 2-year Executive MBA program fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Kozhikode PGP & EPGP Admissions",
+          "admission_process": "PGP candidates are shortlisted on CAT, academics, and diversity factors followed by PI. EPGP accepts EMAT, CAT, or GMAT plus interview.",
+          "eligibility_criteria": "Graduation >=50%; EPGP requires 3+ years work experience.",
+          "entrance_exams": ["CAT", "GMAT", "GRE"],
+          "application_url": "https://www.iimk.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 2805000,
+          "median_package": 2700000,
+          "highest_package": 7202000,
+          "placement_percentage": 100,
+          "top_recruiters": ["McKinsey & Company", "BCG", "Bain & Company", "Goldman Sachs", "JP Morgan", "Microsoft"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 3, "ranking_year": 2025, "nirf_ranking": 3, "accreditation": "EQUIS / AMBA" }
+      ],
+      "facilities": ["Indian Business Museum", "Hill-top Hostels", "24x7 Library & Knowledge Centre", "Executive Training Blocks"],
+      "faqs": [
+        { "question": "Is IIM Kozhikode Executive MBA weekend-friendly for working professionals?", "answer": "Yes. IIM Kozhikode offers an AMBA-accredited 2-year Executive MBA via interactive hybrid weekend sessions and short campus immersions." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Mumbai (IIMM)",
+      "slug": "iim-mumbai",
+      "code": "IIMM",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1963,
+      "official_website": "https://iimmumbai.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "Institute of National Importance • NIRF #6 Management (2025)",
+      "is_featured": true,
+      "featured_rank": 6,
+      "short_description": "Formerly NITIE Mumbai, elevated to an IIM in 2023 and ranked NIRF #6, leading India in MBA Operations, Supply Chain, and Sustainability Management.",
+      "about_college": "<p>Indian Institute of Management Mumbai (IIM Mumbai), established in 1963 as NITIE and designated as the 21st IIM under the IIM Amendment Act 2023, sits beside Vihar Lake in Powai, Mumbai, leading supply chain, operations, analytics, and general MBA education.</p>",
+      "key_highlights": "<ul><li>Ranked #6 in NIRF Management Rankings 2025</li><li>Recognized flagship powerhouse in MBA Operations, Supply Chain Management (OSCM), and Sustainability</li><li>Strong corporate recruiting ties in Mumbai's financial and FMCG corridors</li></ul>",
+      "information_source": "IIM Mumbai Official Portal & NIRF 2025",
+      "source_url": "https://iimmumbai.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "full_address": "Vihar Lake Road, Powai, Mumbai, Maharashtra 400087",
+        "pin_code": "400087"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA (OSCM) / MBA (SM)",
+          "specialization": "General MBA, Operations & Supply Chain Management, Sustainability",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with minimum 50% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 460,
+          "work_experience_required": null,
+          "course_description": "Full-time 2-year MBA programs spanning General Management, Operations & Supply Chain (OSCM), and Sustainability Management.",
+          "application_url": "https://iimmumbai.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 1050000,
+          "total_fee": 2100000,
+          "fee_notes": "Approximate 2-year MBA tuition and academic fees."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Mumbai MBA CAT Admissions",
+          "admission_process": "Shortlisting through CAT scores across General MBA, MBA OSCM, and MBA SM followed by Personal Interview.",
+          "eligibility_criteria": "Graduation >=50%; OSCM/SM tracks follow degree eligibility norms published by IIM Mumbai.",
+          "entrance_exams": ["CAT"],
+          "application_url": "https://iimmumbai.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 2775000,
+          "median_package": 2500000,
+          "highest_package": 5400000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Hindustan Unilever", "Procter & Gamble", "Amazon", "McKinsey & Company", "Flipkart", "Accenture"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 6, "ranking_year": 2025, "nirf_ranking": 6, "accreditation": "INI" }
+      ],
+      "facilities": ["Powai Vihar Lake Campus", "Operations & Analytics Labs", "Central Library", "Residential Hostels"],
+      "faqs": [
+        { "question": "What entrance exam does IIM Mumbai accept for its MBA programs?", "answer": "IIM Mumbai accepts CAT scores for admission across MBA, MBA in Operations and Supply Chain Management (OSCM), and MBA in Sustainability Management." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Indore (IIMI)",
+      "slug": "iim-indore",
+      "code": "IIMI",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1996,
+      "official_website": "https://www.iimidr.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "AACSB, AMBA, EQUIS (Triple Crown) • NIRF #8 (2025)",
+      "is_featured": true,
+      "featured_rank": 7,
+      "short_description": "Triple-Crown accredited IIM offering MBA, Executive MBA (EPGP), and India's flagship 5-year Integrated Programme in Management (IPM BBA+MBA) via IPMAT.",
+      "about_college": "<p>Indian Institute of Management Indore (IIMI), established in 1996 atop Prabandh Shikhar hillock, is one of India's few Triple-Crown accredited institutions and pioneered the 5-year Integrated Programme in Management (IPM) directly after Class 12.</p>",
+      "key_highlights": "<ul><li>Triple Crown Accredited (AACSB, AMBA, EQUIS) & NIRF #8 Management (2025)</li><li>Offers all three streams: MBA (PGP), 5-Yr Integrated BBA+MBA (IPM via IPMAT), and 1-Yr Executive MBA (EPGP)</li><li>193-acre scenic residential campus at Rau-Pithampur Road, Indore</li></ul>",
+      "information_source": "IIM Indore Official Portal & NIRF 2025",
+      "source_url": "https://www.iimidr.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Madhya Pradesh",
+        "city": "Indore",
+        "full_address": "Prabandh Shikhar, Rau-Pithampur Road, Indore, Madhya Pradesh 453556",
+        "pin_code": "453556"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGP (MBA) / PGP-HRM",
+          "specialization": "General Management & Human Resource Management",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 490,
+          "work_experience_required": null,
+          "course_description": "Flagship two-year residential MBA and PGP-HRM programs accredited by AACSB, AMBA, and EQUIS.",
+          "application_url": "https://www.iimidr.ac.in/academic-programmes/post-graduate-program-in-management-pgp/",
+          "academic_year": "2025-26",
+          "annual_fee": 1058000,
+          "total_fee": 2117000,
+          "fee_notes": "Two-year domestic PGP academic fee."
+        },
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "IPM (Integrated BBA + MBA)",
+          "specialization": "Integrated Programme in Management (5-Year Dual Degree)",
+          "duration": "5 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 / 10+2 with qualifying IPMAT Indore score + Personal Interview",
+          "entrance_exam": "IPMAT",
+          "total_seats": 150,
+          "work_experience_required": null,
+          "course_description": "Five-year dual-degree management program admitting post-12th students via IPMAT, awarding BA (Foundations of Management) and MBA.",
+          "application_url": "https://www.iimidr.ac.in/academic-programmes/five-year-integrated-programme-in-management-ipm/",
+          "academic_year": "2025-26",
+          "annual_fee": 550000,
+          "total_fee": 1650000,
+          "fee_notes": "Annual domestic tuition for first 3 undergraduate years (~INR 5.5L/year); years 4–5 match PGP fee."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "EPGP (Executive MBA)",
+          "specialization": "Executive Post Graduate Programme in Management",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + valid GMAT/CAT score + minimum 5 years full-time managerial experience",
+          "entrance_exam": "GMAT / CAT",
+          "total_seats": 75,
+          "work_experience_required": "Minimum 5 years full-time post-qualification work experience",
+          "course_description": "One-year intensive full-time residential Executive MBA including international immersion module.",
+          "application_url": "https://www.iimidr.ac.in/academic-programmes/executive-post-graduate-programme-in-management-epgp/",
+          "academic_year": "2025-26",
+          "annual_fee": 2676000,
+          "total_fee": 2676000,
+          "fee_notes": "EPGP batch tuition including campus accommodation and academic fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Indore PGP, IPMAT & EPGP Admissions",
+          "admission_process": "PGP admits via CAT, IPM admits Class 12 students via IPMAT Indore, and EPGP admits experienced professionals via GMAT/CAT + PI.",
+          "eligibility_criteria": "10+2 for IPM; Graduation + CAT for PGP; 5+ years experience for EPGP.",
+          "entrance_exams": ["CAT", "IPMAT", "GMAT"],
+          "application_url": "https://www.iimidr.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 2957000,
+          "median_package": 2700000,
+          "highest_package": 7000000,
+          "placement_percentage": 100,
+          "top_recruiters": ["BCG", "McKinsey & Company", "Bain & Company", "Goldman Sachs", "JP Morgan", "Microsoft"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 8, "ranking_year": 2025, "nirf_ranking": 8, "accreditation": "AACSB / AMBA / EQUIS" }
+      ],
+      "facilities": ["Learning Centre Library", "193-acre Residential Campus", "Sports Stadium & Swimming Pool", "Bloomberg Labs"],
+      "faqs": [
+        { "question": "Does IIM Indore accept students directly after Class 12?", "answer": "Yes. Through its 5-year Integrated Programme in Management (IPM), Class 12 students can enter via the IPMAT Indore entrance exam." }
+      ]
+    },
+    {
+      "name": "XLRI - Xavier School of Management, Jamshedpur",
+      "slug": "xlri-jamshedpur",
+      "code": "XLRI",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1949,
+      "official_website": "https://www.xlri.ac.in",
+      "affiliated_university": "Autonomous Institute (AICTE Approved)",
+      "accreditation": "AACSB & AMBA Accredited • NIRF #10 Management (2025)",
+      "is_featured": true,
+      "featured_rank": 8,
+      "short_description": "India's oldest private business school founded in 1949 in Jamshedpur, renowned for PGDM BM, PGDM HRM, and 18-month PGDM (GM) Executive MBA.",
+      "about_college": "<p>XLRI - Xavier School of Management, established in 1949 in Jamshedpur, Jharkhand, is globally revered for Human Resource Management (HRM), Business Management (BM), and executive education anchored in ethical leadership and XAT admission standards.</p>",
+      "key_highlights": "<ul><li>Founded in 1949 — India's oldest management school</li><li>Accredited by AACSB & AMBA; Ranked #10 in NIRF Management 2025</li><li>Conductor of XAT national management entrance examination</li></ul>",
+      "information_source": "XLRI Official Portal & NIRF 2025",
+      "source_url": "https://www.xlri.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Jharkhand",
+        "city": "Jamshedpur",
+        "full_address": "C. H. Area (East), Jamshedpur, Jharkhand 831001",
+        "pin_code": "831001"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGDM (BM / HRM)",
+          "specialization": "Business Management & Human Resource Management",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "3-year Bachelor's degree in any discipline + qualifying XAT or GMAT score + GD & Personal Interview",
+          "entrance_exam": "XAT / GMAT",
+          "total_seats": 420,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time PGDM in Business Management and Human Resource Management regarded as India's benchmark HR and leadership degree.",
+          "application_url": "https://www.xlri.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 1430000,
+          "total_fee": 3060000,
+          "fee_notes": "Approximate 2-year PGDM BM/HRM tuition and allied fees."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "PGDM (GM) Executive MBA",
+          "specialization": "General Management for Experienced Professionals",
+          "duration": "18 Months",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + XAT / GMAT / GRE score + minimum 3 years managerial/supervisory work experience",
+          "entrance_exam": "XAT / GMAT / GRE",
+          "total_seats": 120,
+          "work_experience_required": "Minimum 3 years full-time managerial or supervisory experience (typically 5+ years)",
+          "course_description": "18-month full-time residential executive management program built for experienced leaders transitioning to strategic corporate roles.",
+          "application_url": "https://www.xlri.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 2580000,
+          "total_fee": 2580000,
+          "fee_notes": "Indicative PGDM (GM) tuition and learning resources fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "XLRI XAT Admissions 2026-27",
+          "admission_process": "Admission through XAT percentile (or GMAT for NRI/GM candidates) followed by Group Discussion and Personal Interview.",
+          "eligibility_criteria": "Recognized Bachelor's degree; PGDM (GM) mandates >=3 years full-time experience.",
+          "entrance_exams": ["XAT", "GMAT", "GRE"],
+          "application_url": "https://xatonline.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3108000,
+          "median_package": 2900000,
+          "highest_package": 7500000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Accenture Strategy", "BCG", "Bain & Company", "Hindustan Unilever", "ITC", "Tata Administrative Services"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 10, "ranking_year": 2025, "nirf_ranking": 10, "accreditation": "AACSB / AMBA" }
+      ],
+      "facilities": ["Sir Jehangir Ghandy Library", "Residential Hostels", "Executive Residences", "SCUBE Sports Complex"],
+      "faqs": [
+        { "question": "Which exam is accepted by XLRI Jamshedpur?", "answer": "XLRI admits domestic students via XAT (conducted by XLRI) and also accepts GMAT/GRE for PGDM (GM) and NRI/Foreign category seats." }
+      ]
+    },
+    {
+      "name": "Faculty of Management Studies (FMS), University of Delhi",
+      "slug": "fms-delhi",
+      "code": "FMS-DU",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1954,
+      "official_website": "https://www.fms.edu",
+      "affiliated_university": "University of Delhi",
+      "accreditation": "Central University (UGC Recognized) • High-ROI Tier-1 B-School",
+      "is_featured": true,
+      "featured_rank": 9,
+      "short_description": "Renowned 'Red Building of Dreams' at University of Delhi North Campus, offering one of India's highest-ROI MBA and Executive MBA programs via CAT.",
+      "about_college": "<p>Faculty of Management Studies (FMS), University of Delhi, founded in 1954, is universally admired as India's top return-on-investment business school, pairing modest Central University tuition (~INR 2.6 Lakhs total) with Fortune 500 consulting, finance, and marketing placements.</p>",
+      "key_highlights": "<ul><li>One of India's highest MBA ROI ratios (~INR 2.61 Lakh total 2-year fee vs >INR 32 LPA average CTC)</li><li>Offers MBA Full-Time and 2-Year Evening Executive MBA for Delhi NCR professionals</li><li>Located in University of Delhi North Campus</li></ul>",
+      "information_source": "FMS Delhi Official Portal",
+      "source_url": "https://www.fms.edu",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "Professor N. D. Kapoor Marg, North Campus, University of Delhi, Delhi 110007",
+        "pin_code": "110007"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA (Full-Time)",
+          "specialization": "Finance, Marketing, Strategy & Consulting, Operations",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks (45% OBC/EWS, pass SC/ST) + CAT + Extempore & Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 314,
+          "work_experience_required": null,
+          "course_description": "Flagship two-year University of Delhi MBA combining rigorous management curriculum with unmatched return on investment.",
+          "application_url": "https://fms.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 130500,
+          "total_fee": 261000,
+          "fee_notes": "Nominal University of Delhi semester tuition (~INR 57,375 per semester across 4 semesters)."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "MBA (Executive) Evening",
+          "specialization": "Executive & Healthcare Administration",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 45% marks + minimum 5 years full-time executive/managerial experience in Delhi NCR",
+          "entrance_exam": "University Merit / Interview",
+          "total_seats": 172,
+          "work_experience_required": "Minimum 5 years full-time executive/managerial experience in Delhi NCR post-graduation",
+          "course_description": "Two-year evening MBA Executive and MBA Executive (HCA) enabling working executives in Delhi NCR to upskill without leaving employment.",
+          "application_url": "https://fms.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 130500,
+          "total_fee": 261000,
+          "fee_notes": "Four-semester evening executive program tuition under University of Delhi fee schedule."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "FMS Delhi MBA & MBA Executive Admissions",
+          "admission_process": "MBA Full-Time shortlists using CAT score (weighted 40/30/30 across VARC/DILR/QA), Statement of Purpose, Extempore, and Personal Interview. MBA Executive shortlists based on academics, work experience, SOP, and interview.",
+          "eligibility_criteria": "Graduation >=50% for MBA FT; >=5 years Delhi-NCR experience for MBA Executive.",
+          "entrance_exams": ["CAT"],
+          "application_url": "https://fms.edu"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3227000,
+          "median_package": 3000000,
+          "highest_package": 10100000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Bain & Company", "BCG", "McKinsey & Company", "Amazon", "Hindustan Unilever", "Tas"]
+        }
+      ],
+      "rankings": [
+        { "agency": "IIRF / Tier-1", "rank_position": 5, "ranking_year": 2025, "accreditation": "UGC / University of Delhi" }
+      ],
+      "facilities": ["North Campus Library", "Seminar & Lecture Halls", "Computer Lab", "North Campus Student Facilities"],
+      "faqs": [
+        { "question": "What is the total fee for FMS Delhi MBA?", "answer": "FMS Delhi charges approximately INR 2.61 Lakhs in total tuition across four semesters for both MBA Full-Time and MBA Executive." }
+      ]
+    },
+    {
+      "name": "S. P. Jain Institute of Management and Research (SPJIMR)",
+      "slug": "spjimr-mumbai",
+      "code": "SPJIMR",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1981,
+      "official_website": "https://www.spjimr.org",
+      "affiliated_university": "Autonomous Institute (AICTE Approved)",
+      "accreditation": "AACSB, AMBA, EQUIS (Triple Crown)",
+      "is_featured": true,
+      "featured_rank": 10,
+      "short_description": "Triple-Crown accredited private B-school in Andheri West, Mumbai, famed for specialization-first PGDM and 18-month PGPM Executive MBA.",
+      "about_college": "<p>S. P. Jain Institute of Management and Research (SPJIMR), inaugurated in 1981 in Mumbai, offers value-based management education across PGDM, PGDM (BM), and Post Graduate Programme in Management (PGPM) with Triple Crown accreditation.</p>",
+      "key_highlights": "<ul><li>Triple Crown Accredited (AACSB, AMBA, EQUIS)</li><li>Unique profile-based + score-based PGDM admissions across Finance, IM, Marketing, and Operations</li><li>18-month PGPM Executive MBA for experienced professionals (min 3 years experience)</li></ul>",
+      "information_source": "SPJIMR Mumbai Official Portal",
+      "source_url": "https://www.spjimr.org",
+      "location": {
+        "country": "India",
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "full_address": "Bhavan's Campus, Munshi Nagar, Dadabhai Road, Andheri West, Mumbai, Maharashtra 400058",
+        "pin_code": "400058"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGDM / PGDM (BM)",
+          "specialization": "Finance, Information Management, Marketing, Operations & Supply Chain",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + valid CAT or GMAT score + Group Interviews",
+          "entrance_exam": "CAT / GMAT",
+          "total_seats": 360,
+          "work_experience_required": null,
+          "course_description": "Full-time 2-year PGDM featuring specialization tracks, non-classroom Abhyudaya mentorship, and international Global Fast Track.",
+          "application_url": "https://www.spjimr.org/programmes/pgdm/",
+          "academic_year": "2025-26",
+          "annual_fee": 1125000,
+          "total_fee": 2250000,
+          "fee_notes": "Approximate 2-year PGDM tuition and basic accommodation fee."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "PGPM (Executive MBA)",
+          "specialization": "General Management, Consulting & Product Leadership",
+          "duration": "18 Months",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + valid CAT or GMAT score + minimum 3 years full-time work experience",
+          "entrance_exam": "CAT / GMAT",
+          "total_seats": 120,
+          "work_experience_required": "Minimum 3 years full-time relevant work experience",
+          "course_description": "AICTE-approved 18-month full-time executive management program featuring 12 months on-campus + 6 months modular/experiential learning.",
+          "application_url": "https://www.spjimr.org/programmes/pgpm/",
+          "academic_year": "2025-26",
+          "annual_fee": 2450000,
+          "total_fee": 2450000,
+          "fee_notes": "Approximate PGPM executive batch fee including tuition and academic modules."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SPJIMR PGDM & PGPM Admissions",
+          "admission_process": "PGDM offers both Profile-based early calls and Profile-cum-Score calls via CAT/GMAT followed by two rounds of group interviews.",
+          "eligibility_criteria": "Graduation >=50%; PGPM requires >=3 years work experience.",
+          "entrance_exams": ["CAT", "GMAT"],
+          "application_url": "https://www.spjimr.org"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3200000,
+          "median_package": 3050000,
+          "highest_package": 8900000,
+          "placement_percentage": 100,
+          "top_recruiters": ["BCG", "Accenture Strategy", "Tas", "Goldman Sachs", "Hindustan Unilever", "Microsoft"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 20, "ranking_year": 2025, "nirf_ranking": 20, "accreditation": "AACSB / AMBA / EQUIS" }
+      ],
+      "facilities": ["45-acre Munshi Nagar Green Campus", "SPJIMR Library", "Residential Hostels", "Innovation & Entrepreneurship Centre"],
+      "faqs": [
+        { "question": "Does SPJIMR accept GMAT scores for PGDM and PGPM?", "answer": "Yes. SPJIMR accepts both CAT and GMAT scores for its two-year PGDM as well as its 18-month PGPM Executive MBA." }
+      ]
+    },
+    {
+      "name": "Indian School of Business (ISB)",
+      "slug": "isb-hyderabad",
+      "code": "ISB-HYD",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 2001,
+      "official_website": "https://www.isb.edu",
+      "affiliated_university": "Independent Autonomous School",
+      "accreditation": "AACSB, AMBA, EQUIS (Triple Crown) • FT Global Top Ranked",
+      "is_featured": true,
+      "featured_rank": 11,
+      "short_description": "Triple-Crown globally ranked business school in Gachibowli, Hyderabad, offering India's flagship 1-year PGP (MBA-equivalent) and PGPMAX Executive MBA.",
+      "about_college": "<p>Indian School of Business (ISB), founded in 2001 in Hyderabad in academic collaboration with Kellogg, Wharton, and London Business School, leads Asia in post-experience MBA (PGP) and CXO executive management (PGPMAX) education.</p>",
+      "key_highlights": "<ul><li>Triple Crown Accredited (AACSB, AMBA, EQUIS)</li><li>1-year flagship PGP with 2+ years work experience + GMAT/GRE entry</li><li>Modular Executive MBA (PGPMAX) tailored for senior executives with 10+ years experience</li></ul>",
+      "information_source": "ISB Official Portal",
+      "source_url": "https://www.isb.edu",
+      "location": {
+        "country": "India",
+        "state": "Telangana",
+        "city": "Hyderabad",
+        "full_address": "Gachibowli, Hyderabad, Telangana 500111",
+        "pin_code": "500111"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGP (1-Year MBA)",
+          "specialization": "Strategy, Finance, Technology Product, Operations & Healthcare",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + valid GMAT/GRE score + minimum 24 months full-time work experience (PGP YL also launched for freshers via CAT/GMAT/GRE)",
+          "entrance_exam": "GMAT / GRE / CAT",
+          "total_seats": 850,
+          "work_experience_required": null,
+          "course_description": "Globally ranked 1-year Post Graduate Programme in Management (MBA-equivalent) with international faculty from top global B-schools.",
+          "application_url": "https://www.isb.edu/en/study-isb/post-graduate-programmes/pgp-management.html",
+          "academic_year": "2025-26",
+          "annual_fee": 4047000,
+          "total_fee": 4047000,
+          "fee_notes": "Shared/studio tuition + admission fee (~INR 40.47–43.5 Lakhs excluding GST/meals depending on accommodation tier)."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "PGPMAX (Executive MBA)",
+          "specialization": "Senior Executive & CXO General Management",
+          "duration": "15 Months",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree + minimum 10 years full-time executive/entrepreneurial work experience; no GMAT/GRE mandatory",
+          "entrance_exam": "Profile & Interview",
+          "total_seats": 80,
+          "work_experience_required": "Minimum 10 years full-time senior executive, leadership, or business ownership experience",
+          "course_description": "15-month modular Executive MBA designed for senior executives and business owners with residency weeks in India and international immersion.",
+          "application_url": "https://www.isb.edu/en/study-isb/post-graduate-programmes/pgpmax.html",
+          "academic_year": "2025-26",
+          "annual_fee": 5098000,
+          "total_fee": 5098000,
+          "fee_notes": "Approximate total PGPMAX tuition and module charges excluding GST."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "ISB PGP & PGPMAX Admissions",
+          "admission_process": "Multi-round holistic application evaluating test scores (GMAT/GRE for PGP; CAT/GMAT/GRE for PGP YL), essays, recommendations, leadership impact, and interviews.",
+          "eligibility_criteria": "Graduation + 24 months experience (PGP) or 10+ years senior experience (PGPMAX).",
+          "entrance_exams": ["GMAT", "GRE", "CAT"],
+          "application_url": "https://www.isb.edu"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 3592000,
+          "median_package": 3300000,
+          "highest_package": null,
+          "placement_percentage": null,
+          "top_recruiters": ["McKinsey & Company", "BCG", "Bain & Company", "Accenture", "Microsoft", "Amazon"]
+        }
+      ],
+      "rankings": [
+        { "agency": "Financial Times Global MBA", "rank_position": 27, "ranking_year": 2025, "accreditation": "AACSB / AMBA / EQUIS" }
+      ],
+      "facilities": ["Learning Resource Centre", "Executive Recreation & Wellness Centre", "Gachibowli Student Villages", "Atrium Amphitheatres"],
+      "faqs": [
+        { "question": "Does ISB PGPMAX require GMAT or GRE?", "answer": "No. ISB PGPMAX evaluates senior leaders primarily on their 10+ years of career impact, leadership profile, essays, and interviews without a mandatory GMAT/GRE test." }
+      ]
+    },
+    {
+      "name": "Narsee Monjee Institute of Management Studies (NMIMS), Mumbai",
+      "slug": "nmims-mumbai",
+      "code": "NMIMS-MUM",
+      "college_type": "DEEMED",
+      "category": "Management",
+      "established_year": 1981,
+      "official_website": "https://www.nmims.edu",
+      "affiliated_university": "SVKM's NMIMS (Deemed-to-be University)",
+      "accreditation": "NAAC A++ • AACSB Accredited School of Business Management",
+      "is_featured": true,
+      "featured_rank": 12,
+      "short_description": "Deemed university in Vile Parle West, Mumbai, offering NMAT-based MBA, NPAT-based BBA, and Weekend Executive MBA.",
+      "about_college": "<p>SVKM's NMIMS School of Business Management (SBM) and Anil Surendra Modi School of Commerce (ASMSOC) in Mumbai form one of India's premier private management clusters covering NMAT-based MBA, NPAT-based BBA, and Executive MBA programs.</p>",
+      "key_highlights": "<ul><li>AACSB Accredited School of Business Management & NAAC A++ Deemed University</li><li>Offers full-suite Management: MBA (NMAT), BBA / BBA Fintech (NPAT), and Executive MBA</li><li>Prime corporate location in Mumbai's Vile Parle financial-industrial hub</li></ul>",
+      "information_source": "NMIMS Official Portal",
+      "source_url": "https://www.nmims.edu",
+      "location": {
+        "country": "India",
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "full_address": "V. L. Mehta Road, Vile Parle (West), Mumbai, Maharashtra 400056",
+        "pin_code": "400056"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA (Core / HR / Pharmaceutical)",
+          "specialization": "Finance, Marketing, Operations, HR & Analytics",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying NMAT by GMAC score + Competency Assessment & PI",
+          "entrance_exam": "NMAT",
+          "total_seats": 600,
+          "work_experience_required": null,
+          "course_description": "AACSB-accredited two-year full-time MBA at SBM Mumbai with NMAT-led national selection.",
+          "application_url": "https://www.nmims.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 1250000,
+          "total_fee": 2500000,
+          "fee_notes": "Approximate annual/total MBA SBM Mumbai tuition fee (~INR 12.5L/year)."
+        },
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BBA / BBA Fintech",
+          "specialization": "General Management, Finance, Marketing & Financial Technology",
+          "duration": "3 Years",
+          "study_mode": "Regular",
+          "eligibility": "10+2 with minimum 50% marks (Mathematics/Statistics for select tracks) + NMIMS NPAT score",
+          "entrance_exam": "NPAT",
+          "total_seats": 720,
+          "work_experience_required": null,
+          "course_description": "Three-year undergraduate BBA and Honours tracks at ASMSOC Mumbai focused on corporate finance, marketing, and business analytics.",
+          "application_url": "https://commerce.nmims.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 475000,
+          "total_fee": 1425000,
+          "fee_notes": "Approximate Mumbai campus annual BBA tuition (~INR 4.75L/year)."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "MBA (Working Executives)",
+          "specialization": "Executive Business Leadership & Strategy",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with 55% marks + minimum 3 years full-time work experience + Written Test & PI",
+          "entrance_exam": "GMAT / NMAT / Institute Test",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time executive/supervisory work experience",
+          "course_description": "Weekend Executive MBA allowing Mumbai working professionals to gain strategic leadership credentials while continuing employment.",
+          "application_url": "https://sbm.nmims.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 475000,
+          "total_fee": 950000,
+          "fee_notes": "Approximate MBA (WE) executive fee structure."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "NMIMS NMAT & NPAT Admissions",
+          "admission_process": "MBA admits via NMAT by GMAC; BBA admits via NMIMS NPAT; Executive MBA admits experienced applicants via test and interview.",
+          "eligibility_criteria": "50% in Class 12 for NPAT BBA; 50% in Graduation + NMAT for MBA.",
+          "entrance_exams": ["NMAT", "NPAT", "GMAT"],
+          "application_url": "https://www.nmims.edu"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 2513000,
+          "median_package": 2400000,
+          "highest_package": 6770000,
+          "placement_percentage": null,
+          "top_recruiters": ["Goldman Sachs", "JP Morgan Chase", "EY", "KPMG", "Deloitte", "Google"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 24, "ranking_year": 2025, "nirf_ranking": 24, "naac_grade": "A++", "accreditation": "AACSB" }
+      ],
+      "facilities": ["Glass-facade Vile Parle Campus", "Bloomberg Finance Lab", "Central Library", "Auditorium"],
+      "faqs": [
+        { "question": "Which entrance test is needed for NMIMS BBA vs NMIMS MBA?", "answer": "NMIMS BBA uses the NMIMS NPAT entrance test after Class 12, whereas NMIMS MBA admits graduates through NMAT by GMAC." }
+      ]
+    },
+    {
+      "name": "Symbiosis Institute of Business Management (SIBM Pune)",
+      "slug": "sibm-pune",
+      "code": "SIBM-PUNE",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1978,
+      "official_website": "https://www.sibm.edu",
+      "affiliated_university": "Symbiosis International (Deemed University)",
+      "accreditation": "NAAC A++ • NIRF #11 Management (2025)",
+      "is_featured": true,
+      "featured_rank": 13,
+      "short_description": "Flagship management school of Symbiosis International University atop Lavale Hilltop, Pune, offering SNAP-based MBA and Weekend Executive MBA.",
+      "about_college": "<p>Symbiosis Institute of Business Management (SIBM Pune), established in 1978, is the flagship constituent business school of Symbiosis International (Deemed University) renowned for student-driven leadership, Innovation & Entrepreneurship, and corporate placements.</p>",
+      "key_highlights": "<ul><li>Ranked #11 in NIRF Management Rankings 2025</li><li>Flagship SNAP-accepting B-school offering MBA, MBA (I&E), and Executive MBA</li><li>Picturesque residential campus atop Lavale Hilltop, Pune</li></ul>",
+      "information_source": "SIBM Pune Official Portal & NIRF 2025",
+      "source_url": "https://www.sibm.edu",
+      "location": {
+        "country": "India",
+        "state": "Maharashtra",
+        "city": "Pune",
+        "full_address": "Gram Lavale, Taluka Mulshi, Pune, Maharashtra 412115",
+        "pin_code": "412115"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA (I&E)",
+          "specialization": "Marketing, Finance, HR, Operations & Innovation & Entrepreneurship",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks (45% SC/ST) + qualifying SNAP score + GE-PI",
+          "entrance_exam": "SNAP",
+          "total_seats": 240,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA admitted via the national Symbiosis National Aptitude (SNAP) test and Group Exercise + Personal Interaction.",
+          "application_url": "https://www.sibm.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 1325000,
+          "total_fee": 2650000,
+          "fee_notes": "Approximate 2-year MBA academic fee excluding hostel/mess charges."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "MBA (Executive)",
+          "specialization": "Executive Business Strategy & Operations",
+          "duration": "30 Months",
+          "study_mode": "Hybrid",
+          "eligibility": "Graduation with 50% marks + minimum 2 years full-time work experience + Personal Interaction",
+          "entrance_exam": "Institute PI",
+          "total_seats": null,
+          "work_experience_required": "Minimum 2 years full-time post-qualification work experience",
+          "course_description": "Weekend Executive MBA delivered at Pune for working executives aiming for functional depth and leadership promotion.",
+          "application_url": "https://www.sibm.edu",
+          "academic_year": "2025-26",
+          "annual_fee": null,
+          "total_fee": 680000,
+          "fee_notes": "Approximate Executive MBA total tuition fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SIBM Pune SNAP MBA Admissions",
+          "admission_process": "Candidates take the SNAP test and register separately for SIBM Pune, followed by Group Exercise and Personal Interaction (GE-PI).",
+          "eligibility_criteria": "Graduation >=50%; Executive MBA requires >=2 years experience.",
+          "entrance_exams": ["SNAP"],
+          "application_url": "https://www.snaptest.org"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 2883000,
+          "median_package": 2500000,
+          "highest_package": 5358000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Accenture", "Bajaj Finserv", "Colgate-Palmolive", "Asian Paints", "Goldman Sachs", "ITC"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 11, "ranking_year": 2025, "nirf_ranking": 11, "naac_grade": "A++" }
+      ],
+      "facilities": ["Lavale Hilltop Residential Campus", "Bloomberg Terminals", "Central Library", "Amphitheatre & Indoor Sports"],
+      "faqs": [
+        { "question": "Does SIBM Pune accept CAT?", "answer": "No. SIBM Pune admits candidates to its flagship two-year MBA exclusively through the SNAP (Symbiosis National Aptitude) examination." }
+      ]
+    },
+    {
+      "name": "Jamnalal Bajaj Institute of Management Studies (JBIMS)",
+      "slug": "jbims-mumbai",
+      "code": "JBIMS",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1965,
+      "official_website": "https://jbims.edu",
+      "affiliated_university": "University of Mumbai",
+      "accreditation": "Autonomous Department, University of Mumbai • Renowned Finance B-School",
+      "is_featured": true,
+      "featured_rank": 14,
+      "short_description": "Iconic 'CEO Factory' established in 1965 in Churchgate, Mumbai, renowned for ultra-high-ROI MMS/MBA in Finance & Banking.",
+      "about_college": "<p>Jamnalal Bajaj Institute of Management Studies (JBIMS), established in 1965 by the University of Mumbai in collaboration with Stanford Graduate School of Business, operates from Dadabhai Naoroji House in South Mumbai's financial district.</p>",
+      "key_highlights": "<ul><li>Located in Churchgate / Nariman Point corporate heartland of Mumbai</li><li>Exceptional MBA ROI (~INR 6–8 Lakh total MMS fee vs >INR 26 LPA average CTC)</li><li>Distinguished legacy of corporate CEOs and banking leaders</li></ul>",
+      "information_source": "JBIMS Mumbai Official Portal",
+      "source_url": "https://jbims.edu",
+      "location": {
+        "country": "India",
+        "state": "Maharashtra",
+        "city": "Mumbai",
+        "full_address": "164 Backbay Reclamation, H. T. Parekh Marg, Churchgate, Mumbai, Maharashtra 400020",
+        "pin_code": "400020"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MMS / MBA (Finance & HR)",
+          "specialization": "Finance, Banking, Marketing & Human Resources",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying MAH-MBA CET / CAT / CMAT score (Maharashtra DTE CAP)",
+          "entrance_exam": "MAH-CET / CAT / CMAT",
+          "total_seats": 160,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time Master of Management Studies (MMS) and specialized MSc Finance / MHRD programs under University of Mumbai.",
+          "application_url": "https://jbims.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 350000,
+          "total_fee": 700000,
+          "fee_notes": "Approximate 2-year MMS tuition fee under University of Mumbai autonomous norms."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "JBIMS MMS Admissions via MAH-CET CAP",
+          "admission_process": "MMS admissions proceed via Maharashtra State CET Cell Centralized Admission Process (CAP) accepting MAH-MBA-CET, CAT, and CMAT (for All India seats).",
+          "eligibility_criteria": "Graduation with >=50% marks (45% reserved Maharashtra domicile).",
+          "entrance_exams": ["CAT", "CMAT"],
+          "application_url": "https://jbims.edu"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 2612000,
+          "median_package": 2500000,
+          "highest_package": 5560000,
+          "placement_percentage": 100,
+          "top_recruiters": ["McKinsey & Company", "Goldman Sachs", "JP Morgan", "Citibank", "Hindustan Unilever", "ICICI Bank"]
+        }
+      ],
+      "rankings": [
+        { "agency": "IIRF", "rank_position": 9, "ranking_year": 2025, "accreditation": "University of Mumbai" }
+      ],
+      "facilities": ["Churchgate Heritage Academic Building", "Computer & Finance Center", "Resource Library", "Auditorium"],
+      "faqs": [
+        { "question": "How do students get admission into JBIMS Mumbai MMS?", "answer": "Admission to JBIMS MMS is conducted through the Maharashtra DTE Centralized Admission Process (CAP) using MAH-MBA-CET (and CAT/CMAT for All-India quota)." }
+      ]
+    },
+    {
+      "name": "Department of Management Studies (DoMS), IIT Madras",
+      "slug": "iit-madras-doms",
+      "code": "IITM-DOMS",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2004,
+      "official_website": "https://doms.iitm.ac.in",
+      "affiliated_university": "Indian Institute of Technology Madras",
+      "accreditation": "Institute of National Importance • NIRF #13 Management (2025)",
+      "is_featured": true,
+      "featured_rank": 15,
+      "short_description": "IIT Madras's management department in Chennai offering CAT-based MBA and 2-year Executive MBA (EMBA) for working professionals.",
+      "about_college": "<p>The Department of Management Studies (DoMS) at IIT Madras leverages the engineering, AI, operations research, and entrepreneurship excellence of IIT Madras to offer analytical MBA, Executive MBA (EMBA), and VLM programs.</p>",
+      "key_highlights": "<ul><li>Ranked #13 in NIRF Management Rankings 2025</li><li>Offers both CAT-based full-time MBA and weekend Executive MBA (EMBA)</li><li>Access to IIT Madras Research Park and Incubation Cell</li></ul>",
+      "information_source": "DoMS IIT Madras Official Portal & NIRF 2025",
+      "source_url": "https://doms.iitm.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Tamil Nadu",
+        "city": "Chennai",
+        "full_address": "IIT Madras Campus, Sardar Patel Road, Adyar, Chennai, Tamil Nadu 600036",
+        "pin_code": "600036"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA",
+          "specialization": "Business Analytics, Operations, Finance, Marketing & Technology Management",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 60% marks (55% SC/ST) + valid CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 77,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time quantitative MBA inside IIT Madras integrating tech analytics, finance, and operations strategy.",
+          "application_url": "https://doms.iitm.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 460000,
+          "total_fee": 920000,
+          "fee_notes": "Approximate 2-year tuition and IIT Madras academic charges."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive MBA (EMBA)",
+          "specialization": "Strategic Technology, Digital Transformation & Analytics",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with 60% marks + minimum 3 years full-time work experience + EMBA Entrance Test & Interview",
+          "entrance_exam": "IIT Madras EMBA Test",
+          "total_seats": 60,
+          "work_experience_required": "Minimum 3 years full-time professional work experience",
+          "course_description": "Two-year alternating weekend hybrid Executive MBA crafted for mid-to-senior executives across India.",
+          "application_url": "https://doms.iitm.ac.in/emba/",
+          "academic_year": "2025-26",
+          "annual_fee": 850000,
+          "total_fee": 1700000,
+          "fee_notes": "Official IIT Madras EMBA total program fee (INR 17 Lakhs across 24 months)."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIT Madras DoMS MBA & EMBA Admissions",
+          "admission_process": "MBA shortlists via CAT composite score and PI. EMBA conducts its own written test and personal interview.",
+          "eligibility_criteria": "Graduation >=60%; EMBA mandates >=3 years work experience.",
+          "entrance_exams": ["CAT"],
+          "application_url": "https://doms.iitm.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1693000,
+          "median_package": 1600000,
+          "highest_package": 2965000,
+          "placement_percentage": 100,
+          "top_recruiters": ["McKinsey & Company", "Amazon", "Cisco", "Deloitte", "Wells Fargo", "Accenture"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 13, "ranking_year": 2025, "nirf_ranking": 13, "accreditation": "INI" }
+      ],
+      "facilities": ["IIT Madras 617-acre Forest Campus", "Central Library", "IITM Research Park", "Hostels & Sports Facilities"],
+      "faqs": [
+        { "question": "How is IIT Madras Executive MBA delivered?", "answer": "IIT Madras EMBA runs over 24 months in alternating weekend hybrid mode with campus immersion sessions in Chennai." }
+      ]
+    },
+    {
+      "name": "Department of Management Sciences (IME), IIT Kanpur",
+      "slug": "iit-kanpur-ime",
+      "code": "IITK-IME",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1974,
+      "official_website": "https://www.iitk.ac.in/ime",
+      "affiliated_university": "Indian Institute of Technology Kanpur",
+      "accreditation": "Institute of National Importance • NIRF Ranked Management Department",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Quantitative analytics-driven MBA department of IIT Kanpur in Uttar Pradesh, offering a high-ROI 2-year MBA via CAT.",
+      "about_college": "<p>The Department of Management Sciences (DoMS / IME) at IIT Kanpur, tracing roots back to 1974, offers an analytical and operations-intensive 2-year residential MBA within IIT Kanpur's 1,055-acre Kalyanpur campus in Uttar Pradesh.</p>",
+      "key_highlights": "<ul><li>One of Uttar Pradesh's top ROI public MBA programs (~INR 7.64 Lakhs total fee)</li><li>Strong emphasis on Data Analytics, Operations, Quantitative Finance, and Consulting</li><li>Access to IIT Kanpur's SIIC incubator and research infrastructure</li></ul>",
+      "information_source": "IIT Kanpur DoMS Official Portal",
+      "source_url": "https://www.iitk.ac.in/ime",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Kanpur",
+        "full_address": "IME Building, IIT Kanpur, Kalyanpur, Kanpur, Uttar Pradesh 208016",
+        "pin_code": "208016"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA",
+          "specialization": "Operations, Analytics, Finance, Marketing & Systems",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree (4-year B.Tech/BE or Master's in Arts/Commerce/Science/CA) with 60% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 77,
+          "work_experience_required": null,
+          "course_description": "Full-time 2-year MBA combining engineering-grade analytics with general management fundamentals.",
+          "application_url": "https://www.iitk.ac.in/ime/mba-admissions",
+          "academic_year": "2025-26",
+          "annual_fee": 382000,
+          "total_fee": 764000,
+          "fee_notes": "Approximate 2-year IIT Kanpur MBA tuition and institute fees."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIT Kanpur MBA CAT Admissions",
+          "admission_process": "Shortlisting via CAT score and academic record followed by GD/PI rounds.",
+          "eligibility_criteria": "60% or 6.0 CPI in qualifying 4-year Bachelor's / Master's degree with Mathematics at 10+2.",
+          "entrance_exams": ["CAT"],
+          "application_url": "https://www.iitk.ac.in/ime"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1814000,
+          "median_package": 1725000,
+          "highest_package": 2400000,
+          "placement_percentage": 100,
+          "top_recruiters": ["Wells Fargo", "Tiger Analytics", "Deloitte", "Barclays", "Infosys Consulting", "Axtria"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 29, "ranking_year": 2025, "nirf_ranking": 29, "accreditation": "INI" }
+      ],
+      "facilities": ["P. K. Kelkar Library", "1,055-acre Residential Campus", "Analytics Labs", "Hostels & Sports"],
+      "faqs": [
+        { "question": "Does IIT Kanpur require a 4-year Bachelor's degree for MBA?", "answer": "IIT Kanpur requires either a 4-year B.Tech/BE/B.Sc(Engg) degree or a Master's degree (or CA/ICWA) with Mathematics in Class 12." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Udaipur (IIMU)",
+      "slug": "iim-udaipur",
+      "code": "IIMU",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2011,
+      "official_website": "https://www.iimu.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "AACSB Accredited • NIRF Management Top 25 (2025)",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Fastest-rising second-generation IIM in Udaipur, Rajasthan, holding AACSB accreditation and specialized Global Supply Chain & Digital Enterprise MBA.",
+      "about_college": "<p>Indian Institute of Management Udaipur (IIMU), established in 2011 in the Aravalli hills of Balicha, Rajasthan, is AACSB-accredited and globally recognized in the FT Masters in Management rankings alongside specialized 1-year MBA in GSCM and Digital Enterprise Management.</p>",
+      "key_highlights": "<ul><li>AACSB Accredited second-generation IIM featured in FT Global MiM rankings</li><li>Offers 2-year flagship MBA plus 1-year specialized MBAs in Global Supply Chain & Digital Enterprise Management</li><li>300-acre eco-conscious campus in Udaipur, Rajasthan</li></ul>",
+      "information_source": "IIM Udaipur Official Portal",
+      "source_url": "https://www.iimu.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Rajasthan",
+        "city": "Udaipur",
+        "full_address": "Balicha, Udaipur, Rajasthan 313001",
+        "pin_code": "313001"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA",
+          "specialization": "General Management, Finance, Marketing, Analytics",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + CAP Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 350,
+          "work_experience_required": null,
+          "course_description": "Full-time 2-year MBA aligned with AACSB global standards and research-informed business leadership.",
+          "application_url": "https://www.iimu.ac.in/programs/mba",
+          "academic_year": "2025-26",
+          "annual_fee": 950000,
+          "total_fee": 1900000,
+          "fee_notes": "Approximate 2-year MBA residential program fee."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "MBA (GSCM / DEM Executive)",
+          "specialization": "Global Supply Chain Management & Digital Enterprise Management",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree + valid GMAT/GRE/CAT score + minimum 3 years full-time work experience",
+          "entrance_exam": "GMAT / GRE / CAT",
+          "total_seats": 90,
+          "work_experience_required": "Minimum 3 years full-time post-qualification work experience",
+          "course_description": "One-year full-time post-experience MBA tracks specializing in Global Supply Chain Management (GSCM) and Digital Enterprise Management (DEM).",
+          "application_url": "https://www.iimu.ac.in/programs/one-year-mba",
+          "academic_year": "2025-26",
+          "annual_fee": 2110000,
+          "total_fee": 2110000,
+          "fee_notes": "Approximate 1-year MBA GSCM/DEM program tuition and residential charges."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Udaipur MBA & 1-Year MBA Admissions",
+          "admission_process": "Two-year MBA participates in IIM Common Admission Process (CAP) via CAT; 1-year specialized MBAs accept GMAT, GRE, or CAT.",
+          "eligibility_criteria": "Graduation >=50%; 1-year GSCM/DEM requires >=3 years work experience.",
+          "entrance_exams": ["CAT", "GMAT", "GRE"],
+          "application_url": "https://www.iimu.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1880000,
+          "median_package": 1700000,
+          "highest_package": 4700000,
+          "placement_percentage": null,
+          "top_recruiters": ["Goldman Sachs", "Bain & Company", "Accenture", "JP Morgan Chase", "Amazon", "Cognizant"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 21, "ranking_year": 2025, "nirf_ranking": 21, "accreditation": "AACSB" }
+      ],
+      "facilities": ["300-acre Aravalli Campus", "Management Resource Centre", "Hostels", "Analytics Labs"],
+      "faqs": [
+        { "question": "Does IIM Udaipur accept GMAT for its 1-year MBA?", "answer": "Yes. IIM Udaipur accepts GMAT, GRE, and CAT scores along with at least 3 years of work experience for its 1-year MBA in GSCM and DEM." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Tiruchirappalli (IIM Trichy)",
+      "slug": "iim-tiruchirappalli",
+      "code": "IIMT",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2011,
+      "official_website": "https://www.iimtrichy.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "AMBA Accredited • Institute of National Importance",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Premier second-generation IIM in Tamil Nadu offering PGPM, PGPM-HR, and Chennai-based Executive MBA (PGPBM).",
+      "about_college": "<p>Indian Institute of Management Tiruchirappalli (IIM Trichy), established in 2011, is an AMBA-accredited management university in Tamil Nadu known for its Learning Resource Centre, finance specialization, and Chennai satellite campus delivering PGPBM for executives.</p>",
+      "key_highlights": "<ul><li>AMBA Accredited second-generation IIM</li><li>Operates main residential campus in Tiruchirappalli and executive campus in Chennai</li><li>Offers PGPM (MBA), PGPM-HR, and 2-year PGPBM Executive MBA</li></ul>",
+      "information_source": "IIM Trichy Official Portal",
+      "source_url": "https://www.iimtrichy.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Tamil Nadu",
+        "city": "Tiruchirappalli",
+        "full_address": "Pudukkottai Main Road, Chinna Sooriyur Village, Tiruchirappalli, Tamil Nadu 620024",
+        "pin_code": "620024"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGPM (MBA) / PGPM-HR",
+          "specialization": "Finance, Marketing, Operations, Strategy & HR",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + CAP Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 380,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA and HR specialization programs at IIM Trichy.",
+          "application_url": "https://www.iimtrichy.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 975000,
+          "total_fee": 1950000,
+          "fee_notes": "Approximate 2-year PGPM tuition and campus fee."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "PGPBM (Executive MBA)",
+          "specialization": "Business Management for Working Executives (Chennai Campus)",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 3 years full-time work experience + Written Test / CAT / GMAT",
+          "entrance_exam": "CAT / GMAT / Institute Test",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time executive/managerial experience",
+          "course_description": "Two-year weekend Executive MBA conducted at IIM Trichy's Chennai campus for working professionals.",
+          "application_url": "https://www.iimtrichy.ac.in/pgpbm-chennai",
+          "academic_year": "2025-26",
+          "annual_fee": 550000,
+          "total_fee": 1100000,
+          "fee_notes": "Approximate total 2-year PGPBM Chennai executive fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Trichy PGPM & PGPBM Admissions",
+          "admission_process": "PGPM selects candidates through CAT and CAP interviews; PGPBM conducts an institute entrance/CAT shortlisting at Chennai.",
+          "eligibility_criteria": "Graduation >=50%; PGPBM requires >=3 years work experience.",
+          "entrance_exams": ["CAT", "GMAT"],
+          "application_url": "https://www.iimtrichy.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1927000,
+          "median_package": 1800000,
+          "highest_package": 4369000,
+          "placement_percentage": null,
+          "top_recruiters": ["JP Morgan Chase", "Bain Capability Network", "Deloitte", "Cognizant", "Morgan Stanley", "Infosys"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 22, "ranking_year": 2025, "nirf_ranking": 22, "accreditation": "AMBA" }
+      ],
+      "facilities": ["175-acre Trichy Campus", "Chennai Satellite Campus", "Learning Resource Centre", "Sports Complex"],
+      "faqs": [
+        { "question": "Where is IIM Trichy's Executive MBA (PGPBM) held?", "answer": "IIM Tiruchirappalli delivers its weekend PGPBM Executive MBA program at its Chennai campus." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Bodh Gaya (IIMBG)",
+      "slug": "iim-bodh-gaya",
+      "code": "IIMBG",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2015,
+      "official_website": "https://iimbg.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "Institute of National Importance • NIRF Top 35 Management",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Third-generation IIM in Bihar offering MBA, MBA Hospital & Healthcare, MBA Digital Business & Analytics, and 5-year BBA+MBA IPM via JIPMAT.",
+      "about_college": "<p>Indian Institute of Management Bodh Gaya (IIMBG), established in 2015 in Bihar's Bodh Gaya heritage region, trains socially mindful leaders through MBA, specialized MBA tracks, and a 5-year Integrated Programme in Management (IPM) admitting Class 12 students via JIPMAT.</p>",
+      "key_highlights": "<ul><li>One of the select IIMs offering a 5-year Integrated BBA+MBA (IPM) directly after Class 12 via JIPMAT</li><li>Offers specialized MBAs in Digital Business & Analytics (DBM) and Hospital & Healthcare Management (HHM)</li><li>Modern permanent campus inaugurated at Uruvela, Bodh Gaya</li></ul>",
+      "information_source": "IIM Bodh Gaya Official Portal",
+      "source_url": "https://iimbg.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Bihar",
+        "city": "Bodh Gaya",
+        "full_address": "Uruvela, Prabandh Vihar, Bodh Gaya, Bihar 824234",
+        "pin_code": "824234"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA-DBM / MBA-HHM",
+          "specialization": "General Management, Digital Business & Analytics, Healthcare",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 350,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA across core management, digital business management, and hospital healthcare leadership.",
+          "application_url": "https://iimbg.ac.in/programs/mba/",
+          "academic_year": "2025-26",
+          "annual_fee": 830000,
+          "total_fee": 1660000,
+          "fee_notes": "Approximate 2-year MBA fee at permanent campus."
+        },
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "IPM (Integrated BBA + MBA)",
+          "specialization": "5-Year Integrated Programme in Management",
+          "duration": "5 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 / 10+2 with 60% marks + qualifying JIPMAT score",
+          "entrance_exam": "JIPMAT",
+          "total_seats": 120,
+          "work_experience_required": null,
+          "course_description": "Five-year dual-degree management track (BBA + MBA exit option after 3 years) admitted through NTA's national JIPMAT test.",
+          "application_url": "https://iimbg.ac.in/programs/ipm/",
+          "academic_year": "2025-26",
+          "annual_fee": 520000,
+          "total_fee": 1560000,
+          "fee_notes": "Approximate tuition for first 3 undergraduate BBA years (~INR 5.2L/year); years 4-5 align with MBA fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Bodh Gaya MBA & JIPMAT IPM Admissions",
+          "admission_process": "MBA selects via CAT + CAP PI. IPM admits post-12th candidates via NTA JIPMAT merit.",
+          "eligibility_criteria": "10+2 >=60% for IPM; Graduation >=50% for MBA.",
+          "entrance_exams": ["CAT", "JIPMAT"],
+          "application_url": "https://iimbg.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1350000,
+          "median_package": 1300000,
+          "highest_package": 2200000,
+          "placement_percentage": null,
+          "top_recruiters": ["PwC", "Deloitte", "Bain Capability Network", "HDFC Bank", "ICICI Bank", "Axis Bank"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 31, "ranking_year": 2025, "nirf_ranking": 31, "accreditation": "INI" }
+      ],
+      "facilities": ["Permanent Uruvela Residential Campus", "Pragjyoti Library", "Auditorium", "Hostels"],
+      "faqs": [
+        { "question": "Which entrance exam is required for IIM Bodh Gaya BBA/IPM?", "answer": "IIM Bodh Gaya admits students to its 5-year Integrated BBA+MBA (IPM) program through JIPMAT conducted by NTA." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Amritsar (IIM Amritsar)",
+      "slug": "iim-amritsar",
+      "code": "IIMASR",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2015,
+      "official_website": "https://iimamritsar.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "Institute of National Importance",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Premier public B-school in Punjab offering MBA, MBA-BA, MBA-HR, and Hybrid Executive MBA (EMBA).",
+      "about_college": "<p>Indian Institute of Management Amritsar, established in 2015 by the Ministry of Education in Punjab, delivers flagship MBA programs alongside Data Analytics, HR, and a 2-year hybrid Executive MBA.</p>",
+      "key_highlights": "<ul><li>Offers MBA, MBA Business Analytics, MBA HR, and 2-year Hybrid EMBA</li><li>Strong North-India corporate outreach in FMCG, BFSI, and Consulting</li></ul>",
+      "information_source": "IIM Amritsar Official Portal",
+      "source_url": "https://iimamritsar.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Punjab",
+        "city": "Amritsar",
+        "full_address": "Manawala, Near Golden Gate, GT Road, Amritsar, Punjab 143005",
+        "pin_code": "143005"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA-BA / MBA-HR",
+          "specialization": "General Management, Business Analytics & Human Resources",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 320,
+          "work_experience_required": null,
+          "course_description": "Full-time 2-year MBA tracks building competence across analytics, HR, finance, and marketing.",
+          "application_url": "https://iimamritsar.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 880000,
+          "total_fee": 1760000,
+          "fee_notes": "Approximate 2-year MBA tuition and academic fees."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive MBA (EMBA)",
+          "specialization": "Working Professionals Hybrid Management",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 3 years work experience + EMBA Entrance / CAT / GMAT",
+          "entrance_exam": "CAT / GMAT / Institute Test",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time managerial or professional work experience",
+          "course_description": "Two-year hybrid weekend Executive MBA tailored for mid-career executives.",
+          "application_url": "https://iimamritsar.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 550000,
+          "total_fee": 1100000,
+          "fee_notes": "Approximate 2-year Hybrid EMBA program fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Amritsar MBA & EMBA Admissions",
+          "admission_process": "Two-year MBA shortlists directly via CAT + PI; EMBA evaluates work experience, entrance test/CAT/GMAT, and interview.",
+          "eligibility_criteria": "Graduation >=50%; EMBA mandates >=3 years experience.",
+          "entrance_exams": ["CAT", "GMAT"],
+          "application_url": "https://iimamritsar.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1465000,
+          "median_package": 1400000,
+          "highest_package": 2800000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "EY", "ICICI Bank", "L&T", "Infosys", "BMW"]
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Permanent Manawala Campus", "Digital Library", "Seminar Halls", "Hostels"],
+      "faqs": [
+        { "question": "Does IIM Amritsar offer a hybrid Executive MBA?", "answer": "Yes. IIM Amritsar offers a 2-year Hybrid Executive MBA for candidates with at least 3 years of work experience." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Kashipur (IIM Kashipur)",
+      "slug": "iim-kashipur",
+      "code": "IIMKASH",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2011,
+      "official_website": "https://www.iimkashipur.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "Institute of National Importance • NIRF Ranked",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Second-generation IIM in Uttarakhand known for MBA, MBA Analytics, and Dehradun/Kashipur Executive MBA (EMBA Analytics).",
+      "about_college": "<p>Indian Institute of Management Kashipur, established in 2011 in Udham Singh Nagar, Uttarakhand, is known for business analytics, entrepreneurship incubation (FIED), and blended Executive MBA programs.</p>",
+      "key_highlights": "<ul><li>NIRF Top 25 Management Institute with strong MBA Business Analytics curriculum</li><li>Offers Hybrid/Blended EMBA & EMBA Analytics for working executives</li><li>200-acre green campus at Kundeshwari, Uttarakhand</li></ul>",
+      "information_source": "IIM Kashipur Official Portal",
+      "source_url": "https://www.iimkashipur.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttarakhand",
+        "city": "Kashipur",
+        "full_address": "Kundeshwari, Kashipur, Udham Singh Nagar, Uttarakhand 244713",
+        "pin_code": "244713"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA (Analytics)",
+          "specialization": "General Management & Business Analytics",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT / GMAT score",
+          "entrance_exam": "CAT / GMAT",
+          "total_seats": 460,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA and specialized MBA in Analytics.",
+          "application_url": "https://www.iimkashipur.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 865000,
+          "total_fee": 1730000,
+          "fee_notes": "Approximate 2-year MBA residential tuition."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "EMBA / EMBA (Analytics)",
+          "specialization": "Executive Business Leadership & Analytics",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 3 years work experience + EMAT / CAT / GMAT",
+          "entrance_exam": "CAT / GMAT / EMAT",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time managerial, entrepreneurial, or professional experience",
+          "course_description": "Blended two-year Executive MBA combining weekend classes and Dehradun/Kashipur immersions.",
+          "application_url": "https://www.iimkashipur.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 600000,
+          "total_fee": 1200000,
+          "fee_notes": "Approximate 2-year Executive MBA program fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Kashipur MBA & EMBA Admissions",
+          "admission_process": "MBA admits through CAT/CAP; MBA Analytics admits via CAT/GMAT; EMBA admits via CAT/GMAT/EMAT and interview.",
+          "eligibility_criteria": "Graduation >=50%; EMBA mandates >=3 years experience.",
+          "entrance_exams": ["CAT", "GMAT"],
+          "application_url": "https://www.iimkashipur.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1504000,
+          "median_package": 1460000,
+          "highest_package": 2700000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "Accenture", "PwC", "ICICI Bank", "TCS", "OfBusiness"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 23, "ranking_year": 2025, "nirf_ranking": 23, "accreditation": "INI" }
+      ],
+      "facilities": ["200-acre Kundeshwari Campus", "FIED Startup Incubator", "Library", "Sports & Hostels"],
+      "faqs": [
+        { "question": "Does IIM Kashipur offer Executive MBA in Analytics?", "answer": "Yes. IIM Kashipur offers both Executive MBA and Executive MBA (Analytics) in blended mode for experienced professionals." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Sirmaur (IIM Sirmaur)",
+      "slug": "iim-sirmaur",
+      "code": "IIMSIR",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2015,
+      "official_website": "https://www.iimsirmaur.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "Institute of National Importance",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Himalayan-foothills IIM in Himachal Pradesh offering MBA, MBA Tourism Management, BMS (4-yr UG), and Executive MBA.",
+      "about_college": "<p>Indian Institute of Management Sirmaur, established in 2015 in Paonta Sahib, Himachal Pradesh, focuses on core MBA, Tourism & Hospitality Management, an undergraduate BMS degree, and an online/blended Executive MBA for working professionals.</p>",
+      "key_highlights": "<ul><li>Permanent 210-acre Himalayan-view campus at Dhaula Kuan, Paonta Sahib</li><li>Offers specialized MBA in Tourism Management alongside flagship MBA and Executive MBA</li></ul>",
+      "information_source": "IIM Sirmaur Official Portal",
+      "source_url": "https://www.iimsirmaur.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Himachal Pradesh",
+        "city": "Paonta Sahib",
+        "full_address": "Dhaula Kuan, Rampur Ghat Road, Paonta Sahib, Sirmaur, Himachal Pradesh 173031",
+        "pin_code": "173031"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA (Tourism Management)",
+          "specialization": "General Management & Tourism Hospitality",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score",
+          "entrance_exam": "CAT",
+          "total_seats": 330,
+          "work_experience_required": null,
+          "course_description": "Full-time 2-year MBA and specialized Tourism & Hospitality Management program.",
+          "application_url": "https://www.iimsirmaur.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 900000,
+          "total_fee": 1800000,
+          "fee_notes": "Approximate 2-year residential MBA program fee."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive MBA",
+          "specialization": "Working Professionals Hybrid Management",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 3 years full-time work experience + IIMS Test / CAT / GMAT",
+          "entrance_exam": "CAT / GMAT / Institute Test",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time professional experience",
+          "course_description": "Hybrid Executive MBA designed for mid-career executives balancing full-time employment.",
+          "application_url": "https://www.iimsirmaur.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 433000,
+          "total_fee": 866000,
+          "fee_notes": "Approximate 2-year Executive MBA program tuition fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIM Sirmaur MBA & EMBA Admissions",
+          "admission_process": "MBA participates in CAP / SAP via CAT; Executive MBA admits experienced applicants via test and interview.",
+          "eligibility_criteria": "Graduation >=50%; EMBA mandates >=3 years experience.",
+          "entrance_exams": ["CAT", "GMAT"],
+          "application_url": "https://www.iimsirmaur.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1330000,
+          "median_package": 1225000,
+          "highest_package": 3265000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "EY", "ICICI Bank", "Cognizant", "Tech Mahindra", "HDFC Bank"]
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Dhaula Kuan Permanent Campus", "Digital Library", "Hostel Blocks", "Classrooms"],
+      "faqs": [
+        { "question": "Does IIM Sirmaur offer an Executive MBA?", "answer": "Yes. IIM Sirmaur offers a 2-year hybrid Executive MBA requiring at least 3 years of post-qualification work experience." }
+      ]
+    },
+    {
+      "name": "Indian Institute of Management Visakhapatnam (IIMV)",
+      "slug": "iim-visakhapatnam",
+      "code": "IIMV",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 2015,
+      "official_website": "https://www.iimv.ac.in",
+      "affiliated_university": "Institute of National Importance",
+      "accreditation": "Institute of National Importance • NIRF Ranked",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Premier third-generation IIM in coastal Andhra Pradesh offering MBA, PGPMCI, and Blended Executive MBA (EMBA).",
+      "about_college": "<p>Indian Institute of Management Visakhapatnam (IIMV), mentored initially by IIM Bangalore, operates from its scenic permanent Gambheeram campus in Andhra Pradesh and delivers PGP, Digital Governance, and Executive MBA programs.</p>",
+      "key_highlights": "<ul><li>Mentored by IIM Bangalore with permanent campus in Gambheeram, Visakhapatnam</li><li>Offers flagship MBA alongside Hybrid Executive MBA (EMBA) for working executives</li><li>Strong FinTech, Analytics, and IT/Consulting recruiter base</li></ul>",
+      "information_source": "IIM Visakhapatnam Official Portal",
+      "source_url": "https://www.iimv.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Andhra Pradesh",
+        "city": "Visakhapatnam",
+        "full_address": "Gambheeram, Anandapuram Mandal, Visakhapatnam, Andhra Pradesh 530003",
+        "pin_code": "530003"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGP (MBA)",
+          "specialization": "Finance, Strategy, Marketing, Analytics & Operations",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 320,
+          "work_experience_required": null,
+          "course_description": "Full-time two-year residential MBA program at IIMV's permanent Gambheeram campus.",
+          "application_url": "https://www.iimv.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 910000,
+          "total_fee": 1820000,
+          "fee_notes": "Approximate 2-year PGP fee structure."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive MBA (EMBA)",
+          "specialization": "Executive Business Leadership (Hybrid)",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 3 years work experience + IIMV Test / CAT / GMAT",
+          "entrance_exam": "CAT / GMAT / Institute Test",
+          "total_seats": null,
+          "work_experience_required": "Minimum 3 years full-time work experience after graduation",
+          "course_description": "Two-year hybrid Executive MBA combining live interactive sessions and coastal campus modules.",
+          "application_url": "https://www.iimv.ac.in/programs/emba",
+          "academic_year": "2025-26",
+          "annual_fee": 595000,
+          "total_fee": 1190000,
+          "fee_notes": "Approximate 2-year Executive MBA total program fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIMV PGP & EMBA Admissions",
+          "admission_process": "PGP conducts independent shortlisting via CAT + PI; EMBA evaluates work experience, test score, and personal interview.",
+          "eligibility_criteria": "Graduation >=50%; EMBA mandates >=3 years experience.",
+          "entrance_exams": ["CAT", "GMAT"],
+          "application_url": "https://www.iimv.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1561000,
+          "median_package": 1500000,
+          "highest_package": 4325000,
+          "placement_percentage": null,
+          "top_recruiters": ["HDFC Bank", "ICICI Bank", "Cognizant", "Deloitte", "Morgan Stanley", "KPMG"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 26, "ranking_year": 2025, "nirf_ranking": 26, "accreditation": "INI" }
+      ],
+      "facilities": ["Gambheeram Permanent Campus", "Digital Library", "Incubation Hub (IIMV FIELD)", "Hostels"],
+      "faqs": [
+        { "question": "Does IIM Visakhapatnam participate in CAP or independent admissions?", "answer": "IIM Visakhapatnam conducts its own independent PGP shortlisting and Personal Interview process using CAT scores." }
+      ]
+    },
+    {
+      "name": "XIM University (Xavier Institute of Management, XIMB), Bhubaneswar",
+      "slug": "xim-university-bhubaneswar",
+      "code": "XIMB",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1987,
+      "official_website": "https://xim.edu.in",
+      "affiliated_university": "XIM University, Odisha",
+      "accreditation": "SAQS & NBA Accredited • Odisha Private University",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Eastern India's premier Jesuit business school established in 1987 in Bhubaneswar, offering flagship MBA-BM, MBA-HRM, and Executive MBA.",
+      "about_college": "<p>XIM University's flagship Xavier Institute of Management (XIMB), founded in 1987 in Bhubaneswar, Odisha, is celebrated across Eastern India for MBA in Business Management, HRM, Rural Management, and full-time 1-year Executive MBA.</p>",
+      "key_highlights": "<ul><li>Over 37 years of Jesuit management education legacy in Odisha</li><li>Offers MBA-BM, MBA-HRM, and 1-year Executive MBA (EMBA)</li><li>Accepts CAT, XAT, GMAT, and XGMT scores</li></ul>",
+      "information_source": "XIM University Official Portal",
+      "source_url": "https://xim.edu.in",
+      "location": {
+        "country": "India",
+        "state": "Odisha",
+        "city": "Bhubaneswar",
+        "full_address": "Xavier Square, Jayadev Vihar, Bhubaneswar, Odisha 751013",
+        "pin_code": "751013"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA (BM / HRM / RM)",
+          "specialization": "Business Management, Human Resource & Rural Management",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 55% marks + valid CAT / XAT / GMAT / XGMT score + Interview",
+          "entrance_exam": "XAT / CAT / GMAT / XGMT",
+          "total_seats": 480,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA across Business Management, HRM, and Rural Management schools.",
+          "application_url": "https://xim.edu.in",
+          "academic_year": "2025-26",
+          "annual_fee": 1140000,
+          "total_fee": 2280000,
+          "fee_notes": "Approximate 2-year MBA Business Management tuition and residential fees."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive MBA (EMBA)",
+          "specialization": "Executive Business Management",
+          "duration": "1 Year",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 55% marks + minimum 3 years executive/supervisory work experience + XAT / CAT / GMAT / XGMT",
+          "entrance_exam": "XAT / CAT / GMAT / XGMT",
+          "total_seats": 60,
+          "work_experience_required": "Minimum 3 years full-time executive, managerial, or professional experience",
+          "course_description": "One-year full-time residential Executive MBA designed for mid-career executives in Eastern India and nationally.",
+          "application_url": "https://xim.edu.in",
+          "academic_year": "2025-26",
+          "annual_fee": 1400000,
+          "total_fee": 1400000,
+          "fee_notes": "Approximate 1-year Executive MBA tuition fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "XIM University MBA & Executive MBA Admissions",
+          "admission_process": "Applicants apply with XAT, CAT, GMAT, or university's XGMT score followed by Writing Ability Test and Personal Interview.",
+          "eligibility_criteria": "Graduation >=55%; Executive MBA mandates >=3 years work experience.",
+          "entrance_exams": ["XAT", "CAT", "GMAT"],
+          "application_url": "https://xim.edu.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1953000,
+          "median_package": 1837000,
+          "highest_package": 3000000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "Accenture", "ICICI Bank", "Cognizant", "PwC", "Tata Steel"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 43, "ranking_year": 2025, "nirf_ranking": 43, "accreditation": "NBA / SAQS" }
+      ],
+      "facilities": ["Father Enright Library", "Bloomberg & Analytics Terminals", "Xavier Square Campus", "Hostels"],
+      "faqs": [
+        { "question": "Does XIM University accept XAT and CAT?", "answer": "Yes. XIM University accepts XAT, CAT, GMAT, as well as its own X-GMT entrance exam." }
+      ]
+    },
+    {
+      "name": "Christ University (School of Business & Management), Bengaluru",
+      "slug": "christ-university-bengaluru",
+      "code": "CHRIST-BLR",
+      "college_type": "DEEMED",
+      "category": "Management",
+      "established_year": 1969,
+      "official_website": "https://christuniversity.in",
+      "affiliated_university": "Christ (Deemed to be University)",
+      "accreditation": "NAAC A+ Accredited Deemed University",
+      "is_featured": true,
+      "featured_rank": 16,
+      "short_description": "Leading Bengaluru deemed university offering one of India's most sought-after BBA, MBA, and Executive MBA management programs.",
+      "about_college": "<p>Christ University's School of Business and Management at its Hosur Road Central Campus in Bengaluru is globally known for disciplined holistic undergraduate (BBA) and postgraduate (MBA / Executive MBA) education across Finance, Business Analytics, Strategy, and Marketing.</p>",
+      "key_highlights": "<ul><li>NAAC A+ Deemed University offering BBA, BBA FinTech, MBA, and Executive MBA</li><li>Flagship Bengaluru Central Campus with strong Big-4 and BFSI campus hiring</li><li>Multiple BBA specializations including Honours & Business Analytics</li></ul>",
+      "information_source": "Christ University Official Portal",
+      "source_url": "https://christuniversity.in",
+      "location": {
+        "country": "India",
+        "state": "Karnataka",
+        "city": "Bengaluru",
+        "full_address": "Dharmaram College Post, Hosur Road, Bengaluru, Karnataka 560029",
+        "pin_code": "560029"
+      },
+      "courses": [
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BBA (Hons. / Decision Science / Finance)",
+          "specialization": "Finance, Strategy, Business Analytics, Marketing & Tourism",
+          "duration": "3 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 / 10+2 from recognized board + Christ University Entrance Test (CUET-Christ), Micro Presentation & PI",
+          "entrance_exam": "Christ ET / CUET",
+          "total_seats": null,
+          "work_experience_required": null,
+          "course_description": "Rigorous three/four-year BBA Honours degrees at Central, BGR, and Kengeri Bengaluru campuses.",
+          "application_url": "https://christuniversity.in/academics/school-of-business-and-management",
+          "academic_year": "2025-26",
+          "annual_fee": 255000,
+          "total_fee": 765000,
+          "fee_notes": "Indicative Bengaluru BBA annual tuition bracket for Karnataka/Other-state students (~INR 2.55L–2.90L/year)."
+        },
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA",
+          "specialization": "Finance, Business Analytics, Lean Operations, Marketing & HR",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + CAT / XAT / MAT / CMAT / ATMA / GMAT + Micro Presentation & PI",
+          "entrance_exam": "CAT / XAT / MAT / CMAT / GMAT",
+          "total_seats": 600,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time MBA offering dual specializations and international collaborative degrees (VCU/FHWS options).",
+          "application_url": "https://christuniversity.in/academics/school-of-business-and-management",
+          "academic_year": "2025-26",
+          "annual_fee": 485000,
+          "total_fee": 970000,
+          "fee_notes": "Approximate 2-year MBA program tuition fee across specializations."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "MBA (Executive)",
+          "specialization": "Executive Business Leadership",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 2 years full-time work experience + Personal Interview",
+          "entrance_exam": "CAT / MAT / Institute PI",
+          "total_seats": null,
+          "work_experience_required": "Minimum 2 years full-time professional experience",
+          "course_description": "Weekend Executive MBA delivered at Christ University Bengaluru for working professionals.",
+          "application_url": "https://christuniversity.in",
+          "academic_year": "2025-26",
+          "annual_fee": 325000,
+          "total_fee": 650000,
+          "fee_notes": "Approximate 2-year Executive MBA program fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "Christ University BBA & MBA Admissions",
+          "admission_process": "BBA requires Christ Entrance Test + Skill Assessment + Micro Presentation + PI. MBA admits via CAT/XAT/MAT/CMAT + Micro Presentation + PI.",
+          "eligibility_criteria": "10+2 pass for BBA; Graduation >=50% for MBA.",
+          "entrance_exams": ["CAT", "XAT", "MAT", "CMAT", "GMAT"],
+          "application_url": "https://christuniversity.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 850000,
+          "median_package": 800000,
+          "highest_package": 2150000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "EY", "KPMG", "Goldman Sachs", "JP Morgan", "DE Shaw"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 60, "ranking_year": 2024, "nirf_ranking": 60, "naac_grade": "A+" }
+      ],
+      "facilities": ["Hosur Road Central Campus", "Knowledge Centre Libraries", "Auditoriums", "Sports Courts"],
+      "faqs": [
+        { "question": "Which exams are accepted for Christ University MBA?", "answer": "Christ University accepts CAT, XAT, MAT, CMAT, ATMA, or GMAT scores for MBA admissions along with its Micro Presentation and Personal Interview." }
+      ]
+    },
+    {
+      "name": "Shaheed Sukhdev College of Business Studies (SSCBS), University of Delhi",
+      "slug": "sscbs-delhi",
+      "code": "SSCBS-DU",
+      "college_type": "GOVERNMENT",
+      "category": "Management",
+      "established_year": 1987,
+      "official_website": "https://sscbs.du.ac.in",
+      "affiliated_university": "University of Delhi",
+      "accreditation": "NAAC A+ • NIRF Ranked Constituent College of Delhi University",
+      "is_featured": true,
+      "featured_rank": 17,
+      "short_description": "India's #1 undergraduate management college under Delhi University in Rohini, New Delhi, offering BMS and BBA (FIA) via CUET UG at nominal government fees.",
+      "about_college": "<p>Shaheed Sukhdev College of Business Studies (SSCBS), established in 1987 by the University of Delhi in Rohini, New Delhi, is universally regarded as India's premier undergraduate business institution offering Bachelor of Management Studies (BMS) and BBA in Financial Investment Analysis (BBA FIA) via CUET UG.</p>",
+      "key_highlights": "<ul><li>Unmatched UG Management ROI (~INR 90,000 total 3/4-year fee vs MBB/IB undergraduate placements)</li><li>Offers flagship BMS and BBA (Financial & Investment Analysis)</li><li>8-storey centrally air-conditioned campus in Rohini Sector 16, Delhi</li></ul>",
+      "information_source": "SSCBS University of Delhi Official Portal",
+      "source_url": "https://sscbs.du.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "PSP Area IV, Dr. K. N. Katju Marg, Sector 16, Rohini, New Delhi, Delhi 110089",
+        "pin_code": "110089"
+      },
+      "courses": [
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BMS / BBA (FIA)",
+          "specialization": "Management Studies & Financial Investment Analysis",
+          "duration": "3-4 Years",
+          "study_mode": "Regular",
+          "eligibility": "Class 12 pass with English, Mathematics/Applied Mathematics & General Test in CUET UG + DU CSAS Allocation",
+          "entrance_exam": "CUET",
+          "total_seats": 380,
+          "work_experience_required": null,
+          "course_description": "India's benchmark undergraduate management and quantitative finance programs under Delhi University's NEP 2020 framework (3-yr degree / 4-yr Hons).",
+          "application_url": "https://sscbs.du.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 27000,
+          "total_fee": 81000,
+          "fee_notes": "Nominal Delhi University college annual tuition (~INR 25,000–30,000 per year)."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SSCBS Delhi CUET UG CSAS Admissions",
+          "admission_process": "100% merit allocation through NTA CUET (UG) scores (Language + Mathematics/Applied Math + General Test) via University of Delhi CSAS portal.",
+          "eligibility_criteria": "Class 12 pass with Mathematics/Applied Math and qualifying CUET UG score.",
+          "entrance_exams": ["CUET"],
+          "application_url": "https://admission.uod.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1097000,
+          "median_package": 900000,
+          "highest_package": 4445000,
+          "placement_percentage": null,
+          "top_recruiters": ["McKinsey & Company", "BCG", "Bain Capability Network", "D. E. Shaw", "Goldman Sachs", "Axtria"]
+        }
+      ],
+      "rankings": [
+        { "agency": "India Today / NIRF", "rank_position": 1, "ranking_year": 2024, "naac_grade": "A+" }
+      ],
+      "facilities": ["8-Floor Air-Conditioned Academic Block", "Bloomberg Terminals", "On-Campus Hostels", "Auditorium & Library"],
+      "faqs": [
+        { "question": "Is Mathematics mandatory for SSCBS BBA FIA and BMS?", "answer": "Yes. Appearing in Mathematics or Applied Mathematics along with English and the General Test in CUET UG is mandatory for SSCBS BMS and BBA (FIA)." }
+      ]
+    },
+    {
+      "name": "Symbiosis Centre for Management Studies (SCMS Pune)",
+      "slug": "scms-pune",
+      "code": "SCMS-PUNE",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 2004,
+      "official_website": "https://www.scmspune.ac.in",
+      "affiliated_university": "Symbiosis International (Deemed University)",
+      "accreditation": "NAAC A++ • Constituent of Symbiosis International University",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Premier undergraduate business school of Symbiosis International University at Viman Nagar, Pune, offering SET-based BBA and BBA Honours.",
+      "about_college": "<p>Symbiosis Centre for Management Studies (SCMS Pune), established in 2004 at Viman Nagar, Pune, delivers a highly flexible cafeteria-choice BBA / BBA Honours curriculum with global exchange partnerships and SET entrance selection.</p>",
+      "key_highlights": "<ul><li>Flexible 'Cafeteria Approach' curriculum spanning Accounting & Finance, Marketing, HR, and Analytics</li><li>Part of NAAC A++ Symbiosis International (Deemed University)</li><li>Strong undergraduate campus placement track record</li></ul>",
+      "information_source": "SCMS Pune Official Portal",
+      "source_url": "https://www.scmspune.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Maharashtra",
+        "city": "Pune",
+        "full_address": "Survey No. 231, Near Lunkad Gold Coast, Viman Nagar, Pune, Maharashtra 411014",
+        "pin_code": "411014"
+      },
+      "courses": [
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BBA / BBA (Hons. with Research)",
+          "specialization": "Finance, Marketing, International Business, Analytics & Entrepreneurship",
+          "duration": "3-4 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 with minimum 50% marks (45% SC/ST) + Symbiosis Entrance Test (SET) + Personal Interaction",
+          "entrance_exam": "SET",
+          "total_seats": 300,
+          "work_experience_required": null,
+          "course_description": "Three/four-year undergraduate BBA and Honours program with international credit transfer options and dual specializations.",
+          "application_url": "https://www.scmspune.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 350000,
+          "total_fee": 1050000,
+          "fee_notes": "Approximate annual BBA academic fee (~INR 3.50L/year)."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SCMS Pune SET BBA Admissions",
+          "admission_process": "Admission based on Symbiosis Entrance Test (SET General) score followed by Online/In-person Personal Interaction (PI).",
+          "eligibility_criteria": "10+2 >=50% aggregate.",
+          "entrance_exams": ["SET"],
+          "application_url": "https://www.set-test.org"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 685000,
+          "median_package": 620000,
+          "highest_package": 1200000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "KPMG", "TresVista", "Zomato", "Credit Suisse", "Ernst & Young"]
+        }
+      ],
+      "rankings": [
+        { "agency": "India Today", "rank_position": 4, "ranking_year": 2024, "naac_grade": "A++" }
+      ],
+      "facilities": ["Viman Nagar Campus", "Central Library", "Computer Labs", "Auditorium & Sports"],
+      "faqs": [
+        { "question": "Which entrance test is needed for SCMS Pune BBA?", "answer": "Applicants must take the Symbiosis Entrance Test (SET) and register for SCMS Pune before appearing for the Personal Interaction round." }
+      ]
+    },
+    {
+      "name": "Symbiosis Centre for Management Studies (SCMS Noida)",
+      "slug": "scms-noida",
+      "code": "SCMS-NOIDA",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 2010,
+      "official_website": "https://www.scmsnoida.ac.in",
+      "affiliated_university": "Symbiosis International (Deemed University)",
+      "accreditation": "NAAC A++ • Constituent of Symbiosis International University",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Noida Sector 62 BBA campus of Symbiosis International University offering SET-based undergraduate management education in NCR & Uttar Pradesh.",
+      "about_college": "<p>Symbiosis Centre for Management Studies (SCMS Noida), situated in Sector 62 Noida's educational corridor, delivers Symbiosis International University's flagship BBA program across Marketing, Finance, HR, and International Business.</p>",
+      "key_highlights": "<ul><li>Top-ranked BBA institution in Noida / Uttar Pradesh & Delhi NCR</li><li>Part of NAAC A++ Symbiosis International (Deemed University)</li><li>Admits students through the national Symbiosis Entrance Test (SET)</li></ul>",
+      "information_source": "SCMS Noida Official Portal",
+      "source_url": "https://www.scmsnoida.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Noida",
+        "full_address": "Plot No. 47 & 48, Block A, Sector 62, Noida, Uttar Pradesh 201301",
+        "pin_code": "201301"
+      },
+      "courses": [
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BBA / BBA (Hons.)",
+          "specialization": "Marketing, Finance, HR & International Business",
+          "duration": "3-4 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 with 50% marks (45% SC/ST) + SET score + Personal Interaction",
+          "entrance_exam": "SET",
+          "total_seats": 300,
+          "work_experience_required": null,
+          "course_description": "Undergraduate BBA and Honours track combining case workshops, corporate internships, and global immersion in Noida NCR.",
+          "application_url": "https://www.scmsnoida.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 355000,
+          "total_fee": 1065000,
+          "fee_notes": "Approximate annual BBA tuition at Noida Sector 62 campus."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SCMS Noida SET BBA Admissions",
+          "admission_process": "Qualified Symbiosis Entrance Test (SET) candidates are shortlisted for Personal Interaction (PI) rounds.",
+          "eligibility_criteria": "Class 12 >=50% aggregate.",
+          "entrance_exams": ["SET"],
+          "application_url": "https://www.set-test.org"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 620000,
+          "median_package": 580000,
+          "highest_package": 1050000,
+          "placement_percentage": null,
+          "top_recruiters": ["EY", "KPMG", "Deloitte", "Wipro", "Airtel", "CBRE"]
+        }
+      ],
+      "rankings": [
+        { "agency": "India Today", "rank_position": 10, "ranking_year": 2024, "naac_grade": "A++" }
+      ],
+      "facilities": ["Noida Sector 62 Campus", "Digital Library", "IT Labs", "Student Hostels"],
+      "faqs": [
+        { "question": "Where is SCMS Noida located?", "answer": "SCMS Noida is situated at Plot 47 & 48, Block A, Sector 62, Noida, Uttar Pradesh." }
+      ]
+    },
+    {
+      "name": "T. A. Pai Management Institute (TAPMI), Manipal",
+      "slug": "tapmi-manipal",
+      "code": "TAPMI",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1980,
+      "official_website": "https://www.tapmi.edu.in",
+      "affiliated_university": "Manipal Academy of Higher Education (MAHE)",
+      "accreditation": "AACSB & AMBA Accredited • Dual International Accreditation",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Dual-accredited (AACSB & AMBA) B-school in Manipal, Karnataka under MAHE offering MBA, MBA BKFS/HRM/IB, and 5-year BBA+MBA IPM via IPMAT.",
+      "about_college": "<p>T. A. Pai Management Institute (TAPMI), founded in 1980 in Manipal, Karnataka and integrated into Manipal Academy of Higher Education (MAHE — Institution of Eminence), offers specialized MBA cohorts in Banking & Capital Markets alongside a 5-year IPM & BBA Honours track.</p>",
+      "key_highlights": "<ul><li>Dual AACSB & AMBA Accredited business school under MAHE Manipal</li><li>Offers MBA (Core/BKFS/HRM/Marketing/IB) and BBA (Hons.) / 5-Year IPM (IPMAT)</li><li>Student-managed Finance Lab powered by Bloomberg terminals</li></ul>",
+      "information_source": "TAPMI Manipal Official Portal",
+      "source_url": "https://www.tapmi.edu.in",
+      "location": {
+        "country": "India",
+        "state": "Karnataka",
+        "city": "Manipal",
+        "full_address": "Badagabettu, Manipal, Udupi District, Karnataka 576104",
+        "pin_code": "576104"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA (Core / BKFS / HRM / IB)",
+          "specialization": "Banking & Financial Services, Marketing, HRM & International Business",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + CAT / XAT / NMAT / GMAT score + GD & Personal Interview",
+          "entrance_exam": "CAT / XAT / NMAT / GMAT",
+          "total_seats": 480,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA renowned for banking, finance, consulting, and analytics careers.",
+          "application_url": "https://www.tapmi.edu.in/programs/mba/",
+          "academic_year": "2025-26",
+          "annual_fee": 975000,
+          "total_fee": 1950000,
+          "fee_notes": "Approximate 2-year MBA tuition fee (~INR 19.50–21.56 Lakhs depending on track)."
+        },
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BBA (Hons.) / IPM (BBA+MBA)",
+          "specialization": "Integrated Management & Business Analytics",
+          "duration": "4-5 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed 10+2 with 60% marks + IPMAT / CLAT / JEE Main / MET score + Personal Interview",
+          "entrance_exam": "IPMAT / MET",
+          "total_seats": 120,
+          "work_experience_required": null,
+          "course_description": "Undergraduate BBA Honours and 5-year Integrated Programme in Management (IPM) at Manipal campus.",
+          "application_url": "https://www.tapmi.edu.in/programs/ipm/",
+          "academic_year": "2025-26",
+          "annual_fee": 553000,
+          "total_fee": 1659000,
+          "fee_notes": "Approximate undergraduate IPM/BBA annual tuition (~INR 5.53L/year for years 1–3)."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "TAPMI MBA & IPM Admissions",
+          "admission_process": "MBA admits via CAT, XAT, NMAT, or GMAT + GD/PI. IPM/BBA Honours admits via IPMAT, JEE Main, CLAT, or MET + PI.",
+          "eligibility_criteria": "Graduation >=50% for MBA; 10+2 >=60% for IPM/BBA.",
+          "entrance_exams": ["CAT", "XAT", "NMAT", "GMAT", "IPMAT"],
+          "application_url": "https://www.tapmi.edu.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1460000,
+          "median_package": 1400000,
+          "highest_package": 3202000,
+          "placement_percentage": null,
+          "top_recruiters": ["JP Morgan Chase", "Goldman Sachs", "Deloitte", "EY", "ICICI Bank", "Cognizant"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 58, "ranking_year": 2024, "nirf_ranking": 58, "accreditation": "AACSB / AMBA" }
+      ],
+      "facilities": ["42-acre Manipal Hill Campus", "Bloomberg Finance Terminals", "Residential Hostels", "Sports & Library"],
+      "faqs": [
+        { "question": "Does TAPMI accept NMAT and XAT for MBA?", "answer": "Yes. TAPMI accepts CAT, XAT, NMAT, and GMAT scores across its MBA specializations." }
+      ]
+    },
+    {
+      "name": "Institute of Management, Nirma University",
+      "slug": "nirma-university-ahmedabad",
+      "code": "IMNU",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1996,
+      "official_website": "https://management.nirmauni.ac.in",
+      "affiliated_university": "Nirma University, Ahmedabad",
+      "accreditation": "NAAC A+ Accredited Private University",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Leading Gujarat management institute at S.G. Highway, Ahmedabad offering CAT-based MBA and IPMAT-based Integrated BBA-MBA.",
+      "about_college": "<p>Institute of Management, Nirma University (IMNU), established in 1996 in Ahmedabad, Gujarat, sits on a 115-acre green campus and delivers CAT-based MBA and Gujarat's flagship 5-year Integrated BBA-MBA admitted via IPMAT Indore.</p>",
+      "key_highlights": "<ul><li>NAAC A+ Private University on S.G. Highway, Ahmedabad</li><li>Offers both CAT-based MBA and 5-year Integrated BBA-MBA via IPMAT Indore</li><li>Offers MBA in Family Business & Entrepreneurship alongside General MBA</li></ul>",
+      "information_source": "IMNU Official Portal",
+      "source_url": "https://management.nirmauni.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Gujarat",
+        "city": "Ahmedabad",
+        "full_address": "Sarkhej-Gandhinagar Highway, Chandlodia, Gota, Ahmedabad, Gujarat 382481",
+        "pin_code": "382481"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA / MBA (FBE / HRM)",
+          "specialization": "Finance, Marketing, Human Resource & Family Business",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + qualifying CAT score + Personal Interview",
+          "entrance_exam": "CAT",
+          "total_seats": 360,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA across core specializations and Family Business & Entrepreneurship.",
+          "application_url": "https://management.nirmauni.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 665000,
+          "total_fee": 1330000,
+          "fee_notes": "Approximate 2-year MBA academic tuition."
+        },
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "Integrated BBA-MBA",
+          "specialization": "5-Year Integrated Management Program",
+          "duration": "5 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 with 60% marks + IPMAT Indore score + Personal Interview",
+          "entrance_exam": "IPMAT",
+          "total_seats": 240,
+          "work_experience_required": null,
+          "course_description": "Integrated five-year dual management degree transitioning seamlessly from BBA foundation years to MBA specialization.",
+          "application_url": "https://management.nirmauni.ac.in",
+          "academic_year": "2025-26",
+          "annual_fee": 389000,
+          "total_fee": 1167000,
+          "fee_notes": "Annual BBA phase tuition (~INR 3.89L/year for years 1–3)."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IMNU MBA & BBA-MBA Admissions",
+          "admission_process": "MBA selects via CAT + Theme Development & PI. Integrated BBA-MBA admits Class 12 students via IPMAT Indore score + PI.",
+          "eligibility_criteria": "Graduation >=50% for MBA; 10+2 >=60% for BBA-MBA.",
+          "entrance_exams": ["CAT", "IPMAT"],
+          "application_url": "https://management.nirmauni.ac.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1120000,
+          "median_package": 1050000,
+          "highest_package": 3000000,
+          "placement_percentage": null,
+          "top_recruiters": ["Adani Group", "JP Morgan", "Infosys", "Wipro", "HDFC Bank", "Cognizant"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 55, "ranking_year": 2024, "nirf_ranking": 55, "naac_grade": "A+" }
+      ],
+      "facilities": ["115-acre S.G. Highway Campus", "Central Library", "Computer & Analytics Labs", "Hostels"],
+      "faqs": [
+        { "question": "Which entrance exam does Nirma University accept for Integrated BBA-MBA?", "answer": "Institute of Management, Nirma University accepts IPMAT (conducted by IIM Indore) scores for its 5-year Integrated BBA-MBA program." }
+      ]
+    },
+    {
+      "name": "Loyola Institute of Business Administration (LIBA), Chennai",
+      "slug": "liba-chennai",
+      "code": "LIBA",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1979,
+      "official_website": "https://liba.edu",
+      "affiliated_university": "Loyola College Autonomous Campus",
+      "accreditation": "AICTE & NBA Accredited • Jesuit Business School",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Premier Jesuit business school in Nungambakkam, Chennai founded in 1979, offering PGDM and Weekend Executive PGDM.",
+      "about_college": "<p>Loyola Institute of Business Administration (LIBA), established in 1979 within the Loyola College campus in Nungambakkam, Chennai, is a Jesuit management institute recognized for ethical corporate leadership, finance, marketing, and weekend executive management education.</p>",
+      "key_highlights": "<ul><li>Premier Tamil Nadu private B-school accepting CAT and XAT</li><li>Offers full-time PGDM, Weekend Executive PGDM, and AICTE-approved Online PGDM</li><li>Located in central Nungambakkam, Chennai</li></ul>",
+      "information_source": "LIBA Chennai Official Portal",
+      "source_url": "https://liba.edu",
+      "location": {
+        "country": "India",
+        "state": "Tamil Nadu",
+        "city": "Chennai",
+        "full_address": "1 Sterling Road, Nungambakkam, Chennai, Tamil Nadu 600034",
+        "pin_code": "600034"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGDM (Full-Time)",
+          "specialization": "Finance, Marketing, Business Analytics, HR & Operations",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 60% marks + qualifying CAT or XAT score + GD & PI",
+          "entrance_exam": "CAT / XAT",
+          "total_seats": 180,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time AICTE-approved Post Graduate Diploma in Management with international immersion.",
+          "application_url": "https://liba.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 720000,
+          "total_fee": 1440000,
+          "fee_notes": "Approximate 2-year full-time PGDM academic fee."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "Executive PGDM (Part-Time)",
+          "specialization": "Executive Business Administration",
+          "duration": "2 Years",
+          "study_mode": "Hybrid",
+          "eligibility": "Bachelor's degree + minimum 2 years full-time work experience + Personal Interview",
+          "entrance_exam": "Institute PI",
+          "total_seats": null,
+          "work_experience_required": "Minimum 2 years full-time supervisory or professional experience",
+          "course_description": "Weekend Executive PGDM and Online PGDM enabling Chennai & national executives to advance without career breaks.",
+          "application_url": "https://liba.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 275000,
+          "total_fee": 550000,
+          "fee_notes": "Approximate weekend executive PGDM program fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "LIBA Chennai PGDM & Executive PGDM Admissions",
+          "admission_process": "Full-Time PGDM shortlists through CAT or XAT scores followed by Group Discussion and Personal Interview.",
+          "eligibility_criteria": "Graduation >=60% for Full-Time PGDM; Executive PGDM mandates >=2 years work experience.",
+          "entrance_exams": ["CAT", "XAT"],
+          "application_url": "https://liba.edu"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1150000,
+          "median_package": 1100000,
+          "highest_package": 2100000,
+          "placement_percentage": null,
+          "top_recruiters": ["JP Morgan", "Deloitte", "EY", "ICICI Bank", "Asian Paints", "HCLTech"]
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Loyola Sterling Road Campus", "LIBA Digital Library", "Business Analytics Lab", "Auditorium"],
+      "faqs": [
+        { "question": "Does LIBA Chennai accept both CAT and XAT?", "answer": "Yes. LIBA accepts both CAT and XAT scores for its full-time two-year PGDM program." }
+      ]
+    },
+    {
+      "name": "ICFAI Business School (IBS Hyderabad)",
+      "slug": "ibs-hyderabad",
+      "code": "IBS-HYD",
+      "college_type": "DEEMED",
+      "category": "Management",
+      "established_year": 1995,
+      "official_website": "https://www.ibsindia.org",
+      "affiliated_university": "IFHE Hyderabad (Deemed-to-be University)",
+      "accreditation": "AACSB & SAQS Accredited • NAAC A++ Deemed University",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "AACSB-accredited residential business school under IFHE Hyderabad renowned for case-based MBA and undergraduate BBA programs.",
+      "about_college": "<p>ICFAI Business School (IBS Hyderabad), constituent of IFHE (Deemed-to-be University) on a 91-acre residential campus on Shankarapalli Road, is AACSB-accredited and globally cited for its Case Research Center alongside MBA and BBA offerings.</p>",
+      "key_highlights": "<ul><li>AACSB Accredited Business School & NAAC A++ Deemed University</li><li>Offers full-time residential MBA and undergraduate BBA on a 91-acre campus</li><li>Accepts IBSAT, CAT, GMAT, and NMAT scores for MBA</li></ul>",
+      "information_source": "IBS Hyderabad & IFHE Official Portal",
+      "source_url": "https://www.ibsindia.org",
+      "location": {
+        "country": "India",
+        "state": "Telangana",
+        "city": "Hyderabad",
+        "full_address": "Dontanapally, Shankarapalli Road, Hyderabad, Telangana 501203",
+        "pin_code": "501203"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA",
+          "specialization": "Finance, Marketing, Analytics, Operations & HRM",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + IBSAT / CAT / NMAT / GMAT + Micro Presentation & PI",
+          "entrance_exam": "IBSAT / CAT / NMAT / GMAT",
+          "total_seats": 1000,
+          "work_experience_required": null,
+          "course_description": "Case-based two-year residential MBA with extensive Bloomberg terminal training and summer internship module.",
+          "application_url": "https://www.ibsindia.org",
+          "academic_year": "2025-26",
+          "annual_fee": 850500,
+          "total_fee": 1701000,
+          "fee_notes": "Approximate 2-year IBS Hyderabad MBA tuition fee excluding hostel charges."
+        },
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BBA",
+          "specialization": "Management Studies & Financial Analytics",
+          "duration": "3 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 with 50% marks + IFHE Selection & Personal Interview",
+          "entrance_exam": "University Merit / Interview",
+          "total_seats": null,
+          "work_experience_required": null,
+          "course_description": "Three-year undergraduate BBA taught at IFHE's Shankarpalli residential campus.",
+          "application_url": "https://www.ifheindia.org",
+          "academic_year": "2025-26",
+          "annual_fee": 270000,
+          "total_fee": 810000,
+          "fee_notes": "Approximate 3-year BBA tuition at IFHE Hyderabad."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IBS Hyderabad MBA & BBA Admissions",
+          "admission_process": "MBA admits via IBSAT, CAT, GMAT, or NMAT followed by Micro Presentation and Interview. BBA admits via Class 12 merit and PI.",
+          "eligibility_criteria": "Graduation >=50% for MBA; 10+2 >=50% for BBA.",
+          "entrance_exams": ["CAT", "NMAT", "GMAT"],
+          "application_url": "https://www.ibsindia.org"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 971000,
+          "median_package": 900000,
+          "highest_package": 2619000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "EY", "Zomato", "Oracle", "HSBC", "ICICI Bank"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 39, "ranking_year": 2024, "nirf_ranking": 39, "naac_grade": "A++", "accreditation": "AACSB" }
+      ],
+      "facilities": ["91-acre Shankarapalli Campus", "Case Research Center", "Academic Libraries", "Residential Hostels"],
+      "faqs": [
+        { "question": "Can I apply to IBS Hyderabad MBA with CAT or NMAT instead of IBSAT?", "answer": "Yes. IBS Hyderabad exempts candidates with valid CAT, NMAT, or GMAT scores from appearing in IBSAT." }
+      ]
+    },
+    {
+      "name": "International Management Institute (IMI New Delhi)",
+      "slug": "imi-new-delhi",
+      "code": "IMI-DEL",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 1981,
+      "official_website": "https://www.imi.edu",
+      "affiliated_university": "Autonomous Institute (AICTE Approved)",
+      "accreditation": "AACSB & AMBA Accredited • Qutab Institutional Area, New Delhi",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "India's first corporate-sponsored business school established in 1981 in South Delhi, holding AACSB & AMBA accreditation for PGDM & Executive PGDM.",
+      "about_college": "<p>International Management Institute (IMI New Delhi), founded in 1981 at the Qutab Institutional Area in South Delhi and backed by the RP-Sanjiv Goenka Group, offers AACSB- and AMBA-accredited PGDM, PGDM HRM, PGDM B&FS, and 18-month Executive PGDM programs.</p>",
+      "key_highlights": "<ul><li>Accredited by AACSB & AMBA in South Delhi's Qutab Institutional Area</li><li>Offers PGDM, PGDM HRM, PGDM Banking & Financial Services, and Executive PGDM</li><li>Strong corporate leadership programs for NCR working executives</li></ul>",
+      "information_source": "IMI New Delhi Official Portal",
+      "source_url": "https://www.imi.edu",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "B-10, Qutab Institutional Area, Tara Crescent, New Delhi, Delhi 110016",
+        "pin_code": "110016"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "PGDM / PGDM-HRM / PGDM-B&FS",
+          "specialization": "Finance, Marketing, HR, Banking & Financial Services, Strategy",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + valid CAT / XAT / GMAT score + Personal Interview",
+          "entrance_exam": "CAT / XAT / GMAT",
+          "total_seats": 420,
+          "work_experience_required": null,
+          "course_description": "Full-time 2-year PGDM, PGDM-HRM, and PGDM-B&FS in South Delhi's premier academic corridor.",
+          "application_url": "https://www.imi.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 1150000,
+          "total_fee": 2300000,
+          "fee_notes": "Approximate 2-year PGDM program fee excluding optional hostel charges."
+        },
+        {
+          "course_slug": "executive-mba",
+          "program_group": "Executive MBA",
+          "degree": "PGDM (Executive)",
+          "specialization": "Executive Business Leadership",
+          "duration": "18 Months",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + minimum 5 years full-time work experience + CAT / GMAT / XAT / IMI Test",
+          "entrance_exam": "CAT / GMAT / XAT",
+          "total_seats": 60,
+          "work_experience_required": "Minimum 5 years full-time managerial or executive work experience",
+          "course_description": "Full-time executive management program including classroom immersion and corporate strategy consulting project.",
+          "application_url": "https://www.imi.edu",
+          "academic_year": "2025-26",
+          "annual_fee": 1525000,
+          "total_fee": 1525000,
+          "fee_notes": "Approximate Executive PGDM program tuition fee."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IMI New Delhi PGDM Admissions",
+          "admission_process": "PGDM admits via CAT/XAT/GMAT followed by extempore and personal interview rounds.",
+          "eligibility_criteria": "Graduation >=50%; Executive PGDM requires >=5 years experience.",
+          "entrance_exams": ["CAT", "XAT", "GMAT"],
+          "application_url": "https://www.imi.edu"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 1671000,
+          "median_package": 1660000,
+          "highest_package": 7095000,
+          "placement_percentage": null,
+          "top_recruiters": ["Deloitte", "EY", "Accenture", "JP Morgan", "ICICI Bank", "Bain Capability Network"]
+        }
+      ],
+      "rankings": [
+        { "agency": "NIRF", "rank_position": 40, "ranking_year": 2024, "nirf_ranking": 40, "accreditation": "AACSB / AMBA" }
+      ],
+      "facilities": ["Qutab Institutional Area Campus", "Bloomberg Terminals", "Residential Hostels", "Auditorium"],
+      "faqs": [
+        { "question": "Does IMI New Delhi accept XAT scores?", "answer": "Yes. IMI New Delhi accepts CAT, XAT, and GMAT scores for its PGDM and Executive PGDM admissions." }
+      ]
+    },
+    {
+      "name": "St. Xavier's University, Kolkata (Xavier Business School)",
+      "slug": "st-xaviers-university-kolkata",
+      "code": "SXUK",
+      "college_type": "PRIVATE",
+      "category": "Management",
+      "established_year": 2017,
+      "official_website": "https://www.sxuk.edu.in",
+      "affiliated_university": "St. Xavier's University, Kolkata",
+      "accreditation": "UGC Recognized State Private University • West Bengal",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Modern Jesuit residential university in New Town, Kolkata offering MBA at Xavier Business School and undergraduate BMS (Hons.) in Management.",
+      "about_college": "<p>St. Xavier's University, Kolkata (SXUK), established in 2017 in New Town, Rajarhat, houses the Xavier Business School (XBS) offering a two-year residential MBA alongside its undergraduate Bachelor of Management Studies (BMS Hons.) degree.</p>",
+      "key_highlights": "<ul><li>Modern 17-acre smart residential campus in Action Area IIIB, New Town, Kolkata</li><li>Offers both UG BMS (Hons.) and PG MBA (Finance, Marketing, HR, Systems)</li><li>Accepts CAT, XAT, MAT, CMAT, NMAT, and ATMA for MBA</li></ul>",
+      "information_source": "St. Xavier's University Kolkata Official Portal",
+      "source_url": "https://www.sxuk.edu.in",
+      "location": {
+        "country": "India",
+        "state": "West Bengal",
+        "city": "Kolkata",
+        "full_address": "Premises No. IIIB-1, Action Area IIIB, New Town, Kolkata, West Bengal 700160",
+        "pin_code": "700160"
+      },
+      "courses": [
+        {
+          "course_slug": "mba-pgdm",
+          "program_group": "MBA",
+          "degree": "MBA",
+          "specialization": "Finance, Marketing, Human Resource & Systems & Operations",
+          "duration": "2 Years",
+          "study_mode": "Regular",
+          "eligibility": "Bachelor's degree with 50% marks + CAT / XAT / MAT / CMAT / NMAT / ATMA + GD & PI",
+          "entrance_exam": "CAT / XAT / MAT / CMAT / NMAT",
+          "total_seats": 120,
+          "work_experience_required": null,
+          "course_description": "Two-year full-time residential MBA offered by Xavier Business School, New Town Kolkata.",
+          "application_url": "https://www.sxuk.edu.in",
+          "academic_year": "2025-26",
+          "annual_fee": 562000,
+          "total_fee": 1124000,
+          "fee_notes": "Approximate 2-year XBS MBA tuition and university charges (~INR 11.24 Lakhs total)."
+        },
+        {
+          "course_slug": "bba",
+          "program_group": "BBA",
+          "degree": "BMS (Hons.)",
+          "specialization": "Bachelor of Management Studies",
+          "duration": "3-4 Years",
+          "study_mode": "Regular",
+          "eligibility": "Passed Class 12 with 50% marks + Xavier Entrance Admission Test (XEAT)",
+          "entrance_exam": "University Merit / XEAT",
+          "total_seats": 180,
+          "work_experience_required": null,
+          "course_description": "Three/four-year Honours undergraduate business degree preparing students for corporate analyst and MBA readiness.",
+          "application_url": "https://www.sxuk.edu.in",
+          "academic_year": "2025-26",
+          "annual_fee": 136000,
+          "total_fee": 408000,
+          "fee_notes": "Approximate annual BMS tuition fee at SXUK New Town."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SXUK MBA & BMS Admissions",
+          "admission_process": "XBS MBA admits via CAT/XAT/MAT/CMAT/NMAT + PI; BMS selects via 10+2 marks and XEAT entrance.",
+          "eligibility_criteria": "10+2 >=50% for BMS; Graduation >=50% for MBA.",
+          "entrance_exams": ["CAT", "XAT", "MAT", "CMAT", "NMAT"],
+          "application_url": "https://www.sxuk.edu.in"
+        }
+      ],
+      "placements": [
+        {
+          "academic_year": "2024-25",
+          "average_package": 750000,
+          "median_package": 700000,
+          "highest_package": 1800000,
+          "placement_percentage": null,
+          "top_recruiters": ["PwC", "EY", "Deloitte", "KPMG", "HDFC Bank", "ICICI Bank"]
+        }
+      ],
+      "rankings": [],
+      "facilities": ["New Town Smart Campus", "Arrupe Library", "Residential Hostels", "Auditorium"],
+      "faqs": [
+        { "question": "What management degrees are offered at St. Xavier's University Kolkata?", "answer": "SXUK offers both the undergraduate Bachelor of Management Studies (BMS Hons.) and a 2-year full-time MBA at Xavier Business School." }
+      ]
+    }
+  ]
+}

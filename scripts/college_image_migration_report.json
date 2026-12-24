@@ -1,0 +1,407 @@
+{
+  "executedAt": "2026-12-24T11:57:05.730Z",
+  "totalCollegesProcessed": 89,
+  "directories": {
+    "logos": "apps/web/public/images/colleges/logos",
+    "campuses": "apps/web/public/images/colleges/campuses",
+    "gallery": "apps/web/public/images/colleges/gallery"
+  },
+  "summary": {
+    "logosAlreadyValidLocal": 67,
+    "logosStandardizedFromLegacyFolder": 16,
+    "logosDownloadedFromRemote": 4,
+    "campusesAlreadyValidLocal": 50,
+    "campusesDownloadedFromSupabaseStorage": 17,
+    "campusesDownloadedFromVerifiedSources": 15,
+    "databaseLogoReferencesUpdated": 20,
+    "databaseCampusReferencesUpdated": 32,
+    "unavailableLogosCount": 2,
+    "unavailableCampusesCount": 7
+  },
+  "updatedRecords": [
+    {
+      "id": "061134c4-4fd1-4401-9179-1e879b5d60ca",
+      "slug": "amity-law-school-amity-university-noida",
+      "name": "Amity Law School, Amity University",
+      "previousLogo": "/colleges/logos/amity-law-school-amity-university-noida.png",
+      "newLogo": "/images/colleges/logos/amity-law-school-amity-university-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/amity-law-school-amity-university-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/amity-law-school-dblock-campus.jpg",
+      "newCover": "/images/colleges/campuses/amity-law-school-amity-university-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/amity-law-school-dblock-campus.jpg)"
+    },
+    {
+      "id": "cc578cab-0f1f-4148-84bc-36a30a81928c",
+      "slug": "amity-university-noida",
+      "name": "Amity University, Noida",
+      "previousLogo": "/colleges/logos/amity-university-noida.png",
+      "newLogo": "/images/colleges/logos/amity-university-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/amity-university-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/amity-university-noida-campus.jpg",
+      "newCover": "/images/colleges/campuses/amity-university-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/amity-university-noida-campus.jpg)"
+    },
+    {
+      "id": "c61ed2c9-3faa-4992-a934-5cda6fbf6cf9",
+      "slug": "dr-ram-manohar-lohia-institute-of-medical-sciences-lucknow",
+      "name": "Dr. Ram Manohar Lohia Institute of Medical Sciences (Dr. RMLIMS), Lucknow",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/dr-ram-manohar-lohia-institute-of-medical-sciences-lucknow-campus-1.webp",
+      "coverSource": "Official Dr. RMLIMS Lucknow Website (drrmlims.ac.in)"
+    },
+    {
+      "id": "61b98fb6-a828-45e1-8276-f540e7681cc5",
+      "slug": "esic-medical-college-and-hospital-faridabad",
+      "name": "ESIC Medical College and Hospital, Faridabad",
+      "previousLogo": null,
+      "newLogo": "/images/colleges/logos/esic-medical-college-and-hospital-faridabad-logo.webp",
+      "logoSource": "Wikimedia Commons – Official ESIC Medical College Faridabad Logo"
+    },
+    {
+      "id": "e62cbc89-147f-4c81-bdc8-a8d731b67897",
+      "slug": "gla-university-noida-greater-noida",
+      "name": "GLA University, Noida Campus",
+      "previousLogo": "/colleges/logos/gla-university-noida-greater-noida.webp",
+      "newLogo": "/images/colleges/logos/gla-university-noida-greater-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/gla-university-noida-greater-noida.webp",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/gla-university-greater-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/gla-university-noida-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/gla-university-greater-noida-campus.webp)"
+    },
+    {
+      "id": "26b63277-2ac3-4695-9660-9ceb554af34f",
+      "slug": "global-institute-of-information-technology-greater-noida",
+      "name": "Global Institute of Information Technology, Greater Noida",
+      "previousLogo": "/colleges/logos/global-institute-of-information-technology-greater-noida.png",
+      "newLogo": "/images/colleges/logos/global-institute-of-information-technology-greater-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/global-institute-of-information-technology-greater-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/giit-greater-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/global-institute-of-information-technology-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/giit-greater-noida-campus.webp)"
+    },
+    {
+      "id": "17178741-d29f-495b-ba3c-aac3871ef08e",
+      "slug": "hamdard-institute-of-medical-sciences-and-research-new-delhi",
+      "name": "Hamdard Institute of Medical Sciences and Research (HIMSR), New Delhi",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/hamdard-institute-of-medical-sciences-and-research-new-delhi-campus-1.webp",
+      "coverSource": "Official HIMSR New Delhi Website (himsr.co.in)"
+    },
+    {
+      "id": "e8af5a22-deaf-4c52-9e7f-d30cbe27b45a",
+      "slug": "iiit-delhi",
+      "name": "Indraprastha Institute of Information Technology, Delhi",
+      "previousLogo": null,
+      "newLogo": "/images/colleges/logos/iiit-delhi-logo.svg",
+      "logoSource": "Wikipedia – Official IIIT-Delhi Insignia"
+    },
+    {
+      "id": "6e11e708-59fc-4846-be1c-c9f68ea4abf6",
+      "slug": "imi-new-delhi",
+      "name": "International Management Institute (IMI New Delhi)",
+      "previousLogo": null,
+      "newLogo": "/images/colleges/logos/imi-new-delhi-logo.svg",
+      "logoSource": "Wikipedia – Official IMI New Delhi Logo",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/imi-new-delhi-campus-1.webp",
+      "coverSource": "Wikipedia / Wikimedia Commons – IMI New Delhi Academic Block"
+    },
+    {
+      "id": "25918e16-7744-467a-a84b-b408aafbd926",
+      "slug": "jaypee-institute-of-information-technology-noida",
+      "name": "Jaypee Institute of Information Technology",
+      "previousLogo": "/colleges/logos/jaypee-institute-of-information-technology-noida.svg",
+      "newLogo": "/images/colleges/logos/jaypee-institute-of-information-technology-noida-logo.svg",
+      "logoSource": "standardized_from_/colleges/logos/jaypee-institute-of-information-technology-noida.svg",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/jiit-noida-sector62-campus.webp",
+      "newCover": "/images/colleges/campuses/jaypee-institute-of-information-technology-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/jiit-noida-sector62-campus.webp)"
+    },
+    {
+      "id": "ff9d7983-316c-48ad-8065-ad909d531bf5",
+      "slug": "jc-bose-university-ymca-faridabad",
+      "name": "J.C. Bose University of Science and Technology, YMCA",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/jc-bose-university-ymca-faridabad-campus-1.webp",
+      "coverSource": "Wikipedia Infobox – J.C. Bose University YMCA Faridabad Campus"
+    },
+    {
+      "id": "880f43b0-7044-46aa-8c82-d65c639e2b3a",
+      "slug": "jss-academy-of-technical-education-noida",
+      "name": "JSS Academy of Technical Education, Noida",
+      "previousLogo": "/colleges/logos/jss-academy-of-technical-education-noida.png",
+      "newLogo": "/images/colleges/logos/jss-academy-of-technical-education-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/jss-academy-of-technical-education-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/jssate-noida-main-building.jpg",
+      "newCover": "/images/colleges/campuses/jss-academy-of-technical-education-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/jssate-noida-main-building.jpg)"
+    },
+    {
+      "id": "3765fb6e-37f3-49c0-99fe-85f0ea4f28f5",
+      "slug": "jss-university-noida",
+      "name": "JSS University, Noida",
+      "previousLogo": "/colleges/logos/jss-university-noida.png",
+      "newLogo": "/images/colleges/logos/jss-university-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/jss-university-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/jss-university-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/jss-university-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/jss-university-noida-campus.webp)"
+    },
+    {
+      "id": "f2d3290a-72f7-41ea-a992-b737c4f3bef5",
+      "slug": "kiet-group-of-institutions-ghaziabad",
+      "name": "KIET Group of Institutions (KIET University), Ghaziabad",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/kiet-group-of-institutions-ghaziabad-campus-1.webp",
+      "coverSource": "Official KIET Ghaziabad Website (kiet.edu)"
+    },
+    {
+      "id": "e07be019-d8cc-40e8-a0a6-8d398640b224",
+      "slug": "lloyd-law-college-greater-noida",
+      "name": "Lloyd Law College",
+      "previousLogo": "/colleges/logos/lloyd-law-college-greater-noida.png",
+      "newLogo": "/images/colleges/logos/lloyd-law-college-greater-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/lloyd-law-college-greater-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/lloyd-law-college-campus.jpg",
+      "newCover": "/images/colleges/campuses/lloyd-law-college-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/lloyd-law-college-campus.jpg)"
+    },
+    {
+      "id": "e74a3d71-dac5-4241-841c-5d68f4525ed4",
+      "slug": "maharishi-university-of-information-technology-noida",
+      "name": "Maharishi University of Information Technology, Noida",
+      "previousLogo": "/colleges/logos/maharishi-university-of-information-technology-noida.png",
+      "newLogo": "/images/colleges/logos/maharishi-university-of-information-technology-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/maharishi-university-of-information-technology-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/muit-noida-aerial-campus.jpg",
+      "newCover": "/images/colleges/campuses/maharishi-university-of-information-technology-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/muit-noida-aerial-campus.jpg)"
+    },
+    {
+      "id": "dae4713f-cf91-444e-9b21-aeed187cacdd",
+      "slug": "mgm-college-of-engineering-and-technology-noida",
+      "name": "Mahatma Gandhi Mission's College of Engineering and Technology, Noida",
+      "previousLogo": "/colleges/logos/mgm-college-of-engineering-and-technology-noida.png",
+      "newLogo": "/images/colleges/logos/mgm-college-of-engineering-and-technology-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/mgm-college-of-engineering-and-technology-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/mgmcet-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/mgm-college-of-engineering-and-technology-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/mgmcet-noida-campus.webp)"
+    },
+    {
+      "id": "db5949f0-80fa-4162-89f3-e8565a7806b8",
+      "slug": "niu-campus-powered-by-sunstone-greater-noida",
+      "name": "NIU Campus – powered by Sunstone, Greater Noida",
+      "previousLogo": "/colleges/logos/niu-campus-powered-by-sunstone-greater-noida.png",
+      "newLogo": "/images/colleges/logos/niu-campus-powered-by-sunstone-greater-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/niu-campus-powered-by-sunstone-greater-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/niu-sunstone-greater-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/niu-campus-powered-by-sunstone-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/niu-sunstone-greater-noida-campus.webp)"
+    },
+    {
+      "id": "af0bd4ce-f533-4b82-bdc2-8a4d0c3f404e",
+      "slug": "noida-international-institute-of-medical-sciences-greater-noida",
+      "name": "Noida International Institute of Medical Sciences (NIIMS), Greater Noida",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/noida-international-institute-of-medical-sciences-greater-noida-campus-1.webp",
+      "coverSource": "Official NIIMS Greater Noida Website (niims.edu.in)"
+    },
+    {
+      "id": "f6230f87-b431-4372-9cab-e07acae415c2",
+      "slug": "priyadarshini-college-of-computer-sciences-greater-noida",
+      "name": "Priyadarshini College of Computer Sciences, Greater Noida",
+      "previousLogo": "/colleges/logos/priyadarshini-college-of-computer-sciences-greater-noida.jpg",
+      "newLogo": "/images/colleges/logos/priyadarshini-college-of-computer-sciences-greater-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/priyadarshini-college-of-computer-sciences-greater-noida.jpg",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/pccs-greater-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/priyadarshini-college-of-computer-sciences-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/pccs-greater-noida-campus.webp)"
+    },
+    {
+      "id": "4f2ff2ac-5f5e-4240-bc32-2cfcc1a68569",
+      "slug": "pw-institute-of-innovation-noida",
+      "name": "PW Institute of Innovation, Noida",
+      "previousLogo": "/colleges/logos/pw-institute-of-innovation-noida.webp",
+      "newLogo": "/images/colleges/logos/pw-institute-of-innovation-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/pw-institute-of-innovation-noida.webp",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/pw-ioi-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/pw-institute-of-innovation-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/pw-ioi-noida-campus.webp)"
+    },
+    {
+      "id": "e2b749f8-6783-4ac5-8637-12da88f65c97",
+      "slug": "santosh-medical-college-ghaziabad",
+      "name": "Santosh Medical College and Hospital, Ghaziabad",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/santosh-medical-college-ghaziabad-campus-1.webp",
+      "coverSource": "Official Santosh Medical College Website (santosh.ac.in)"
+    },
+    {
+      "id": "5454301d-ff95-491c-9d23-827d48c8dcc2",
+      "slug": "sarvottam-institute-of-technology-and-management-greater-noida",
+      "name": "Sarvottam Institute of Technology and Management, Greater Noida",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/sarvottam-institute-greater-noida-campus.webp",
+      "newCover": "/images/colleges/campuses/sarvottam-institute-of-technology-and-management-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/sarvottam-institute-greater-noida-campus.webp)"
+    },
+    {
+      "id": "fbe39da6-4ae3-45d8-81d7-622f9af2a86a",
+      "slug": "school-of-law-and-legal-affairs-noida-international-university-greater-noida",
+      "name": "School of Law and Legal Affairs, Noida International University",
+      "previousLogo": "/colleges/logos/school-of-law-and-legal-affairs-noida-international-university-greater-noida.svg",
+      "newLogo": "/images/colleges/logos/school-of-law-and-legal-affairs-noida-international-university-greater-noida-logo.svg",
+      "logoSource": "standardized_from_/colleges/logos/school-of-law-and-legal-affairs-noida-international-university-greater-noida.svg",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/niu-law-campus-courtyard.jpg",
+      "newCover": "/images/colleges/campuses/school-of-law-and-legal-affairs-noida-international-university-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/niu-law-campus-courtyard.jpg)"
+    },
+    {
+      "id": "017f9f22-a385-4ed2-b588-d4eb3cbfb765",
+      "slug": "school-of-law-bennett-university-greater-noida",
+      "name": "School of Law, Bennett University",
+      "previousLogo": "/colleges/logos/school-of-law-bennett-university-greater-noida.webp",
+      "newLogo": "/images/colleges/logos/school-of-law-bennett-university-greater-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/school-of-law-bennett-university-greater-noida.webp",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/bennett-university-campus.webp",
+      "newCover": "/images/colleges/campuses/school-of-law-bennett-university-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/bennett-university-campus.webp)"
+    },
+    {
+      "id": "af58f929-dcb9-4bf6-86bf-ea649ab79bdf",
+      "slug": "school-of-law-galgotias-university-greater-noida",
+      "name": "School of Law, Galgotias University",
+      "previousLogo": "/colleges/logos/school-of-law-galgotias-university-greater-noida.png",
+      "newLogo": "/images/colleges/logos/school-of-law-galgotias-university-greater-noida-logo.webp",
+      "logoSource": "standardized_from_/colleges/logos/school-of-law-galgotias-university-greater-noida.png",
+      "previousCover": "https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/galgotias-university-campus.jpg",
+      "newCover": "/images/colleges/campuses/school-of-law-galgotias-university-greater-noida-campus-1.webp",
+      "coverSource": "downloaded_from_supabase_storage (https://nbtztdimzcqthqbytvjm.supabase.co/storage/v1/object/public/college-images/covers/galgotias-university-campus.jpg)"
+    },
+    {
+      "id": "49deedba-b9ba-4fa7-87d7-9b472ab7f059",
+      "slug": "scms-noida",
+      "name": "Symbiosis Centre for Management Studies (SCMS Noida)",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/scms-noida-campus-1.webp",
+      "coverSource": "Official SCMS Noida Website (scmsnoida.ac.in)"
+    },
+    {
+      "id": "582971c5-58f6-4feb-aa76-37d6423ca21d",
+      "slug": "scms-pune",
+      "name": "Symbiosis Centre for Management Studies (SCMS Pune)",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/scms-pune-campus-1.webp",
+      "coverSource": "Official SCMS Pune Website (scmspune.ac.in)"
+    },
+    {
+      "id": "f75bf1d8-60d4-4e85-b199-7962b8aa0e73",
+      "slug": "sgpgims-lucknow",
+      "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGIMS), Lucknow",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/sgpgims-lucknow-campus-1.webp",
+      "coverSource": "Official SGPGIMS Lucknow Website (sgpgims.org.in)"
+    },
+    {
+      "id": "80137581-c3ec-4c0e-915c-39b234bc3579",
+      "slug": "sgt-medical-college-hospital-and-research-institute-gurugram",
+      "name": "SGT Medical College, Hospital & Research Institute, Gurugram",
+      "previousLogo": null,
+      "newLogo": "/images/colleges/logos/sgt-medical-college-hospital-and-research-institute-gurugram-logo.webp",
+      "logoSource": "Official SGT University Website (sgtuniversity.ac.in)",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/sgt-medical-college-hospital-and-research-institute-gurugram-campus-1.webp",
+      "coverSource": "Official SGT University Website (sgtuniversity.ac.in)"
+    },
+    {
+      "id": "8dcd411e-58b0-46c5-8ee6-bddc5311d711",
+      "slug": "st-xaviers-university-kolkata",
+      "name": "St. Xavier's University, Kolkata (Xavier Business School)",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/st-xaviers-university-kolkata-campus-1.webp",
+      "coverSource": "Official St. Xavier's University Kolkata Website (sxuk.edu.in)"
+    },
+    {
+      "id": "d6247290-2b69-474e-bb89-17aa6ecf9a2f",
+      "slug": "university-college-of-medical-sciences-delhi",
+      "name": "University College of Medical Sciences (UCMS), Delhi",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/university-college-of-medical-sciences-delhi-campus-1.webp",
+      "coverSource": "Wikipedia Infobox – UCMS Delhi Campus Building"
+    },
+    {
+      "id": "602494b6-e97b-4422-ae80-32cc9e38d8dc",
+      "slug": "vmmc-safdarjung-hospital-new-delhi",
+      "name": "Vardhman Mahavir Medical College (VMMC) & Safdarjung Hospital, New Delhi",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/vmmc-safdarjung-hospital-new-delhi-campus-1.webp",
+      "coverSource": "Wikimedia Commons – Safdarjung Hospital Campus Building, New Delhi"
+    },
+    {
+      "id": "b8cb0a19-133e-4ccc-a013-36adfa2e3738",
+      "slug": "xlri-jamshedpur",
+      "name": "XLRI - Xavier School of Management, Jamshedpur",
+      "previousCover": null,
+      "newCover": "/images/colleges/campuses/xlri-jamshedpur-campus-1.webp",
+      "coverSource": "Wikipedia Infobox – XLRI Jamshedpur Campus"
+    }
+  ],
+  "failedOrUnavailable": [
+    {
+      "slug": "abvims-dr-rml-hospital-new-delhi",
+      "name": "ABVIMS & Dr. Ram Manohar Lohia Hospital, New Delhi",
+      "assetType": "logo",
+      "reason": "Official website unreachable or verified institutional logo not publicly accessible; branded emblem placeholder retained."
+    },
+    {
+      "slug": "abvims-dr-rml-hospital-new-delhi",
+      "name": "ABVIMS & Dr. Ram Manohar Lohia Hospital, New Delhi",
+      "assetType": "campus",
+      "reason": "No verified official campus photograph publicly reachable; clean campus placeholder retained."
+    },
+    {
+      "slug": "aiims-new-delhi",
+      "name": "All India Institute of Medical Sciences (AIIMS), New Delhi",
+      "assetType": "campus",
+      "source": "Wikipedia / Wikimedia Commons – AIIMS New Delhi Main Building",
+      "reason": "Could not resolve verified source URL"
+    },
+    {
+      "slug": "integral-institute-of-medical-sciences-and-research-lucknow",
+      "name": "Integral Institute of Medical Sciences and Research (IIMS&R), Lucknow",
+      "assetType": "campus",
+      "reason": "No verified official campus photograph publicly reachable; clean campus placeholder retained."
+    },
+    {
+      "slug": "king-georges-medical-university-lucknow",
+      "name": "King George's Medical University (KGMU), Lucknow",
+      "assetType": "campus",
+      "reason": "No verified official campus photograph publicly reachable; clean campus placeholder retained."
+    },
+    {
+      "slug": "ndmc-medical-college-hindu-rao-hospital-delhi",
+      "name": "North Delhi Municipal Corporation Medical College & Hindu Rao Hospital",
+      "assetType": "campus",
+      "reason": "No verified official campus photograph publicly reachable; clean campus placeholder retained."
+    },
+    {
+      "slug": "op-jindal-global-university-sonipat",
+      "name": "O.P. Jindal Global University (JGU)",
+      "assetType": "campus",
+      "source": "Official O.P. Jindal Global University Website (jgu.edu.in)",
+      "reason": "Input buffer contains unsupported image format"
+    },
+    {
+      "slug": "sarvottam-institute-of-technology-and-management-greater-noida",
+      "name": "Sarvottam Institute of Technology and Management, Greater Noida",
+      "assetType": "logo",
+      "reason": "Official website unreachable or verified institutional logo not publicly accessible; branded emblem placeholder retained."
+    },
+    {
+      "slug": "sscbs-delhi",
+      "name": "Shaheed Sukhdev College of Business Studies (SSCBS), University of Delhi",
+      "assetType": "campus",
+      "reason": "No verified official campus photograph publicly reachable; clean campus placeholder retained."
+    }
+  ]
+}

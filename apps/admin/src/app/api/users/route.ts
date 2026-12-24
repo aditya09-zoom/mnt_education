@@ -10,6 +10,8 @@ export async function GET(req: NextRequest) {
 
   const search = req.nextUrl.searchParams.get('search') || '';
   const status = req.nextUrl.searchParams.get('status') || '';
+  const fromDate = req.nextUrl.searchParams.get('from') || '';
+  const toDate = req.nextUrl.searchParams.get('to') || '';
   const page = Math.max(1, Number(req.nextUrl.searchParams.get('page') || 1));
   const limit = Math.min(100, Math.max(1, Number(req.nextUrl.searchParams.get('limit') || 20)));
   const from = (page - 1) * limit;
@@ -29,6 +31,8 @@ export async function GET(req: NextRequest) {
     query = query.or(`full_name.ilike.%${search}%,email.ilike.%${search}%,phone.ilike.%${search}%`);
   }
   if (status) query = query.eq('status', status);
+  if (fromDate) query = query.gte('created_at', `${fromDate}T00:00:00.000Z`);
+  if (toDate) query = query.lte('created_at', `${toDate}T23:59:59.999Z`);
 
   const { data, count, error: dbErr } = await query;
   if (dbErr) {
@@ -38,6 +42,6 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     success: true,
     data: data ?? [],
-    meta: { page, limit, total: count ?? 0, totalPages: Math.ceil((count ?? 0) / limit) },
+    meta: { page, limit, total: count ?? 0, totalPages: Math.max(1, Math.ceil((count ?? 0) / limit)) },
   });
 }

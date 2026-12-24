@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { validateConfirmPassword, validatePassword } from '@/lib/auth/validation';
@@ -17,6 +17,9 @@ export default function ResetPasswordPage() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
+  const pwRef = useRef<HTMLInputElement>(null);
+  const confirmRef = useRef<HTMLInputElement>(null);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loading || done) return;
@@ -24,11 +27,13 @@ export default function ResetPasswordPage() {
     const pwErr = validatePassword(password);
     if (pwErr) {
       setError(pwErr);
+      pwRef.current?.focus();
       return;
     }
     const confirmErr = validateConfirmPassword(password, confirm);
     if (confirmErr) {
       setError(confirmErr);
+      confirmRef.current?.focus();
       return;
     }
     setLoading(true);
@@ -82,11 +87,17 @@ export default function ResetPasswordPage() {
               </label>
               <div className="relative">
                 <input
+                  ref={pwRef}
                   id="new-pw"
                   type={show ? 'text' : 'password'}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/50 py-2.5 pl-4 pr-16 text-sm focus:border-mmt-green focus:bg-white focus:outline-none"
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (error) setError(null);
+                  }}
+                  className={`min-h-[46px] w-full rounded-xl border bg-mmt-neutral/50 py-2.5 pl-4 pr-16 text-sm focus:bg-white focus:outline-none ${
+                    error ? 'border-red-400 focus:border-red-500' : 'border-slate-200 focus:border-mmt-green'
+                  }`}
                 />
                 <button
                   type="button"
@@ -104,11 +115,17 @@ export default function ResetPasswordPage() {
                 Confirm New Password
               </label>
               <input
+                ref={confirmRef}
                 id="confirm-pw"
                 type={show ? 'text' : 'password'}
                 value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/50 px-4 py-2.5 text-sm focus:border-mmt-green focus:bg-white focus:outline-none"
+                onChange={(e) => {
+                  setConfirm(e.target.value);
+                  if (error) setError(null);
+                }}
+                className={`min-h-[46px] w-full rounded-xl border bg-mmt-neutral/50 px-4 py-2.5 text-sm focus:bg-white focus:outline-none ${
+                  error ? 'border-red-400 focus:border-red-500' : 'border-slate-200 focus:border-mmt-green'
+                }`}
               />
             </div>
 

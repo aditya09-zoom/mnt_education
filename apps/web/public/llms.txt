@@ -1,16 +1,23 @@
 # MMT Education (CampusGuide)
 
-> Independent college discovery, comparison, and student admission counselling platform covering 33 verified public and private universities and institutes across Delhi NCR and Uttar Pradesh (New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, Faridabad, and Sonipat).
+> Independent college discovery, comparison, and student admission counselling platform covering 89 verified public and private universities and management/engineering/medical/law institutes across 19+ Indian states (including Pan-India IIMs, IITs, FMS, XLRI, SPJIMR, ISB, NMIMS, Delhi NCR, and Uttar Pradesh).
 
 - Official Website: https://web-phi-ashen-42.vercel.app/
 - Industry: Higher Education Discovery & Admission Guidance
-- Geographic Focus: Delhi NCR & Uttar Pradesh (New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, Faridabad, Sonipat), India
-- Primary Audience: Prospective undergraduate and postgraduate students (Engineering/B.Tech, Management/MBA/PGDM/BBA, Law, Liberal Arts, IT/Computer Applications) and parents
+- Geographic Focus: Pan-India Management (19+ states) & Delhi NCR / Uttar Pradesh Multi-Stream Hubs, India
+- Primary Audience: Prospective undergraduate, postgraduate, and executive students (Management/MBA/PGDM/BBA/Executive MBA, Medical/MBBS/MD/MS, Engineering/B.Tech, Law, Liberal Arts, IT/Computer Applications) and parents
 
 ## Core Navigation & Discovery Hubs
 - [Home](https://web-phi-ashen-42.vercel.app/): Platform overview, streams, entrance exams, student stories, and FAQs.
-- [Uttar Pradesh College Directory](https://web-phi-ashen-42.vercel.app/colleges): Landing hub and searchable directory of colleges across Noida, Greater Noida, and Ghaziabad.
-- [Delhi NCR College Directory](https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr): Browse all 33 verified institutions across Delhi, Haryana NCR, and UP NCR.
+- [Management Colleges Hub (Pan-India)](https://web-phi-ashen-42.vercel.app/management-colleges): Compare 46 verified Management colleges across 19 Indian states (MBA, BBA, Executive MBA).
+- [MBA & PGDM Colleges in India](https://web-phi-ashen-42.vercel.app/mba-colleges): Compare 41 MBA/PGDM programs by CAT, XAT, GMAT, NMAT, SNAP, and CMAT.
+- [BBA, BMS & IPM Colleges in India](https://web-phi-ashen-42.vercel.app/bba-colleges): Compare 15 BBA, BMS, and Integrated IPM programs after Class 12.
+- [Executive MBA Colleges in India](https://web-phi-ashen-42.vercel.app/executive-mba-colleges): Compare 26 Executive MBA programs (PGPX, EPGP, MBAEx, PGPMAX, GMP) with work-experience criteria.
+- [Uttar Pradesh College Directory](https://web-phi-ashen-42.vercel.app/colleges): Landing hub and searchable directory of colleges across Noida, Greater Noida, Ghaziabad, and Lucknow.
+- [Delhi NCR College Directory](https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr): Browse verified institutions across Delhi, Haryana NCR, and UP NCR.
+- [Medical & MBBS Colleges in Delhi NCR](https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr&stream=Medical): Compare Government and Private MBBS/MD/MS colleges across Delhi, Greater Noida, Ghaziabad, Gurugram & Faridabad.
+- [Medical & MBBS Colleges in Uttar Pradesh](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&stream=Medical): Compare Government and Private medical colleges in Lucknow, Greater Noida & Ghaziabad.
+- [Medical Colleges in Lucknow](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&city=Lucknow&stream=Medical): Compare KGMU, Dr. RMLIMS, SGPGIMS, Era's, Integral, and T.S. Misra Lucknow.
 - [Compare Colleges Side by Side](https://web-phi-ashen-42.vercel.app/compare): Compare up to 4 colleges across fees, placements, rankings, accreditations, and facilities.
 - [Engineering & B.Tech Colleges in Delhi NCR](https://web-phi-ashen-42.vercel.app/colleges?region=delhi-ncr&stream=Engineering): Compare leading B.Tech institutions across Delhi NCR.
 - [Engineering & B.Tech Colleges in Uttar Pradesh](https://web-phi-ashen-42.vercel.app/colleges?state=Uttar%20Pradesh&stream=Engineering): Compare B.Tech colleges in Noida, Greater Noida, and Ghaziabad.
@@ -24,7 +31,17 @@
 - [Free Admission Counselling](https://web-phi-ashen-42.vercel.app/free-counselling): Authenticated 1-on-1 admission guidance booking for shortlisted colleges.
 - [Education Blog](https://web-phi-ashen-42.vercel.app/blog): Student guides covering college selection, admissions, fees vs placements, and post-12th courses.
 
-## Published Institutions in Delhi (9)
+## Published Institutions in Delhi (19)
+- [All India Institute of Medical Sciences (AIIMS), New Delhi](https://web-phi-ashen-42.vercel.app/colleges/aiims-new-delhi)
+- [Maulana Azad Medical College (MAMC), New Delhi](https://web-phi-ashen-42.vercel.app/colleges/maulana-azad-medical-college-new-delhi)
+- [Vardhman Mahavir Medical College (VMMC) & Safdarjung Hospital](https://web-phi-ashen-42.vercel.app/colleges/vmmc-safdarjung-hospital-new-delhi)
+- [University College of Medical Sciences (UCMS), Delhi](https://web-phi-ashen-42.vercel.app/colleges/university-college-of-medical-sciences-delhi)
+- [Lady Hardinge Medical College (LHMC), New Delhi](https://web-phi-ashen-42.vercel.app/colleges/lady-hardinge-medical-college-new-delhi)
+- [ABVIMS & Dr. Ram Manohar Lohia Hospital, New Delhi](https://web-phi-ashen-42.vercel.app/colleges/abvims-dr-rml-hospital-new-delhi)
+- [Dr. Baba Saheb Ambedkar Medical College & Hospital, Rohini](https://web-phi-ashen-42.vercel.app/colleges/dr-baba-saheb-ambedkar-medical-college-rohini-delhi)
+- [North Delhi Municipal Corporation Medical College & Hindu Rao Hospital](https://web-phi-ashen-42.vercel.app/colleges/ndmc-medical-college-hindu-rao-hospital-delhi)
+- [Army College of Medical Sciences (ACMS), Delhi Cantt](https://web-phi-ashen-42.vercel.app/colleges/army-college-of-medical-sciences-delhi-cantt)
+- [Hamdard Institute of Medical Sciences and Research (HIMSR)](https://web-phi-ashen-42.vercel.app/colleges/hamdard-institute-of-medical-sciences-and-research-new-delhi)
 - [Indian Institute of Technology Delhi (IIT Delhi)](https://web-phi-ashen-42.vercel.app/colleges/iit-delhi)
 - [Delhi Technological University (DTU)](https://web-phi-ashen-42.vercel.app/colleges/delhi-technological-university-delhi)
 - [Netaji Subhas University of Technology (NSUT), Dwarka](https://web-phi-ashen-42.vercel.app/colleges/netaji-subhas-university-of-technology-dwarka)
@@ -35,15 +52,26 @@
 - [Guru Gobind Singh Indraprastha University (GGSIPU), Dwarka](https://web-phi-ashen-42.vercel.app/colleges/ggsipu-dwarka-new-delhi)
 - [Indian Institute of Foreign Trade (IIFT Delhi)](https://web-phi-ashen-42.vercel.app/colleges/iift-delhi)
 
-## Published Institutions in Haryana NCR (5)
+## Published Institutions in Haryana NCR (7)
+- [ESIC Medical College and Hospital, Faridabad](https://web-phi-ashen-42.vercel.app/colleges/esic-medical-college-and-hospital-faridabad)
+- [SGT Medical College, Hospital & Research Institute, Gurugram](https://web-phi-ashen-42.vercel.app/colleges/sgt-medical-college-hospital-and-research-institute-gurugram)
 - [Management Development Institute (MDI Gurgaon)](https://web-phi-ashen-42.vercel.app/colleges/mdi-gurgaon)
 - [The NorthCap University (NCU Gurugram)](https://web-phi-ashen-42.vercel.app/colleges/the-northcap-university-gurugram)
 - [Ashoka University, Sonipat](https://web-phi-ashen-42.vercel.app/colleges/ashoka-university-sonipat)
 - [O.P. Jindal Global University (JGU), Sonipat](https://web-phi-ashen-42.vercel.app/colleges/op-jindal-global-university-sonipat)
 - [J.C. Bose University of Science and Technology, YMCA Faridabad](https://web-phi-ashen-42.vercel.app/colleges/jc-bose-university-ymca-faridabad)
 
-## Published Institutions in Uttar Pradesh NCR (19)
+## Published Institutions in Uttar Pradesh (29)
+### Lucknow (Medical)
+- [King George's Medical University (KGMU), Lucknow](https://web-phi-ashen-42.vercel.app/colleges/king-georges-medical-university-lucknow)
+- [Dr. Ram Manohar Lohia Institute of Medical Sciences (Dr. RMLIMS), Lucknow](https://web-phi-ashen-42.vercel.app/colleges/dr-ram-manohar-lohia-institute-of-medical-sciences-lucknow)
+- [Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGIMS), Lucknow](https://web-phi-ashen-42.vercel.app/colleges/sgpgims-lucknow)
+- [Era's Lucknow Medical College and Hospital, Lucknow](https://web-phi-ashen-42.vercel.app/colleges/eras-lucknow-medical-college-and-hospital-lucknow)
+- [Integral Institute of Medical Sciences and Research (IIMS&R), Lucknow](https://web-phi-ashen-42.vercel.app/colleges/integral-institute-of-medical-sciences-and-research-lucknow)
+- [T.S. Misra Medical College and Hospital, Lucknow](https://web-phi-ashen-42.vercel.app/colleges/ts-misra-medical-college-and-hospital-lucknow)
+
 ### Ghaziabad
+- [Santosh Medical College and Hospital, Ghaziabad](https://web-phi-ashen-42.vercel.app/colleges/santosh-medical-college-ghaziabad)
 - [Institute of Management Technology (IMT Ghaziabad)](https://web-phi-ashen-42.vercel.app/colleges/imt-ghaziabad)
 - [KIET Group of Institutions (KIET University), Ghaziabad](https://web-phi-ashen-42.vercel.app/colleges/kiet-group-of-institutions-ghaziabad)
 
@@ -58,6 +86,9 @@
 - [PW Institute of Innovation, Noida](https://web-phi-ashen-42.vercel.app/colleges/pw-institute-of-innovation-noida)
 
 ### Greater Noida
+- [Government Institute of Medical Sciences (GIMS), Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/government-institute-of-medical-sciences-greater-noida)
+- [School of Medical Sciences and Research (SMSR), Sharda University](https://web-phi-ashen-42.vercel.app/colleges/school-of-medical-sciences-and-research-sharda-university-greater-noida)
+- [Noida International Institute of Medical Sciences (NIIMS), Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/noida-international-institute-of-medical-sciences-greater-noida)
 - [GLA University, Noida Campus (Greater Noida)](https://web-phi-ashen-42.vercel.app/colleges/gla-university-noida-greater-noida)
 - [Global Institute of Information Technology, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/global-institute-of-information-technology-greater-noida)
 - [NIU Campus – powered by Sunstone, Greater Noida](https://web-phi-ashen-42.vercel.app/colleges/niu-campus-powered-by-sunstone-greater-noida)

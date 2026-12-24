@@ -77,5 +77,5 @@ export async function POST(req: NextRequest) {
     metadata: { count: ids.length },
   });
 
-  return NextResponse.json({ success: true });
+  return NextResponse.json({ success: true, count: ids.length, ids });
 }

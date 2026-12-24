@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { CollegeCard } from './CollegeCard';
 import { SplitHeading } from '../animations/SplitHeading';
+import { LoadingLinkButton } from '../LoadingButton';
 import { Label } from '../ui';
 
 export function RecommendedCollegesSection({
@@ -26,16 +26,15 @@ export function RecommendedCollegesSection({
       className={className}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
-          <div className="max-w-2xl">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <div className="mx-auto max-w-2xl">
             <Label>Uttar Pradesh Directory</Label>
             <SplitHeading
               as="h2"
               id="recommended-colleges-heading"
               greenText={headingGreen}
               blackText={headingBlack}
-              align="left"
-              mobileCenter="sm"
+              align="center"
               className="mt-2.5 text-2xl sm:text-3xl"
             />
             <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -43,15 +42,19 @@ export function RecommendedCollegesSection({
             </p>
           </div>
 
-          <Link
+          <LoadingLinkButton
             href={viewAllHref}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-center rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green sm:self-auto"
+            variant="primary"
+            size="md"
+            rounded="full"
+            loadingText="Opening..."
+            className="shrink-0 self-center"
           >
             <span>View All Colleges</span>
             <span className="text-mmt-gold-soft" aria-hidden="true">
               →
             </span>
-          </Link>
+          </LoadingLinkButton>
         </div>
 
         {items.length === 0 ? (

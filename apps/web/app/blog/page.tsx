@@ -105,7 +105,7 @@ export default async function BlogIndexPage({
         >
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
             {/* Left Copy & CTAs */}
-            <div className="text-center lg:col-span-7 lg:text-left">
+            <div className="text-center lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-mmt-green">
                 <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
                 MMT Education Editorial Hub

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { createClient, isSupabaseBrowserConfigured } from '@/lib/supabase/client';
 import { sanitizeRedirectPath } from '@/lib/auth/redirect';
@@ -9,6 +9,7 @@ import { LoadingButton } from '@/components/LoadingButton';
 
 export function ForgotPasswordClient({ redirectTo }: { redirectTo: string }) {
   const safeRedirect = sanitizeRedirectPath(redirectTo, '/free-counselling');
+  const emailRef = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -21,6 +22,7 @@ export function ForgotPasswordClient({ redirectTo }: { redirectTo: string }) {
     const cleanEmail = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setError('Please enter a valid email address.');
+      emailRef.current?.focus();
       return;
     }
     if (!isSupabaseBrowserConfigured()) {
@@ -96,13 +98,22 @@ export function ForgotPasswordClient({ redirectTo }: { redirectTo: string }) {
               Registered Email Address
             </label>
             <input
+              ref={emailRef}
               id="reset-email"
               type="email"
               autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={Boolean(error)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError(null);
+              }}
               placeholder="student@example.com"
-              className="min-h-[46px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/50 px-4 py-2.5 text-sm text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+              className={`min-h-[46px] w-full rounded-xl border bg-mmt-neutral/50 px-4 py-2.5 text-sm text-mmt-black focus:bg-white focus:outline-none focus:ring-2 ${
+                error
+                  ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                  : 'border-slate-200 focus:border-mmt-green focus:ring-mmt-green/15'
+              }`}
             />
           </div>
 

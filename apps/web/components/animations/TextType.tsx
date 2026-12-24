@@ -12,21 +12,31 @@ import {
 import gsap from "gsap";
 import "./TextType.css";
 
+export interface TextTypeSegment {
+  text: string;
+  className?: string;
+}
+
 export interface TextTypeProps {
   text: string | string[];
+  segments?: TextTypeSegment[];
   prefix?: string;
   prefixClassName?: string;
+  prefixColor?: string;
   as?: ElementType;
   typingSpeed?: number;
   initialDelay?: number;
   pauseDuration?: number;
   deletingSpeed?: number;
+  deleteMode?: "backspace" | "word" | "instant" | string;
+  mistakes?: number;
   loop?: boolean;
   className?: string;
   showCursor?: boolean;
   hideCursorWhileTyping?: boolean;
   cursorCharacter?: string | ReactNode;
   cursorStyle?: "bar" | "underscore" | "block";
+  cursorGlide?: boolean;
   cursorColor?: string;
   cursorClassName?: string;
   cursorBlinkDuration?: number;
@@ -36,24 +46,30 @@ export interface TextTypeProps {
   startOnVisible?: boolean;
   reverseMode?: boolean;
   typeEffect?: "none" | "fade" | "rise";
+  reserveSpace?: boolean;
 }
 
 export default function TextType({
   text,
+  segments,
   prefix = "",
   prefixClassName = "",
+  prefixColor = "currentColor",
   as: Component = "span",
-  typingSpeed = 50,
+  typingSpeed = 75,
   initialDelay = 0,
-  pauseDuration = 2000,
-  deletingSpeed = 30,
+  pauseDuration = 1500,
+  deletingSpeed = 50,
+  deleteMode = "backspace",
+  mistakes = 0,
   loop = true,
   className = "",
   showCursor = true,
   hideCursorWhileTyping = false,
   cursorCharacter,
-  cursorStyle = "bar",
-  cursorColor = "#064B35",
+  cursorStyle = "underscore",
+  cursorGlide = true,
+  cursorColor = "currentColor",
   cursorClassName = "",
   cursorBlinkDuration = 0.5,
   textColors = [],
@@ -62,10 +78,26 @@ export default function TextType({
   startOnVisible = false,
   reverseMode = false,
   typeEffect = "none",
+  reserveSpace = false,
 }: TextTypeProps) {
-  const textArray = useMemo(
-    () => (Array.isArray(text) ? text : [text]),
-    [text]
+  const textArray = useMemo(() => {
+    if (segments && segments.length > 0) {
+      const joined = segments
+        .map((s) => s.text.trim())
+        .filter(Boolean)
+        .join(" ");
+      return [joined];
+    }
+    return Array.isArray(text) ? text : [text];
+  }, [text, segments]);
+
+  const longestText = useMemo(
+    () =>
+      textArray.reduce(
+        (longest, item) => (item.length > longest.length ? item : longest),
+        ""
+      ),
+    [textArray]
   );
 
   // Start with the first phrase for instant SSR/LCP and zero layout flash
@@ -78,7 +110,7 @@ export default function TextType({
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [currentTextIndex, setCurrentTextIndex] = useState<number>(0);
   const [isVisible, setIsVisible] = useState<boolean>(!startOnVisible);
-  const [hasInitializedPause, setHasInitializedPause] = useState<boolean>(true);
+  const hasInitializedPauseRef = useRef<boolean>(true);
   const [prefersReducedMotion, setPrefersReducedMotion] =
     useState<boolean>(false);
 
@@ -157,7 +189,13 @@ export default function TextType({
       gsap.fromTo(
         el,
         { opacity: 0.25, y: 6 },
-        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", clearProps: "transform" }
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.3,
+          ease: "power2.out",
+          clearProps: "transform",
+        }
       );
     } else if (typeEffect === "fade") {
       gsap.fromTo(
@@ -177,6 +215,9 @@ export default function TextType({
     const { min, max } = variableSpeed;
     return Math.random() * (max - min) + min;
   }, [variableSpeed, typingSpeed]);
+
+  // Keep mistakes prop explicit without lint warning (reserved for future typo mode)
+  void mistakes;
 
   // Main typing / deleting loop
   useEffect(() => {
@@ -203,10 +244,20 @@ export default function TextType({
           onSentenceComplete?.(currentText, currentTextIndex);
           setCurrentTextIndex((prev) => (prev + 1) % textArray.length);
           setCurrentCharIndex(0);
-          timeout = setTimeout(() => {}, pauseDuration);
+          timeout = setTimeout(() => {}, 180);
         } else {
           timeout = setTimeout(() => {
-            setDisplayedText((prev) => prev.slice(0, -1));
+            if (deleteMode === "instant") {
+              setDisplayedText("");
+            } else if (deleteMode === "word") {
+              setDisplayedText((prev) => {
+                const trimmed = prev.trimEnd();
+                const lastSpace = trimmed.lastIndexOf(" ");
+                return lastSpace === -1 ? "" : trimmed.slice(0, lastSpace);
+              });
+            } else {
+              setDisplayedText((prev) => prev.slice(0, -1));
+            }
           }, deletingSpeed);
         }
       } else {
@@ -229,12 +280,14 @@ export default function TextType({
       }
     };
 
-    if (hasInitializedPause) {
-      setHasInitializedPause(false);
+    if (hasInitializedPauseRef.current) {
+      hasInitializedPauseRef.current = false;
       const startDelay = initialDelay > 0 ? initialDelay : pauseDuration;
       timeout = setTimeout(() => {
-        if (textArray.length > 1) {
+        if (textArray.length > 1 || loop) {
           setIsDeleting(true);
+        } else {
+          runStep();
         }
       }, startDelay);
     } else {
@@ -248,14 +301,14 @@ export default function TextType({
     currentCharIndex,
     displayedText,
     isDeleting,
+    currentTextIndex,
     typingSpeed,
     deletingSpeed,
+    deleteMode,
     pauseDuration,
     textArray,
-    currentTextIndex,
     loop,
     initialDelay,
-    hasInitializedPause,
     reverseMode,
     variableSpeed,
     getRandomSpeed,
@@ -276,39 +329,133 @@ export default function TextType({
     ? ""
     : `text-type__cursor--${cursorStyle}`;
 
+  const computeSegmentsAndActiveClass = (): {
+    nodes: ReactNode;
+    activeSegmentClass: string;
+  } => {
+    if (!segments || segments.length === 0) {
+      return { nodes: displayedText, activeSegmentClass: "" };
+    }
+
+    const cleanSegments = segments
+      .map((s) => ({ ...s, text: s.text.trim() }))
+      .filter((s) => s.text.length > 0);
+
+    let remaining = displayedText;
+    const nodes: ReactNode[] = [];
+    let activeSegmentClass = cleanSegments[0]?.className ?? "";
+
+    cleanSegments.forEach((seg, idx) => {
+      if (remaining.length === 0) return;
+
+      // Include separating space before subsequent segments when present
+      if (idx > 0) {
+        if (remaining.startsWith(" ")) {
+          nodes.push(" ");
+          remaining = remaining.slice(1);
+        } else {
+          return;
+        }
+      }
+
+      if (remaining.length === 0) return;
+      const take = remaining.slice(0, seg.text.length);
+      remaining = remaining.slice(take.length);
+      if (take.length > 0 && seg.className) {
+        activeSegmentClass = seg.className;
+      }
+
+      nodes.push(
+        <span key={`seg-${idx}`} className={seg.className}>
+          {take}
+        </span>
+      );
+    });
+
+    if (remaining.length > 0) {
+      nodes.push(remaining);
+    }
+
+    return { nodes, activeSegmentClass };
+  };
+
+  const { nodes: renderedNodes, activeSegmentClass } =
+    computeSegmentsAndActiveClass();
+
+  const renderPlaceholderSegmentsOrText = () => {
+    if (!segments || segments.length === 0) {
+      return (
+        <>
+          {prefix}
+          {longestText}
+        </>
+      );
+    }
+    return segments
+      .map((s) => s.text.trim())
+      .filter(Boolean)
+      .join(" ");
+  };
+
+  const liveContent = (
+    <>
+      {prefix && (
+        <span
+          className={prefixClassName}
+          style={prefixColor ? { color: prefixColor } : undefined}
+        >
+          {prefix}
+        </span>
+      )}
+      <span
+        ref={contentRef}
+        className={`text-type__content ${
+          typeEffect === "rise" ? "text-type__content--rise" : ""
+        }`}
+        style={activeColor ? { color: activeColor } : undefined}
+      >
+        {renderedNodes}
+      </span>
+      {showCursor && !prefersReducedMotion && (
+        <span
+          ref={cursorRef}
+          className={`text-type__cursor ${cursorVariantClass} ${
+            cursorGlide ? "text-type__cursor--glide" : ""
+          } ${shouldHideCursor ? "text-type__cursor--hidden" : ""} ${activeSegmentClass} ${cursorClassName}`}
+          style={
+            cursorCharacter
+              ? { color: cursorColor }
+              : { backgroundColor: cursorColor }
+          }
+        >
+          {cursorCharacter ?? null}
+        </span>
+      )}
+    </>
+  );
+
   return (
-    <Component ref={containerRef} className={`text-type ${className}`}>
+    <Component
+      ref={containerRef}
+      className={`text-type ${reserveSpace ? "text-type--reserved" : ""} ${className}`}
+    >
       <span className="sr-only">
         {prefix}
         {textArray[0]}
       </span>
-      <span aria-hidden="true">
-        {prefix && <span className={prefixClassName}>{prefix}</span>}
-        <span
-          ref={contentRef}
-          className={`text-type__content ${
-            typeEffect === "rise" ? "text-type__content--rise" : ""
-          }`}
-          style={activeColor ? { color: activeColor } : undefined}
-        >
-          {displayedText}
-        </span>
-        {showCursor && !prefersReducedMotion && (
-          <span
-            ref={cursorRef}
-            className={`text-type__cursor ${cursorVariantClass} ${
-              shouldHideCursor ? "text-type__cursor--hidden" : ""
-            } ${cursorClassName}`}
-            style={
-              cursorCharacter
-                ? { color: cursorColor }
-                : { backgroundColor: cursorColor }
-            }
-          >
-            {cursorCharacter ?? null}
+      {reserveSpace ? (
+        <>
+          <span aria-hidden="true" className="text-type__placeholder">
+            {renderPlaceholderSegmentsOrText()}
+            {showCursor ? cursorCharacter ?? "|" : ""}
           </span>
-        )}
-      </span>
+          <span aria-hidden="true" className="text-type__live">
+            {liveContent}
+          </span>
+        </>
+      ) : (
+        <span aria-hidden="true">{liveContent}</span>
+      )}
     </Component>
   );
 }

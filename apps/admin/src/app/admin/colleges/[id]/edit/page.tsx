@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { isMissingTableError } from '@/lib/colleges/persistence';
 import { CollegeForm, type CollegeFormInitialData } from '@/modules/colleges/CollegeForm';
 
 export const dynamic = 'force-dynamic';
@@ -39,12 +40,23 @@ export default async function EditCollegePage({
     notFound();
   }
 
-  const { data: seo } = await supabase
-    .from('seo_metadata')
-    .select('*')
-    .eq('entity_type', 'college')
-    .eq('entity_id', id)
-    .maybeSingle();
+  const [{ data: seo }, medicalRes] = await Promise.all([
+    supabase
+      .from('seo_metadata')
+      .select('*')
+      .eq('entity_type', 'college')
+      .eq('entity_id', id)
+      .maybeSingle(),
+    supabase
+      .from('college_medical_details')
+      .select('*')
+      .eq('college_id', id)
+      .maybeSingle(),
+  ]);
+  const med =
+    medicalRes.error && isMissingTableError(medicalRes.error)
+      ? null
+      : (medicalRes.data ?? null);
 
   const loc = Array.isArray(college.college_locations)
     ? college.college_locations[0]
@@ -105,6 +117,11 @@ export default async function EditCollegePage({
       entrance_exam: String(cc.entrance_exam ?? ''),
       total_seats: cc.total_seats != null ? String(cc.total_seats) : '',
       study_mode: String(cc.study_mode ?? ''),
+      program_group: String(cc.program_group ?? ''),
+      work_experience_required: String(cc.work_experience_required ?? ''),
+      course_description: String(cc.course_description ?? ''),
+      application_url: String(cc.application_url ?? ''),
+      academic_year: String(cc.academic_year ?? ''),
     })),
     fees: rawFees.map((f: Record<string, unknown>) => ({
       id: String(f.id ?? ''),
@@ -113,6 +130,7 @@ export default async function EditCollegePage({
       total_fee: f.total_fee != null ? String(f.total_fee) : '',
       currency: String(f.currency ?? 'INR'),
       fee_notes: String(f.fee_notes ?? ''),
+      academic_year: String(f.academic_year ?? ''),
     })),
     admissions: rawAdmissions.map((adm: Record<string, unknown>) => ({
       id: String(adm.id ?? ''),
@@ -153,6 +171,24 @@ export default async function EditCollegePage({
       nirf_ranking: rnk.nirf_ranking != null ? String(rnk.nirf_ranking) : '',
     })),
     facilities: (college.college_facilities ?? []).map((f: { name: string }) => f.name),
+    medical_details: {
+      medical_course_types: Array.isArray(med?.medical_course_types)
+        ? med.medical_course_types.map(String)
+        : [],
+      mbbs_intake: med?.mbbs_intake != null ? String(med.mbbs_intake) : '',
+      pg_seats: med?.pg_seats != null ? String(med.pg_seats) : '',
+      neet_requirement: med?.neet_requirement ? String(med.neet_requirement) : '',
+      counselling_authority: med?.counselling_authority ? String(med.counselling_authority) : '',
+      counselling_process: med?.counselling_process ? String(med.counselling_process) : '',
+      internship_details: med?.internship_details ? String(med.internship_details) : '',
+      attached_hospital: med?.attached_hospital ? String(med.attached_hospital) : '',
+      hospital_beds: med?.hospital_beds != null ? String(med.hospital_beds) : '',
+      clinical_facilities: med?.clinical_facilities ? String(med.clinical_facilities) : '',
+      medical_departments: Array.isArray(med?.medical_departments)
+        ? med.medical_departments.map(String).join(', ')
+        : '',
+      recognized_by: med?.recognized_by ? String(med.recognized_by) : '',
+    },
     gallery: (college.college_gallery ?? [])
       .sort((a: { sort_order: number }, b: { sort_order: number }) => a.sort_order - b.sort_order)
       .map((g: { id?: string; image_url: string; title?: string | null; caption?: string | null; sort_order?: number }) => ({

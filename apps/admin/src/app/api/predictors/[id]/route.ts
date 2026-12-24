@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { safeSoftOrPendingDelete } from '@/lib/undo';
 
 export async function PATCH(
   req: NextRequest,
@@ -31,17 +32,22 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { error } = await requireAdminApi('predictors:write');
+  const { session, error } = await requireAdminApi('predictors:write');
   if (error) {
     return NextResponse.json({ success: false, error: error.message }, { status: error.status });
   }
 
   const { id } = await params;
   const supabase = await createServerSupabaseClient();
-  const { error: delErr } = await supabase.from('cutoff_data').delete().eq('id', id);
+  const res = await safeSoftOrPendingDelete({
+    supabase,
+    module: 'predictors',
+    id,
+    adminId: session.userId,
+  });
 
-  if (delErr) {
-    return NextResponse.json({ success: false, error: delErr.message }, { status: 400 });
+  if (!res.ok) {
+    return NextResponse.json({ success: false, error: res.error }, { status: res.status || 400 });
   }
-  return NextResponse.json({ success: true });
+  return NextResponse.json({ success: true, mode: res.mode, deleteToken: res.deleteToken });
 }

@@ -9,20 +9,39 @@ export async function GET(req: NextRequest) {
   }
 
   const status = req.nextUrl.searchParams.get('status') || '';
+  const search = req.nextUrl.searchParams.get('search') || '';
+  const page = Math.max(1, Number(req.nextUrl.searchParams.get('page') || 1));
+  const limit = Math.min(100, Math.max(1, Number(req.nextUrl.searchParams.get('limit') || 20)));
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
+
   const supabase = await createServerSupabaseClient();
-  let query = supabase
-    .from('college_admissions')
-    .select('*, colleges(id, name)')
-    .order('updated_at', { ascending: false });
+  const buildQuery = (withDeletedFilter: boolean) => {
+    let q = supabase
+      .from('college_admissions')
+      .select('*, colleges(id, name)', { count: 'exact' })
+      .order('updated_at', { ascending: false })
+      .range(from, to);
+    if (withDeletedFilter) q = q.is('deleted_at', null);
+    if (status) q = q.eq('status', status);
+    if (search) q = q.or(`notification_title.ilike.%${search}%,academic_year.ilike.%${search}%`);
+    return q;
+  };
 
-  if (status) query = query.eq('status', status);
-
-  const { data, error: dbErr } = await query;
+  let { data, count, error: dbErr } = await buildQuery(true);
+  if (dbErr && /deleted_at/i.test(dbErr.message)) {
+    ({ data, count, error: dbErr } = await buildQuery(false));
+  }
   if (dbErr) {
     return NextResponse.json({ success: false, error: dbErr.message }, { status: 500 });
   }
 
-  return NextResponse.json({ success: true, data: data ?? [] });
+  const total = count ?? 0;
+  return NextResponse.json({
+    success: true,
+    data: data ?? [],
+    meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
+  });
 }
 
 export async function POST(req: NextRequest) {
@@ -37,12 +56,37 @@ export async function POST(req: NextRequest) {
   }
 
   const supabase = await createServerSupabaseClient();
+  const academicYear = String(body.academic_year || '2026-27').trim();
+  const notificationTitle = body.notification_title ? String(body.notification_title).trim() : null;
+
+  let dupQuery = supabase
+    .from('college_admissions')
+    .select('id')
+    .eq('college_id', body.college_id)
+    .eq('academic_year', academicYear)
+    .limit(1);
+  if (notificationTitle) {
+    dupQuery = dupQuery.ilike('notification_title', notificationTitle);
+  } else {
+    dupQuery = dupQuery.is('notification_title', null);
+  }
+  const { data: existingAdm } = await dupQuery;
+  if (existingAdm && existingAdm.length > 0) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: `Data already present: Admission cycle "${notificationTitle || academicYear}" already exists for this college.`,
+      },
+      { status: 409 }
+    );
+  }
+
   const { data, error: insErr } = await supabase
     .from('college_admissions')
     .insert({
       college_id: body.college_id,
-      academic_year: body.academic_year || '2026-27',
-      notification_title: body.notification_title || null,
+      academic_year: academicYear,
+      notification_title: notificationTitle,
       admission_process: body.admission_process || null,
       eligibility_criteria: body.eligibility_criteria || null,
       entrance_exams: Array.isArray(body.entrance_exams) ? body.entrance_exams : [],

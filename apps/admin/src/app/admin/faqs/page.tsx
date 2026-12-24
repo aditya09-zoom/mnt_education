@@ -6,9 +6,11 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { SearchBar } from '@/components/ui/SearchAndFilter';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { FormField } from '@/components/ui/FormSection';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 
 interface FaqRow {
   id: string;
@@ -37,9 +39,16 @@ export default function FaqsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+  const [deleteTarget, setDeleteTarget] = useState<FaqRow | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<FaqRow | null>(null);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [form, setForm] = useState({
     question: '',
@@ -56,7 +65,7 @@ export default function FaqsPage() {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams();
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
       if (search) params.set('search', search);
       const [faqRes, colRes, crsRes, exmRes] = await Promise.all([
         fetch(`/api/faqs?${params.toString()}`),
@@ -67,6 +76,8 @@ export default function FaqsPage() {
       const json = await faqRes.json();
       if (!faqRes.ok || !json.success) throw new Error(json.error || 'Failed to load FAQs');
       setRows(json.data);
+      setTotal(json.meta?.total ?? json.data.length);
+      setTotalPages(json.meta?.totalPages ?? 1);
       const colJson = await colRes.json();
       const crsJson = await crsRes.json();
       const exmJson = await exmRes.json();
@@ -78,14 +89,27 @@ export default function FaqsPage() {
     } finally {
       setLoading(false);
     }
-  }, [search]);
+  }, [page, limit, search]);
 
   useEffect(() => {
     fetchFaqs();
   }, [fetchFaqs]);
 
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'faqs',
+    onAfterMutation: fetchFaqs,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     setSaving(true);
     try {
       const res = await fetch(editing ? `/api/faqs/${editing.id}` : '/api/faqs', {
@@ -105,17 +129,27 @@ export default function FaqsPage() {
       setModalOpen(false);
       fetchFaqs();
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Error', variant: 'error' });
+      const msg = err instanceof Error ? err.message : 'Error';
+      setFormError(msg);
+      toast({ title: msg, variant: 'error' });
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/faqs/${id}`, { method: 'DELETE' });
-    if (res.ok) {
-      toast({ title: 'FAQ deleted', variant: 'success' });
-      fetchFaqs();
+  const handleDelete = async (row: FaqRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/faqs/${row.id}`,
+      successTitle: 'FAQ deleted successfully.',
+      undoDescription: `"${row.question.slice(0, 60)}" was removed.`,
+    });
+    if (ok) {
+      setDeleteTarget(null);
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
@@ -151,6 +185,7 @@ export default function FaqsPage() {
           <button
             type="button"
             onClick={() => {
+              setFormError(null);
               setEditing(r);
               setForm({
                 question: r.question,
@@ -170,8 +205,9 @@ export default function FaqsPage() {
           </button>
           <button
             type="button"
-            onClick={() => handleDelete(r.id)}
+            onClick={() => setDeleteTarget(r)}
             className="rounded p-1.5 text-brand-secondary hover:bg-red-50 hover:text-brand-danger"
+            title="Delete"
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -190,6 +226,7 @@ export default function FaqsPage() {
           <button
             type="button"
             onClick={() => {
+              setFormError(null);
               setEditing(null);
               setForm({
                 question: '',
@@ -211,13 +248,34 @@ export default function FaqsPage() {
       />
 
       <div className="rounded-xl border border-brand-border bg-white p-4 shadow-card">
-        <SearchBar value={search} onChange={setSearch} placeholder="Search FAQs..." />
+        <SearchBar
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="Search FAQs..."
+        />
       </div>
 
       {error ? (
         <ErrorState message={error} onRetry={fetchFaqs} />
       ) : (
-        <DataTable columns={columns} data={rows} loading={loading} emptyTitle="No FAQs yet" />
+        <DataTable
+          columns={columns}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
+          loading={loading}
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
+          onPageChange={setPage}
+          emptyTitle="No FAQs yet"
+        />
       )}
 
       {modalOpen && (
@@ -230,6 +288,11 @@ export default function FaqsPage() {
               </button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
+              {formError && (
+                <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                  {formError}
+                </div>
+              )}
               <FormField label="Question" required>
                 <input required type="text" value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} className={inputClass} />
               </FormField>
@@ -284,6 +347,15 @@ export default function FaqsPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete FAQ"
+        description={`Delete "${deleteTarget?.question}"?`}
+        confirmLabel="Delete"
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

@@ -54,6 +54,15 @@ export function getCollegeDetailInternalLinks(params: {
       href: buildCollegesUrl({ state: stateLabel, stream }),
       badge: 'Stream Silo',
     });
+    if (stream.toLowerCase() === 'medical') {
+      links.push({
+        title: 'Medical Colleges in Delhi NCR',
+        description:
+          'Explore MBBS, MD/MS programs, NEET UG/PG cutoffs, and hospital facilities across Delhi, Noida, Greater Noida & NCR.',
+        href: buildCollegesUrl({ region: DELHI_NCR_REGION, stream: 'Medical' }),
+        badge: 'Medical NCR',
+      });
+    }
   }
 
   links.push({

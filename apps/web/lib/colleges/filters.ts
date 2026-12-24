@@ -93,6 +93,9 @@ export function parseCollegeSearchParams(
   const type = getAll(raw.type).map((t) => t.toUpperCase());
   const stream = getFirst(raw.stream).trim();
   const course = getFirst(raw.course).trim();
+  const mode = getFirst(raw.mode).trim();
+  const exam = getFirst(raw.exam).trim();
+  const specialization = getFirst(raw.specialization).trim();
   const fee = getFirst(raw.fee).trim();
   const accreditation = getFirst(raw.accreditation).trim();
   const placement = getFirst(raw.placement).trim();
@@ -119,6 +122,9 @@ export function parseCollegeSearchParams(
     type: type.length > 0 ? type : undefined,
     stream: stream || undefined,
     course: course || undefined,
+    mode: mode || undefined,
+    exam: exam || undefined,
+    specialization: specialization || undefined,
     fee: fee || undefined,
     accreditation: accreditation || undefined,
     placement: placement || undefined,
@@ -137,6 +143,9 @@ const LISTING_QUERY_KEYS = [
   'type',
   'stream',
   'course',
+  'mode',
+  'exam',
+  'specialization',
   'fee',
   'accreditation',
   'placement',
@@ -169,6 +178,9 @@ export function buildCollegesUrl(
   if (params.type && params.type.length > 0) sp.set('type', params.type.join(','));
   if (params.stream) sp.set('stream', params.stream);
   if (params.course) sp.set('course', params.course);
+  if (params.mode) sp.set('mode', params.mode);
+  if (params.exam) sp.set('exam', params.exam);
+  if (params.specialization) sp.set('specialization', params.specialization);
   if (params.fee) sp.set('fee', params.fee);
   if (params.accreditation) sp.set('accreditation', params.accreditation);
   if (params.placement) sp.set('placement', params.placement);
@@ -193,6 +205,9 @@ export function countActiveFilters(params: CollegeFilterParams): number {
   if (params.type && params.type.length > 0) count += params.type.length;
   if (params.stream) count++;
   if (params.course) count++;
+  if (params.mode) count++;
+  if (params.exam) count++;
+  if (params.specialization) count++;
   if (params.fee) count++;
   if (params.accreditation) count++;
   if (params.placement) count++;

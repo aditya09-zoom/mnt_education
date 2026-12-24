@@ -1,0 +1,1785 @@
+{
+  "courses": [
+    {
+      "name": "MBBS",
+      "slug": "mbbs",
+      "level": "UG",
+      "stream": "Medical",
+      "degree": "MBBS",
+      "duration": "4.5 Years + 1 Year Internship",
+      "eligibility": "10+2 with Physics, Chemistry, Biology/Biotechnology and qualifying NEET UG score",
+      "entrance_exams": ["NEET UG"],
+      "description": "Bachelor of Medicine and Bachelor of Surgery (MBBS) undergraduate medical degree regulated by the National Medical Commission (NMC)."
+    },
+    {
+      "name": "MD (Doctor of Medicine)",
+      "slug": "md",
+      "level": "PG",
+      "stream": "Medical",
+      "degree": "MD",
+      "duration": "3 Years",
+      "eligibility": "MBBS degree recognized by NMC + 1-year internship + qualifying NEET PG / INI-CET",
+      "entrance_exams": ["NEET PG", "INI-CET"],
+      "description": "Postgraduate Doctor of Medicine (MD) clinical and pre-clinical specialization program."
+    },
+    {
+      "name": "MS (Master of Surgery)",
+      "slug": "ms",
+      "level": "PG",
+      "stream": "Medical",
+      "degree": "MS",
+      "duration": "3 Years",
+      "eligibility": "MBBS degree recognized by NMC + 1-year internship + qualifying NEET PG / INI-CET",
+      "entrance_exams": ["NEET PG", "INI-CET"],
+      "description": "Postgraduate Master of Surgery (MS) surgical specialization program."
+    },
+    {
+      "name": "DM (Doctorate of Medicine)",
+      "slug": "dm",
+      "level": "Super Specialty",
+      "stream": "Medical",
+      "degree": "DM",
+      "duration": "3 Years",
+      "eligibility": "Recognized MD/DNB postgraduate degree + qualifying NEET SS / INI-SS",
+      "entrance_exams": ["NEET SS", "INI-SS"],
+      "description": "Super-specialty medical doctorate program across cardiology, neurology, gastroenterology, and nephrology."
+    },
+    {
+      "name": "M.Ch (Master of Chirurgiae)",
+      "slug": "mch",
+      "level": "Super Specialty",
+      "stream": "Medical",
+      "degree": "M.Ch",
+      "duration": "3 Years",
+      "eligibility": "Recognized MS/DNB postgraduate surgical degree + qualifying NEET SS / INI-SS",
+      "entrance_exams": ["NEET SS", "INI-SS"],
+      "description": "Super-specialty surgical program in neurosurgery, cardiothoracic surgery, urology, and surgical oncology."
+    },
+    {
+      "name": "BDS (Bachelor of Dental Surgery)",
+      "slug": "bds",
+      "level": "UG",
+      "stream": "Medical",
+      "degree": "BDS",
+      "duration": "4 Years + 1 Year Internship",
+      "eligibility": "10+2 with PCB and qualifying NEET UG score",
+      "entrance_exams": ["NEET UG"],
+      "description": "Undergraduate Dental Surgery degree regulated by the Dental Council of India (DCI)."
+    }
+  ],
+  "colleges": [
+    {
+      "name": "All India Institute of Medical Sciences (AIIMS), New Delhi",
+      "slug": "aiims-new-delhi",
+      "code": "AIIMS-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 1956,
+      "official_website": "https://www.aiims.edu",
+      "affiliated_university": "Autonomous Institute of National Importance",
+      "accreditation": "NMC Approved • Institute of National Importance",
+      "is_featured": true,
+      "featured_rank": 1,
+      "short_description": "India's top-ranked autonomous medical university and tertiary care hospital established in 1956 at Ansari Nagar, New Delhi.",
+      "about_college": "<p>All India Institute of Medical Sciences (AIIMS), New Delhi is an Institute of National Importance established in 1956 under an Act of Parliament. It leads medical education, biomedical research, and multi-specialty healthcare in India across its Ansari Nagar campus and specialized clinical centres.</p>",
+      "key_highlights": "<ul><li>Ranked #1 in NIRF Medical Rankings 2024 and 2025</li><li>132 annual MBBS seats for Indian nationals filled via MCC NEET UG counselling</li><li>Nominal subsidized annual tuition and hostel fees</li><li>Over 3,600 functional hospital beds across main and super-specialty centres</li></ul>",
+      "information_source": "AIIMS New Delhi Official Portal & NIRF 2025",
+      "source_url": "https://www.aiims.edu",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "Ansari Nagar East, Aurobindo Marg, New Delhi",
+        "pin_code": "110029"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 with PCB (60% aggregate for Gen/OBC, 50% for SC/ST) + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 132,
+          "study_mode": "Regular",
+          "annual_fee": 1628,
+          "total_fee": 5856,
+          "fee_notes": "Academic Year 2025-26 subsidized AIIMS central government tuition, registration & hostel rent components."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS with compulsory internship + INI-CET qualification",
+          "entrance_exam": "INI-CET",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via INI-CET centralized examination."
+        },
+        {
+          "course_slug": "ms",
+          "degree": "MS",
+          "duration": "3 Years",
+          "eligibility": "MBBS with compulsory internship + INI-CET qualification",
+          "entrance_exam": "INI-CET",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via INI-CET centralized examination."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "MBBS Admission via NEET UG & MCC Counselling",
+          "admission_process": "<p>MBBS admission to AIIMS New Delhi is conducted centrally by the Medical Counselling Committee (MCC) based on NEET UG All India Rank under 100% Central Institute counselling.</p>",
+          "eligibility_criteria": "10+2 with Physics, Chemistry, Biology & English; minimum 60% aggregate (50% SC/ST) and qualifying NEET UG percentile.",
+          "entrance_exams": ["NEET UG", "INI-CET", "INI-SS"],
+          "counselling_details": "100% All India centralized counselling managed by MCC (mcc.nic.in) for MBBS; AIIMS Exams portal (aiimsexams.ac.in) for INI-CET PG/SS.",
+          "application_url": "https://www.aiims.edu"
+        }
+      ],
+      "rankings": [
+        {
+          "agency": "NIRF Medical",
+          "rank_position": "#1",
+          "ranking_year": 2025,
+          "accreditation": "NMC Approved",
+          "nirf_ranking": 1
+        }
+      ],
+      "facilities": [
+        "Library",
+        "Hostel",
+        "Laboratory",
+        "Sports",
+        "Wi-Fi",
+        "Attached Teaching Hospital",
+        "ICU & Trauma Centre",
+        "24x7 Emergency Services",
+        "Blood Bank"
+      ],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "DM", "M.Ch", "MDS", "B.Sc Nursing"],
+        "mbbs_intake": 132,
+        "pg_seats": null,
+        "neet_requirement": "Qualifying NEET UG score required for MBBS; INI-CET required for MD/MS/MDS.",
+        "counselling_authority": "Medical Counselling Committee (MCC) for MBBS; AIIMS Examination Section for INI-CET",
+        "counselling_process": "All 132 Indian-national MBBS seats are allotted centrally through MCC All India NEET UG Counselling.",
+        "internship_details": "1-year Compulsory Rotating Medical Internship (CRMI) at AIIMS Main Hospital and outreach centres.",
+        "attached_hospital": "AIIMS Main Hospital & Specialized Centres (Cardiothoracic, Neurosciences, Trauma, Cancer, Eye)",
+        "hospital_beds": 3657,
+        "clinical_facilities": "Over 3,657 functional hospital beds (4,178 total capacity) across apex tertiary & super-specialty departments, JPNATC Trauma Centre, ICUs, Blood Bank, and diagnostic labs.",
+        "medical_departments": ["Anatomy", "Physiology", "Biochemistry", "General Medicine", "General Surgery", "Cardiology", "Neurology", "Pediatrics", "Orthopedics", "Obstetrics & Gynecology"],
+        "recognized_by": "National Medical Commission (NMC)"
+      },
+      "faqs": [
+        {
+          "question": "How many MBBS seats are available at AIIMS New Delhi?",
+          "answer": "AIIMS New Delhi offers 132 MBBS seats for Indian nationals filled through NEET UG counselling conducted by MCC."
+        },
+        {
+          "question": "What is the annual MBBS fee at AIIMS New Delhi?",
+          "answer": "As a subsidized central government institute, AIIMS New Delhi charges approximately ₹1,628 per year for Indian national MBBS students across tuition, registration, and hostel rent components."
+        }
+      ]
+    },
+    {
+      "name": "Maulana Azad Medical College (MAMC), New Delhi",
+      "slug": "maulana-azad-medical-college-new-delhi",
+      "code": "MAMC-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 1958,
+      "official_website": "https://mamc.delhi.gov.in",
+      "affiliated_university": "University of Delhi (DU)",
+      "accreditation": "NMC Approved",
+      "is_featured": true,
+      "featured_rank": 3,
+      "short_description": "Premier government medical college under the University of Delhi, attached to Lok Nayak, GB Pant, and Guru Nanak Eye Centre hospitals.",
+      "about_college": "<p>Maulana Azad Medical College (MAMC), established in 1958 on Bahadur Shah Zafar Marg in New Delhi, is a top-ranked Delhi government medical college affiliated with the University of Delhi. Its clinical ecosystem integrates Lok Nayak Hospital, GB Pant Hospital, and Guru Nanak Eye Centre.</p>",
+      "key_highlights": "<ul><li>250 annual MBBS seats via MCC 15% AIQ & 85% DU State Quota</li><li>Attached to 2,800+ bedded Lok Nayak, GB Pant & Guru Nanak Eye Centre hospitals</li><li>Ranked #26 in NIRF Medical Rankings 2025 (#24 in 2024)</li></ul>",
+      "information_source": "MAMC Delhi Official Portal & NIRF 2025",
+      "source_url": "https://mamc.delhi.gov.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "2, Bahadur Shah Zafar Marg, Near Delhi Gate, New Delhi",
+        "pin_code": "110002"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 with PCB & English + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 250,
+          "study_mode": "Regular",
+          "annual_fee": 4491,
+          "total_fee": null,
+          "fee_notes": "Government subsidized annual fee (~₹4,491 to ₹7,670/yr depending on year/dues)."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via MCC / DU NEET PG counselling."
+        },
+        {
+          "course_slug": "ms",
+          "degree": "MS",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via MCC / DU NEET PG counselling."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "MBBS Admission via NEET UG (15% AIQ & 85% DU Quota)",
+          "admission_process": "<p>Candidates must qualify NEET UG and participate in MCC centralized counselling under 15% All India Quota or 85% University of Delhi (DU) State Quota.</p>",
+          "eligibility_criteria": "10+2 PCB (50% general, 40% reserved) + NEET UG qualification; DU quota applies for Delhi schooling.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "Medical Counselling Committee (MCC) manages both 15% All India Quota and 85% Delhi University Institutional/State Quota seats.",
+          "application_url": "https://mamc.delhi.gov.in"
+        }
+      ],
+      "rankings": [
+        {
+          "agency": "NIRF Medical",
+          "rank_position": "#26",
+          "ranking_year": 2025,
+          "accreditation": "NMC Approved",
+          "nirf_ranking": 26
+        }
+      ],
+      "facilities": [
+        "Library",
+        "Hostel",
+        "Laboratory",
+        "Sports",
+        "Attached Teaching Hospital",
+        "ICU & Trauma Centre",
+        "24x7 Emergency Services"
+      ],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "DM", "M.Ch"],
+        "mbbs_intake": 250,
+        "pg_seats": null,
+        "neet_requirement": "Qualifying NEET UG score for MBBS; NEET PG / NEET SS for postgraduate and super-specialty.",
+        "counselling_authority": "Medical Counselling Committee (MCC) / Faculty of Medical Sciences, University of Delhi",
+        "counselling_process": "15% All India Quota and 85% Delhi University State Quota filled through MCC NEET UG counselling.",
+        "internship_details": "1-year Compulsory Rotating Medical Internship across Lok Nayak Hospital and allied Delhi government hospitals.",
+        "attached_hospital": "Lok Nayak Hospital, GB Pant Hospital & Guru Nanak Eye Centre",
+        "hospital_beds": 2800,
+        "clinical_facilities": "2,800+ combined teaching beds across Lok Nayak Jai Prakash Hospital, GB Pant Super Speciality Hospital, and Guru Nanak Eye Centre.",
+        "medical_departments": ["Anatomy", "Physiology", "Pathology", "General Medicine", "General Surgery", "Obstetrics & Gynecology", "Pediatrics", "Ophthalmology", "ENT"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Vardhman Mahavir Medical College (VMMC) & Safdarjung Hospital, New Delhi",
+      "slug": "vmmc-safdarjung-hospital-new-delhi",
+      "code": "VMMC-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 2001,
+      "official_website": "https://www.vmmc-sjh.nic.in",
+      "affiliated_university": "Guru Gobind Singh Indraprastha University (GGSIPU)",
+      "accreditation": "NMC Approved",
+      "is_featured": true,
+      "featured_rank": 4,
+      "short_description": "Central government medical college attached to Safdarjung Hospital under GGSIPU, offering 170 MBBS seats in New Delhi.",
+      "about_college": "<p>Vardhman Mahavir Medical College (VMMC), established in 2001 in New Delhi, is attached to one of India's largest central government hospitals, Safdarjung Hospital, and is affiliated with Guru Gobind Singh Indraprastha University (GGSIPU).</p>",
+      "key_highlights": "<ul><li>170 annual MBBS seats filled through MCC (15% AIQ & 85% IPU Quota)</li><li>Attached to 2,900+ bedded Safdarjung Hospital with heavy clinical exposure</li><li>Ranked #22 in NIRF Medical Rankings 2025 (#17 in 2024)</li></ul>",
+      "information_source": "VMMC & Safdarjung Hospital Portal & NIRF 2025",
+      "source_url": "https://www.vmmc-sjh.nic.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "Ansari Nagar West, Ring Road, Near AIIMS, New Delhi",
+        "pin_code": "110029"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 170,
+          "study_mode": "Regular",
+          "annual_fee": 50000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹50,000 per year central government tuition & GGSIPU university charges."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via NEET PG counselling."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "VMMC MBBS Admission via NEET UG",
+          "admission_process": "<p>Admissions to 170 MBBS seats are conducted via MCC NEET UG counselling across 15% AIQ and 85% GGSIPU Delhi State Quota.</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG qualification.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "Medical Counselling Committee (MCC) conducts seat allotment for both 15% AIQ and 85% GGSIPU Delhi Quota.",
+          "application_url": "https://www.vmmc-sjh.nic.in"
+        }
+      ],
+      "rankings": [
+        {
+          "agency": "NIRF Medical",
+          "rank_position": "#22",
+          "ranking_year": 2025,
+          "accreditation": "NMC Approved",
+          "nirf_ranking": 22
+        }
+      ],
+      "facilities": [
+        "Library",
+        "Hostel",
+        "Laboratory",
+        "Attached Teaching Hospital",
+        "ICU & Trauma Centre",
+        "24x7 Emergency Services",
+        "Blood Bank"
+      ],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "DM", "M.Ch"],
+        "mbbs_intake": 170,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "Medical Counselling Committee (MCC) & GGSIPU",
+        "counselling_process": "15% All India Quota and 85% GGSIPU Delhi State Quota allotted by MCC based on NEET UG score.",
+        "internship_details": "1-year CRMI internship at Safdarjung Hospital.",
+        "attached_hospital": "Safdarjung Hospital, New Delhi",
+        "hospital_beds": 2900,
+        "clinical_facilities": "2,900+ hospital beds with Sports Injury Centre, Burns & Plastic Surgery Centre, Super-Specialty Block, ICU, and Trauma care.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Orthopedics", "Cardiology", "Obstetrics & Gynecology", "Pediatrics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "University College of Medical Sciences (UCMS), Delhi",
+      "slug": "university-college-of-medical-sciences-delhi",
+      "code": "UCMS-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 1971,
+      "official_website": "https://ucms.ac.in",
+      "affiliated_university": "University of Delhi (DU)",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Constituent medical college of the University of Delhi established in 1971 and attached to Guru Teg Bahadur (GTB) Hospital in East Delhi.",
+      "about_college": "<p>University College of Medical Sciences (UCMS), founded in 1971, operates alongside the 1,500+ bedded Guru Teg Bahadur (GTB) Hospital in Dilshad Garden, Delhi under the University of Delhi.</p>",
+      "key_highlights": "<ul><li>170 annual MBBS seats under DU and All India quotas</li><li>Attached to 1,500+ bedded Guru Teg Bahadur (GTB) Hospital</li><li>Ranked #38 in NIRF Medical Rankings 2025 (#32 in 2024)</li></ul>",
+      "information_source": "UCMS Official Portal & NIRF 2025",
+      "source_url": "https://ucms.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "Delhi",
+        "full_address": "Dilshad Garden, Shahdara, Delhi",
+        "pin_code": "110095"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 170,
+          "study_mode": "Regular",
+          "annual_fee": 30000,
+          "total_fee": 115000,
+          "fee_notes": "Approx. ₹30,000–₹31,000 per year academic tuition."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "UCMS MBBS Admission via MCC NEET UG",
+          "admission_process": "<p>15% AIQ and 85% DU Institutional Quota allotted via MCC centralized NEET UG counselling.</p>",
+          "eligibility_criteria": "10+2 PCB + qualifying NEET UG score.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "Medical Counselling Committee (MCC) manages seat allocation for AIQ & DU quota.",
+          "application_url": "https://ucms.ac.in"
+        }
+      ],
+      "rankings": [
+        {
+          "agency": "NIRF Medical",
+          "rank_position": "#38",
+          "ranking_year": 2025,
+          "accreditation": "NMC Approved",
+          "nirf_ranking": 38
+        }
+      ],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 170,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "MCC / Faculty of Medical Sciences, University of Delhi",
+        "counselling_process": "15% AIQ & 85% Delhi University Quota via MCC.",
+        "internship_details": "1-year Compulsory Rotating Medical Internship at GTB Hospital.",
+        "attached_hospital": "Guru Teg Bahadur (GTB) Hospital, Dilshad Garden",
+        "hospital_beds": 1500,
+        "clinical_facilities": "1,500+ bed multi-specialty teaching hospital serving East Delhi and adjoining UP NCR.",
+        "medical_departments": ["Anatomy", "Physiology", "Community Medicine", "General Medicine", "General Surgery", "Pediatrics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Lady Hardinge Medical College (LHMC), New Delhi",
+      "slug": "lady-hardinge-medical-college-new-delhi",
+      "code": "LHMC-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 1916,
+      "official_website": "http://lhmc-hosp.gov.in",
+      "affiliated_university": "University of Delhi (DU)",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Historic central government medical college for women undergraduate MBBS students in Connaught Place, New Delhi, established in 1916.",
+      "about_college": "<p>Lady Hardinge Medical College (LHMC), opened in 1916 in central New Delhi, is a prestigious constituent college of the University of Delhi exclusively admitting female candidates for MBBS and open to all for postgraduate training across Smt. Sucheta Kriplani Hospital and Kalawati Saran Children's Hospital.</p>",
+      "key_highlights": "<ul><li>240 annual MBBS seats for women candidates</li><li>Attached to Smt. Sucheta Kriplani Hospital & Kalawati Saran Children's Hospital (1,400+ beds)</li><li>Ranked #32 in NIRF Medical Rankings 2025 (#29 in 2024)</li></ul>",
+      "information_source": "LHMC Official Portal & NIRF 2025",
+      "source_url": "http://lhmc-hosp.gov.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "Shaheed Bhagat Singh Marg, Connaught Place, New Delhi",
+        "pin_code": "110001"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "Female candidates with 10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 240,
+          "study_mode": "Regular",
+          "annual_fee": 1655,
+          "total_fee": 7447,
+          "fee_notes": "Subsidized central government annual tuition (~₹1,655/yr, excluding hostel/mess)."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "LHMC MBBS Admission (Women Only) via NEET UG",
+          "admission_process": "<p>240 MBBS seats filled strictly by female candidates through MCC counselling (15% AIQ and 85% DU Quota).</p>",
+          "eligibility_criteria": "Female applicants with 10+2 PCB and valid NEET UG score.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "MCC NEET UG counselling for 15% All India Quota and 85% University of Delhi Quota.",
+          "application_url": "http://lhmc-hosp.gov.in"
+        }
+      ],
+      "rankings": [
+        {
+          "agency": "NIRF Medical",
+          "rank_position": "#32",
+          "ranking_year": 2025,
+          "accreditation": "NMC Approved",
+          "nirf_ranking": 32
+        }
+      ],
+      "facilities": ["Library", "Hostel", "Laboratory", "Attached Teaching Hospital", "ICU & Trauma Centre"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 240,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG (female candidates only for MBBS); NEET PG for MD/MS.",
+        "counselling_authority": "MCC / University of Delhi",
+        "counselling_process": "15% All India Quota & 85% Delhi University Institutional Quota via MCC.",
+        "internship_details": "1-year CRMI internship at Smt. Sucheta Kriplani Hospital and Kalawati Saran Children's Hospital.",
+        "attached_hospital": "Smt. Sucheta Kriplani Hospital (SSKH) & Kalawati Saran Children's Hospital (KSCH)",
+        "hospital_beds": 1400,
+        "clinical_facilities": "1,400+ combined beds across general multi-specialty and dedicated tertiary pediatrics care.",
+        "medical_departments": ["Anatomy", "Pediatrics", "Obstetrics & Gynecology", "General Medicine", "General Surgery"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "ABVIMS & Dr. Ram Manohar Lohia Hospital, New Delhi",
+      "slug": "abvims-dr-rml-hospital-new-delhi",
+      "code": "ABVIMS-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 2009,
+      "official_website": "https://rmlh.nic.in",
+      "affiliated_university": "Guru Gobind Singh Indraprastha University (GGSIPU)",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Central government institute attached to Dr. RML Hospital in Connaught Place, New Delhi, offering 100 MBBS seats affiliated with GGSIPU.",
+      "about_college": "<p>Atal Bihari Vajpayee Institute of Medical Sciences (ABVIMS) & Dr. Ram Manohar Lohia Hospital (formerly PGIMER New Delhi) started its MBBS program in 2019 under GGSIPU, combining central government tertiary hospital exposure with research and postgraduate training.</p>",
+      "key_highlights": "<ul><li>100 MBBS seats affiliated with GGSIPU</li><li>Attached to 1,400+ bedded Dr. Ram Manohar Lohia Hospital</li><li>Subsidized central government annual fees (~₹53,000/yr)</li></ul>",
+      "information_source": "Dr. RML Hospital Official Portal",
+      "source_url": "https://rmlh.nic.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "Baba Kharak Singh Marg, Connaught Place, New Delhi",
+        "pin_code": "110001"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 100,
+          "study_mode": "Regular",
+          "annual_fee": 53000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹53,000–₹64,350 per year tuition and university fees."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "ABVIMS MBBS Admission via MCC NEET UG",
+          "admission_process": "<p>Admissions filled via MCC centralized NEET UG counselling (15% AIQ & 85% GGSIPU Delhi Quota).</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG qualification.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "Medical Counselling Committee (MCC) and GGSIPU counselling.",
+          "application_url": "https://rmlh.nic.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Attached Teaching Hospital", "ICU & Trauma Centre", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "DM", "M.Ch"],
+        "mbbs_intake": 100,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "MCC & GGSIPU",
+        "counselling_process": "15% All India Quota and 85% GGSIPU Delhi State Quota via MCC.",
+        "internship_details": "1-year CRMI internship at Dr. RML Hospital.",
+        "attached_hospital": "Dr. Ram Manohar Lohia Hospital, New Delhi",
+        "hospital_beds": 1400,
+        "clinical_facilities": "1,400+ bedded central government tertiary hospital with emergency, ICU, and super-specialty departments.",
+        "medical_departments": ["General Medicine", "General Surgery", "Cardiology", "Neurology", "Pediatrics", "Emergency Medicine"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Dr. Baba Saheb Ambedkar Medical College & Hospital, Rohini",
+      "slug": "dr-baba-saheb-ambedkar-medical-college-rohini-delhi",
+      "code": "BSAMCH-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 2016,
+      "official_website": "https://www.bsamch.ac.in",
+      "affiliated_university": "Guru Gobind Singh Indraprastha University (GGSIPU)",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Delhi Government medical college in Rohini established in 2016, offering 125 MBBS seats affiliated with GGSIPU.",
+      "about_college": "<p>Dr. Baba Saheb Ambedkar Medical College and Hospital (BSAMCH), established in 2016 in Sector 6, Rohini, New Delhi, operates under the Government of NCT of Delhi with affiliation to GGSIPU.</p>",
+      "key_highlights": "<ul><li>125 annual MBBS seats via NEET UG (GGSIPU & AIQ)</li><li>540-bedded multi-specialty Dr. BSA Hospital in Rohini</li><li>Government subsidized MBBS fee (~₹1,01,000/yr)</li></ul>",
+      "information_source": "BSAMCH Official Portal",
+      "source_url": "https://www.bsamch.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "Rohini",
+        "full_address": "Sector 6, Rohini, New Delhi",
+        "pin_code": "110085"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + NEET UG",
+          "entrance_exam": "NEET UG",
+          "total_seats": 125,
+          "study_mode": "Regular",
+          "annual_fee": 101000,
+          "total_fee": 454500,
+          "fee_notes": "Approx. ₹1,01,000 per year government medical college tuition."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "BSAMCH MBBS Admission via NEET UG",
+          "admission_process": "<p>Admissions filled via MCC (15% AIQ) and GGSIPU (85% Delhi State Quota) based on NEET UG.</p>",
+          "eligibility_criteria": "10+2 PCB + qualifying NEET UG score.",
+          "entrance_exams": ["NEET UG"],
+          "counselling_details": "15% AIQ via MCC; 85% Delhi Quota via GGSIPU centralized NEET UG counselling.",
+          "application_url": "https://www.bsamch.ac.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS"],
+        "mbbs_intake": 125,
+        "pg_seats": null,
+        "neet_requirement": "Qualifying NEET UG score required for MBBS admission.",
+        "counselling_authority": "MCC (15% AIQ) & GGSIPU Delhi (85% State Quota)",
+        "counselling_process": "15% All India Quota via MCC and 85% Delhi State Quota via GGSIPU.",
+        "internship_details": "1-year CRMI internship at Dr. BSA Hospital, Rohini.",
+        "attached_hospital": "Dr. Baba Saheb Ambedkar Hospital, Rohini",
+        "hospital_beds": 540,
+        "clinical_facilities": "540-bed teaching hospital catering to North-West Delhi.",
+        "medical_departments": ["Anatomy", "Physiology", "Pathology", "General Medicine", "General Surgery", "Pediatrics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "North Delhi Municipal Corporation Medical College & Hindu Rao Hospital",
+      "slug": "ndmc-medical-college-hindu-rao-hospital-delhi",
+      "code": "NDMC-DEL",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 2013,
+      "official_website": "https://www.hindurao.com",
+      "affiliated_university": "Guru Gobind Singh Indraprastha University (GGSIPU)",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Municipal government medical college attached to Hindu Rao Hospital in North Delhi, affiliated with GGSIPU.",
+      "about_college": "<p>North Delhi Municipal Corporation Medical College (NDMC MC) operates alongside Hindu Rao Hospital in Malka Ganj, Delhi, providing undergraduate MBBS education under Guru Gobind Singh Indraprastha University.</p>",
+      "key_highlights": "<ul><li>Subsidized MCD medical college affiliated with GGSIPU</li><li>Attached to multi-specialty Hindu Rao Hospital, North Delhi</li><li>Admissions via NEET UG (AIQ & GGSIPU Delhi Quota)</li></ul>",
+      "information_source": "Hindu Rao Hospital / NDMC Portal",
+      "source_url": "https://www.hindurao.com",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "Delhi",
+        "full_address": "Malka Ganj, Civil Lines, Delhi",
+        "pin_code": "110007"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + NEET UG",
+          "entrance_exam": "NEET UG",
+          "total_seats": 60,
+          "study_mode": "Regular",
+          "annual_fee": 96000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹96,000 per year municipal government tuition component."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "NDMC Medical College MBBS Admission via NEET UG",
+          "admission_process": "<p>Admission through NEET UG rank under 15% AIQ (MCC) and 85% GGSIPU Delhi Quota.</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG score.",
+          "entrance_exams": ["NEET UG"],
+          "counselling_details": "MCC & GGSIPU counselling.",
+          "application_url": "https://www.hindurao.com"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS"],
+        "mbbs_intake": 60,
+        "pg_seats": null,
+        "neet_requirement": "Qualifying NEET UG score required.",
+        "counselling_authority": "MCC & GGSIPU Delhi",
+        "counselling_process": "15% AIQ via MCC; 85% Delhi Quota via GGSIPU.",
+        "internship_details": "1-year CRMI internship at Hindu Rao Hospital.",
+        "attached_hospital": "Hindu Rao Hospital, Malka Ganj",
+        "hospital_beds": null,
+        "clinical_facilities": "Multi-specialty municipal teaching hospital serving North Delhi.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Pediatrics", "Obstetrics & Gynecology"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Army College of Medical Sciences (ACMS), Delhi Cantt",
+      "slug": "army-college-of-medical-sciences-delhi-cantt",
+      "code": "ACMS-DEL",
+      "college_type": "PRIVATE",
+      "category": "Medical",
+      "established_year": 2008,
+      "official_website": "https://theacms.in",
+      "affiliated_university": "Guru Gobind Singh Indraprastha University (GGSIPU)",
+      "accreditation": "NMC Approved • NAAC Accredited",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "AWES-managed medical college in Delhi Cantonment exclusively for wards of serving and retired Indian Army personnel, affiliated with GGSIPU.",
+      "about_college": "<p>Army College of Medical Sciences (ACMS), established in 2008 by the Army Welfare Education Society (AWES), is located near Base Hospital in Delhi Cantonment and affiliated with GGSIPU.</p>",
+      "key_highlights": "<ul><li>100 annual MBBS seats for wards of serving/retired Army personnel</li><li>Attached to Base Hospital, Delhi Cantonment</li><li>Affiliated with GGSIPU with admissions through NEET UG</li></ul>",
+      "information_source": "ACMS Official Website",
+      "source_url": "https://theacms.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "Brar Square, Near Base Hospital, Delhi Cantonment, New Delhi",
+        "pin_code": "110010"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "Wards of eligible Army personnel + 10+2 PCB + NEET UG",
+          "entrance_exam": "NEET UG",
+          "total_seats": 100,
+          "study_mode": "Regular",
+          "annual_fee": 432000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹4,32,000 to ₹4,57,000 per year tuition (regulated by State Fee Committee / GGSIPU)."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "ACMS MBBS Admission for Army Wards",
+          "admission_process": "<p>Admissions strictly for eligible wards of Army personnel via NEET UG merit through GGSIPU counselling.</p>",
+          "eligibility_criteria": "AWES Army category eligibility + 10+2 PCB + NEET UG qualification.",
+          "entrance_exams": ["NEET UG"],
+          "counselling_details": "Guru Gobind Singh Indraprastha University (GGSIPU) NEET UG counselling.",
+          "application_url": "https://theacms.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Attached Teaching Hospital"],
+      "medical_details": {
+        "medical_course_types": ["MBBS"],
+        "mbbs_intake": 100,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG qualification mandatory.",
+        "counselling_authority": "GGSIPU, New Delhi",
+        "counselling_process": "GGSIPU counselling for 100 MBBS seats reserved for Army wards.",
+        "internship_details": "1-year CRMI internship at Base Hospital, Delhi Cantt.",
+        "attached_hospital": "Base Hospital, Delhi Cantonment",
+        "hospital_beds": null,
+        "clinical_facilities": "Tertiary care clinical training at Base Hospital, Delhi Cantt.",
+        "medical_departments": ["Anatomy", "Physiology", "General Medicine", "General Surgery", "Orthopedics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Hamdard Institute of Medical Sciences and Research (HIMSR), New Delhi",
+      "slug": "hamdard-institute-of-medical-sciences-and-research-new-delhi",
+      "code": "HIMSR-DEL",
+      "college_type": "DEEMED",
+      "category": "Medical",
+      "established_year": 2012,
+      "official_website": "https://www.himsr.co.in",
+      "affiliated_university": "Jamia Hamdard (Deemed to be University)",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Deemed medical college in Hamdard Nagar, South Delhi attached to the 710-bed Hakeem Abdul Hameed Centenary (HAH) Hospital.",
+      "about_college": "<p>Hamdard Institute of Medical Sciences and Research (HIMSR), established in 2012 in New Delhi under Jamia Hamdard, offers 150 MBBS seats alongside postgraduate MD/MS programs and clinical training at HAH Centenary Hospital.</p>",
+      "key_highlights": "<ul><li>150 annual MBBS seats filled through MCC Deemed University NEET UG counselling</li><li>Attached to 710-bedded HAH Centenary Hospital in South Delhi</li><li>Offers MBBS and MD/MS clinical specializations</li></ul>",
+      "information_source": "HIMSR Official Website",
+      "source_url": "https://www.himsr.co.in",
+      "location": {
+        "country": "India",
+        "state": "Delhi",
+        "city": "New Delhi",
+        "full_address": "Hamdard Nagar, New Delhi",
+        "pin_code": "110062"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 150,
+          "study_mode": "Regular",
+          "annual_fee": 1600000,
+          "total_fee": 7200000,
+          "fee_notes": "Approx. ₹16,00,000/yr general/minority tuition; NRI tuition USD 45,000/yr."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Postgraduate seats allotted via MCC NEET PG counselling."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "HIMSR Deemed Medical Admission via MCC",
+          "admission_process": "<p>All MBBS and MD/MS seats at HIMSR are allotted via MCC Deemed University counselling based on NEET UG / NEET PG scores.</p>",
+          "eligibility_criteria": "10+2 PCB (50% general, 40% reserved) + NEET UG.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "Medical Counselling Committee (MCC) Deemed Universities counselling.",
+          "application_url": "https://www.himsr.co.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "Blood Bank"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 150,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "Medical Counselling Committee (MCC) – Deemed Universities",
+        "counselling_process": "100% centralized MCC counselling covering general, minority, and NRI quotas.",
+        "internship_details": "1-year CRMI internship at HAH Centenary Hospital.",
+        "attached_hospital": "Hakeem Abdul Hameed Centenary (HAH) Hospital",
+        "hospital_beds": 710,
+        "clinical_facilities": "710-bedded multi-specialty teaching hospital with modern OTs, ICU, NICU, and central diagnostic labs.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Obstetrics & Gynecology", "Pediatrics", "Orthopedics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Government Institute of Medical Sciences (GIMS), Greater Noida",
+      "slug": "government-institute-of-medical-sciences-greater-noida",
+      "code": "GIMS-GNOIDA",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 2016,
+      "official_website": "https://www.gims.ac.in",
+      "affiliated_university": "Atal Bihari Vajpayee Medical University (ABVMU), Lucknow",
+      "accreditation": "NMC Approved • NABH & NABL Accredited Hospital",
+      "is_featured": true,
+      "featured_rank": 6,
+      "short_description": "Autonomous Uttar Pradesh State Government medical institute in Kasna, Greater Noida offering 100 MBBS seats and multi-specialty hospital care.",
+      "about_college": "<p>Government Institute of Medical Sciences (GIMS), Greater Noida is an autonomous state government medical institution established by the Government of Uttar Pradesh in Gautam Buddha Nagar. Affiliated with Atal Bihari Vajpayee Medical University (ABVMU), Lucknow, GIMS commenced MBBS admissions in 2019.</p>",
+      "key_highlights": "<ul><li>100 annual MBBS seats filled via NEET UG (15% AIQ & 85% UP State Quota)</li><li>NABH & NABL accredited 630+ bedded multi-specialty teaching hospital</li><li>Subsidized Uttar Pradesh government medical fee structure (~₹18,000 tuition / ~₹83,600 total 1st-year dues)</li></ul>",
+      "information_source": "GIMS Greater Noida Official Website",
+      "source_url": "https://www.gims.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Greater Noida",
+        "full_address": "Kasna, Greater Noida, Gautam Buddha Nagar, Uttar Pradesh",
+        "pin_code": "201310"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB (50% general, 40% reserved) + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 100,
+          "study_mode": "Regular",
+          "annual_fee": 83600,
+          "total_fee": null,
+          "fee_notes": "Govt tuition ₹18,000/yr (Gen) or ₹9,000/yr (OBC/SC/ST); total 1st-year academic & miscellaneous fees ~₹83,600."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "GIMS Greater Noida MBBS Admission via UP NEET UG",
+          "admission_process": "<p>Admission through NEET UG merit: 15% All India Quota via MCC and 85% Uttar Pradesh State Quota via DGME UP (upneet.gov.in).</p>",
+          "eligibility_criteria": "10+2 PCB + qualifying NEET UG percentile.",
+          "entrance_exams": ["NEET UG"],
+          "counselling_details": "15% AIQ via MCC (mcc.nic.in) and 85% UP State Quota via UP DGME (upneet.gov.in).",
+          "application_url": "https://www.gims.ac.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "ICU & Trauma Centre", "Central Diagnostic Laboratory"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 100,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG mandatory for MBBS admission.",
+        "counselling_authority": "MCC (15% AIQ) & UP DGME (85% State Quota)",
+        "counselling_process": "15% seats allotted through MCC All India Quota and 85% seats through UP NEET UG counselling.",
+        "internship_details": "1-year CRMI internship at GIMS Teaching Hospital, Greater Noida.",
+        "attached_hospital": "GIMS Multi-Specialty Teaching Hospital, Kasna, Greater Noida",
+        "hospital_beds": 630,
+        "clinical_facilities": "630+ bedded NABH & NABL accredited teaching hospital with heavy OPD volume, Emergency, ICU, NICU, and diagnostic labs.",
+        "medical_departments": ["Anatomy", "Physiology", "Biochemistry", "General Medicine", "General Surgery", "Pediatrics", "Orthopedics", "Obstetrics & Gynecology"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "School of Medical Sciences and Research (SMSR), Sharda University",
+      "slug": "school-of-medical-sciences-and-research-sharda-university-greater-noida",
+      "code": "SMSR-GNOIDA",
+      "college_type": "PRIVATE",
+      "category": "Medical",
+      "established_year": 2009,
+      "official_website": "https://medical.sharda.ac.in",
+      "affiliated_university": "Sharda University",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Private medical college in Knowledge Park III, Greater Noida offering 250 MBBS seats and clinical training at 900+ bedded Sharda Hospital.",
+      "about_college": "<p>School of Medical Sciences and Research (SMSR), established in 2009 under Sharda University in Greater Noida, trains undergraduate and postgraduate medical students alongside the multi-super-specialty Sharda Hospital.</p>",
+      "key_highlights": "<ul><li>250 annual MBBS seats filled through UP DGME NEET UG counselling</li><li>Attached to 900+ bedded multi-super-specialty Sharda Hospital</li><li>Offers MBBS along with MD and MS clinical specializations</li></ul>",
+      "information_source": "Sharda SMSR Official Fee & Prospectus Disclosure",
+      "source_url": "https://medical.sharda.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Greater Noida",
+        "full_address": "Plot No. 32-34, Knowledge Park III, Greater Noida, Uttar Pradesh",
+        "pin_code": "201306"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 250,
+          "study_mode": "Regular",
+          "annual_fee": 1523000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹15.23 Lakh/yr tuition plus ~₹94,160/yr misc fees and ₹1.73 Lakh+/yr hostel & refundable security."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via UP DGME NEET PG counselling."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SMSR Sharda MBBS Admission via UP NEET Counselling",
+          "admission_process": "<p>All 250 MBBS seats are allotted strictly on NEET UG merit through UP DGME centralized counselling.</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG score.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "Directorate General of Medical Education & Training (DGME), Uttar Pradesh (upneet.gov.in).",
+          "application_url": "https://medical.sharda.ac.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "ICU & Trauma Centre", "Blood Bank"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 250,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG required for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "UP DGME (upneet.gov.in)",
+        "counselling_process": "100% private university quota allotted through UP DGME state counselling.",
+        "internship_details": "1-year Compulsory Rotating Medical Internship at Sharda Hospital.",
+        "attached_hospital": "Sharda Hospital, Knowledge Park III, Greater Noida",
+        "hospital_beds": 900,
+        "clinical_facilities": "900+ bedded multi-super-specialty teaching hospital with ICU, NICU, Trauma Care, Cath Lab, and Blood Bank.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Orthopedics", "Dermatology", "Radiology", "Pediatrics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Noida International Institute of Medical Sciences (NIIMS), Greater Noida",
+      "slug": "noida-international-institute-of-medical-sciences-greater-noida",
+      "code": "NIIMS-GNOIDA",
+      "college_type": "PRIVATE",
+      "category": "Medical",
+      "established_year": 2020,
+      "official_website": "https://niims.edu.in",
+      "affiliated_university": "Noida International University",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Medical college & 350+ bedded super-specialty teaching hospital at Noida International University campus along Yamuna Expressway, Greater Noida.",
+      "about_college": "<p>Noida International Institute of Medical Sciences (NIIMS), established in 2020 as a constituent unit of Noida International University in Sector 17A, Greater Noida, offers 150 MBBS seats integrated with a modern multi-specialty teaching hospital.</p>",
+      "key_highlights": "<ul><li>150 annual MBBS seats filled through UP NEET UG counselling</li><li>350+ bedded super-specialty teaching hospital on campus</li><li>Modern simulation labs and central diagnostic infrastructure</li></ul>",
+      "information_source": "NIIMS Official Portal",
+      "source_url": "https://niims.edu.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Greater Noida",
+        "full_address": "NIU Campus, Plot No. 1, Sector 17A, Yamuna Expressway, Greater Noida, Uttar Pradesh",
+        "pin_code": "203201"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 150,
+          "study_mode": "Regular",
+          "annual_fee": 1717000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹17.17 Lakh/yr tuition; additional misc (~₹94,160/yr) & hostel (~₹2.02 Lakh/yr) apply."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "NIIMS MBBS Admission via UP DGME Counselling",
+          "admission_process": "<p>Admissions conducted via NEET UG score through UP DGME centralized counselling.</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG.",
+          "entrance_exams": ["NEET UG"],
+          "counselling_details": "UP DGME state counselling (upneet.gov.in).",
+          "application_url": "https://niims.edu.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS"],
+        "mbbs_intake": 150,
+        "pg_seats": null,
+        "neet_requirement": "Qualifying NEET UG score required.",
+        "counselling_authority": "UP DGME (upneet.gov.in)",
+        "counselling_process": "Allotted through Uttar Pradesh NEET UG counselling conducted by DGME UP.",
+        "internship_details": "1-year CRMI internship at NIIMS Teaching Hospital.",
+        "attached_hospital": "NIIMS Super Speciality Teaching Hospital",
+        "hospital_beds": 350,
+        "clinical_facilities": "350+ bedded teaching hospital with emergency care, modular operation theatres, ICUs, and outpatient clinics.",
+        "medical_departments": ["Anatomy", "Physiology", "Pathology", "General Medicine", "General Surgery", "Pediatrics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Santosh Medical College and Hospital, Ghaziabad",
+      "slug": "santosh-medical-college-ghaziabad",
+      "code": "SANTOSH-GZB",
+      "college_type": "DEEMED",
+      "category": "Medical",
+      "established_year": 1995,
+      "official_website": "https://www.santosh.ac.in",
+      "affiliated_university": "Santosh Deemed to be University",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Deemed medical university in Pratap Vihar, Ghaziabad established in 1995, offering 150 MBBS seats and 900-bed teaching hospital.",
+      "about_college": "<p>Santosh Medical College and Hospital, established in 1995 (first MBBS intake 1996) in Ghaziabad, operates under Santosh Deemed to be University with UG (MBBS) and PG (MD/MS) clinical programs.</p>",
+      "key_highlights": "<ul><li>150 annual MBBS seats filled through MCC Deemed University counselling</li><li>Attached 900-bedded Santosh Hospital in Ghaziabad</li><li>Established medical & dental campus in UP NCR since 1995</li></ul>",
+      "information_source": "Santosh University Official Website",
+      "source_url": "https://www.santosh.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Ghaziabad",
+        "full_address": "No. 1, Santosh Nagar, Pratap Vihar, Ghaziabad, Uttar Pradesh",
+        "pin_code": "201009"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 150,
+          "study_mode": "Regular",
+          "annual_fee": 2400000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹24,00,000 per year Deemed University tuition."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "Santosh Medical College MBBS via MCC Counselling",
+          "admission_process": "<p>Deemed university MBBS/MD/MS seats allotted centrally by MCC via NEET UG and NEET PG ranks.</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "Medical Counselling Committee (MCC) Deemed University Counselling.",
+          "application_url": "https://www.santosh.ac.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "BDS", "MDS"],
+        "mbbs_intake": 150,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS/BDS; NEET PG for MD/MS/MDS.",
+        "counselling_authority": "Medical Counselling Committee (MCC)",
+        "counselling_process": "Centralized MCC Deemed University counselling across Management and NRI quotas.",
+        "internship_details": "1-year CRMI internship at Santosh Hospital, Ghaziabad.",
+        "attached_hospital": "Santosh Hospital, Pratap Vihar, Ghaziabad",
+        "hospital_beds": 900,
+        "clinical_facilities": "900-bedded multi-specialty teaching hospital with emergency, ICU, diagnostics, and specialty OPDs.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Orthopedics", "Obstetrics & Gynecology", "Pediatrics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "ESIC Medical College and Hospital, Faridabad",
+      "slug": "esic-medical-college-and-hospital-faridabad",
+      "code": "ESIC-FBD",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 2015,
+      "official_website": "https://mcfaridabad.esic.gov.in",
+      "affiliated_university": "Pt. B.D. Sharma University of Health Sciences, Rohtak",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Central Government ESIC medical college in Faridabad, Haryana NCR offering 150 MBBS seats and 1,150-bedded hospital.",
+      "about_college": "<p>Employees' State Insurance Corporation (ESIC) Medical College and Hospital, Faridabad, established in 2015 in Haryana NCR, provides undergraduate MBBS and postgraduate MD/MS medical education affiliated with Pt. B.D. Sharma University of Health Sciences, Rohtak.</p>",
+      "key_highlights": "<ul><li>150 annual MBBS seats across All India Quota, ESIC IP Quota & Haryana State Quota</li><li>1,150-bedded ESIC Model Teaching Hospital</li><li>Subsidized ESIC / government tuition fees (₹1,00,000/yr AIQ/State; ₹24,000/yr IP quota)</li></ul>",
+      "information_source": "ESIC Medical College Faridabad Official Portal",
+      "source_url": "https://mcfaridabad.esic.gov.in",
+      "location": {
+        "country": "India",
+        "state": "Haryana",
+        "city": "Faridabad",
+        "full_address": "NH-3, NIT, Faridabad, Haryana",
+        "pin_code": "121001"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 150,
+          "study_mode": "Regular",
+          "annual_fee": 100000,
+          "total_fee": null,
+          "fee_notes": "₹1,00,000/yr (AIQ/State Quota) and ₹24,000/yr for eligible Insured Persons (IP) Quota wards."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "ESIC Faridabad MBBS Admission via NEET UG",
+          "admission_process": "<p>Seats allocated through MCC (AIQ & ESIC IP Quota) and Haryana State NEET UG counselling.</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG; IP Certificate required for ESIC Insured Persons quota.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "MCC (15% AIQ & ESIC IP Quota) and UHSR Haryana State Counselling.",
+          "application_url": "https://mcfaridabad.esic.gov.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Attached Teaching Hospital", "ICU & Trauma Centre", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 150,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG required for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "MCC (AIQ & ESIC IP Quota) & DMER Haryana / UHSR Rohtak",
+        "counselling_process": "Covers 15% AIQ, ESIC Insured Persons (IP) ward quota, and Haryana State Quota.",
+        "internship_details": "1-year CRMI internship at ESIC Medical College Hospital, Faridabad.",
+        "attached_hospital": "ESIC Medical College Hospital, NH-3, Faridabad",
+        "hospital_beds": 1150,
+        "clinical_facilities": "1,150-bedded ESIC multi-specialty hospital with emergency, ICU, operation theatres, and specialty clinics.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Orthopedics", "Pediatrics", "Obstetrics & Gynecology"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "SGT Medical College, Hospital & Research Institute, Gurugram",
+      "slug": "sgt-medical-college-hospital-and-research-institute-gurugram",
+      "code": "SGT-GGM",
+      "college_type": "PRIVATE",
+      "category": "Medical",
+      "established_year": 2010,
+      "official_website": "https://medical.sgtuniversity.ac.in",
+      "affiliated_university": "SGT University",
+      "accreditation": "NMC Approved • NAAC A+",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Private medical institute under SGT University in Gurugram, Haryana NCR offering 150 MBBS seats and a 1,000+ bedded teaching hospital.",
+      "about_college": "<p>Faculty of Medicine and Health Sciences (SGT Medical College, Hospital & Research Institute), established in 2010 at Budhera, Gurugram under SGT University, provides MBBS and MD/MS training with a 1,000+ bed hospital.</p>",
+      "key_highlights": "<ul><li>150 annual MBBS seats filled through Haryana State NEET UG counselling</li><li>1,000+ bedded multi-specialty SGT Hospital in Gurugram</li><li>NMC recognized undergraduate and postgraduate medical programs</li></ul>",
+      "information_source": "SGT University Medical Portal",
+      "source_url": "https://medical.sgtuniversity.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Haryana",
+        "city": "Gurugram",
+        "full_address": "Budhera, Gurugram-Badli Road, Gurugram, Haryana",
+        "pin_code": "122505"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 150,
+          "study_mode": "Regular",
+          "annual_fee": 1850000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹18.50 Lakh to ₹22.50 Lakh per year depending on seat category/quota."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SGT Medical College MBBS Admission via Haryana NEET UG",
+          "admission_process": "<p>Admissions conducted via NEET UG score through DMER Haryana / Pt. B.D. Sharma UHSR Rohtak centralized counselling.</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "DMER Haryana / UHSR Rohtak centralized NEET UG/PG counselling.",
+          "application_url": "https://medical.sgtuniversity.ac.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "BDS", "MDS"],
+        "mbbs_intake": 150,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG required for MBBS.",
+        "counselling_authority": "DMER Haryana / UHSR Rohtak",
+        "counselling_process": "Haryana State NEET UG centralized counselling for private university seats.",
+        "internship_details": "1-year CRMI internship at SGT Hospital, Budhera, Gurugram.",
+        "attached_hospital": "SGT Hospital, Budhera, Gurugram",
+        "hospital_beds": 1000,
+        "clinical_facilities": "1,000+ bedded multi-specialty hospital with ICU, Trauma Care, diagnostic labs, and outpatient wings.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Pediatrics", "Orthopedics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "King George's Medical University (KGMU), Lucknow",
+      "slug": "king-georges-medical-university-lucknow",
+      "code": "KGMU-LKO",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 1905,
+      "official_website": "https://www.kgmu.org",
+      "affiliated_university": "King George's Medical University (State University)",
+      "accreditation": "NMC Approved • NAAC A+ • UGC Recognized",
+      "is_featured": true,
+      "featured_rank": 2,
+      "short_description": "Iconic Uttar Pradesh State Medical University established in 1905 in Lucknow, offering 250 MBBS seats and ranked #8 in NIRF Medical 2025.",
+      "about_college": "<p>King George's Medical University (KGMU), Lucknow (originally established in 1905 and upgraded to a State University in 2002) is Uttar Pradesh's flagship public medical and dental university, backed by Gandhi Memorial & Associated Hospitals with 3,000+ beds.</p>",
+      "key_highlights": "<ul><li>Ranked #8 in NIRF Medical Rankings 2025 (#12 in 2024)</li><li>250 annual MBBS seats filled through NEET UG (15% AIQ & 85% UP State Quota)</li><li>3,000–4,500 beds across Gandhi Memorial & Associated Hospitals</li><li>Subsidized state university annual tuition (~₹54,600/yr General/OBC)</li></ul>",
+      "information_source": "KGMU Official Website & NIRF 2025",
+      "source_url": "https://www.kgmu.org",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow",
+        "full_address": "Shah Mina Road, Chowk, Lucknow, Uttar Pradesh",
+        "pin_code": "226003"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 250,
+          "study_mode": "Regular",
+          "annual_fee": 54600,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹54,600/yr for General/OBC and ₹45,600/yr for SC/ST (excluding nominal hostel/mess charges)."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Allotted via MCC & UP DGME NEET PG counselling."
+        },
+        {
+          "course_slug": "ms",
+          "degree": "MS",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Allotted via MCC & UP DGME NEET PG counselling."
+        },
+        {
+          "course_slug": "bds",
+          "degree": "BDS",
+          "duration": "4 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + NEET UG",
+          "entrance_exam": "NEET UG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "DCI-recognized Faculty of Dental Sciences."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "KGMU MBBS Admission via NEET UG (AIQ & UP DGME)",
+          "admission_process": "<p>15% of the 250 MBBS seats are filled via MCC All India Quota and 85% via UP DGME State NEET UG counselling.</p>",
+          "eligibility_criteria": "10+2 PCB + qualifying NEET UG score.",
+          "entrance_exams": ["NEET UG", "NEET PG", "NEET SS"],
+          "counselling_details": "MCC (15% AIQ) & UP DGME (85% UP State Quota via upneet.gov.in).",
+          "application_url": "https://www.kgmu.org"
+        }
+      ],
+      "rankings": [
+        {
+          "agency": "NIRF Medical",
+          "rank_position": "#8",
+          "ranking_year": 2025,
+          "accreditation": "NMC Approved • NAAC A+",
+          "naac_grade": "A+",
+          "nirf_ranking": 8
+        }
+      ],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "ICU & Trauma Centre", "24x7 Emergency Services", "Blood Bank"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "BDS", "MDS", "DM", "M.Ch"],
+        "mbbs_intake": 250,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS/BDS; NEET PG for MD/MS/MDS; NEET SS for DM/M.Ch.",
+        "counselling_authority": "MCC (15% AIQ) & UP DGME (85% State Quota)",
+        "counselling_process": "15% All India Quota via MCC and 85% UP State Quota via DGME Uttar Pradesh.",
+        "internship_details": "1-year Compulsory Rotating Medical Internship at Gandhi Memorial & Associated Hospitals.",
+        "attached_hospital": "Gandhi Memorial and Associated Hospitals (including Shatabdi & Trauma Centre)",
+        "hospital_beds": 3000,
+        "clinical_facilities": "3,000–4,500 beds across flagship trauma centre, super-specialty units, blood bank, and apex emergency departments in North India.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Trauma Surgery", "Cardiology", "Neurosurgery", "Pediatrics", "Orthopedics"],
+        "recognized_by": "National Medical Commission (NMC), Dental Council of India (DCI), UGC"
+      }
+    },
+    {
+      "name": "Dr. Ram Manohar Lohia Institute of Medical Sciences (Dr. RMLIMS), Lucknow",
+      "slug": "dr-ram-manohar-lohia-institute-of-medical-sciences-lucknow",
+      "code": "RMLIMS-LKO",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 2006,
+      "official_website": "https://www.drrmlims.ac.in",
+      "affiliated_university": "State Medical University (Autonomous under Govt. of UP)",
+      "accreditation": "NMC Approved",
+      "is_featured": true,
+      "featured_rank": 7,
+      "short_description": "Autonomous State Medical University in Gomti Nagar, Lucknow offering 200 MBBS seats, MD/MS, and super-specialty hospital training.",
+      "about_college": "<p>Dr. Ram Manohar Lohia Institute of Medical Sciences (Dr. RMLIMS), established in 2006 and granted State Medical University status in 2018, is a premier government medical teaching institution in Vibhuti Khand, Gomti Nagar, Lucknow.</p>",
+      "key_highlights": "<ul><li>200 annual MBBS seats filled through NEET UG (15% AIQ & 85% UP State Quota)</li><li>1,000+ bedded integrated multi-specialty and super-specialty hospital</li><li>Subsidized UP government tuition (~₹18,000/yr tuition; ~₹50,200 total 1st-year dues)</li></ul>",
+      "information_source": "Dr. RMLIMS Official Portal",
+      "source_url": "https://www.drrmlims.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow",
+        "full_address": "Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh",
+        "pin_code": "226010"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 200,
+          "study_mode": "Regular",
+          "annual_fee": 50200,
+          "total_fee": null,
+          "fee_notes": "Total 1st-year fees ~₹50,200 (Gen/EWS) & ~₹41,200 (OBC/SC/ST); tuition ₹18,000/yr Gen / ₹9,000/yr reserved."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via MCC / UP NEET PG counselling."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "Dr. RMLIMS MBBS Admission via UP NEET UG",
+          "admission_process": "<p>200 MBBS seats filled via 15% AIQ (MCC) and 85% UP State Quota (UP DGME).</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG.",
+          "entrance_exams": ["NEET UG", "NEET PG", "NEET SS"],
+          "counselling_details": "MCC (15% AIQ) & UP DGME (85% State Quota via upneet.gov.in).",
+          "application_url": "https://www.drrmlims.ac.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "ICU & Trauma Centre", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS", "DM", "M.Ch"],
+        "mbbs_intake": 200,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS; NEET SS for super-specialty.",
+        "counselling_authority": "MCC (15% AIQ) & UP DGME (85% State Quota)",
+        "counselling_process": "15% All India Quota via MCC and 85% State Quota via DGME Uttar Pradesh.",
+        "internship_details": "1-year CRMI internship at Dr. RMLIMS Super Speciality Hospital, Gomti Nagar.",
+        "attached_hospital": "Dr. RMLIMS Multi & Super Speciality Hospital, Gomti Nagar",
+        "hospital_beds": 1000,
+        "clinical_facilities": "1,000+ bedded tertiary and super-specialty hospital with cardiology, oncology, neurosciences, emergency, and diagnostic labs.",
+        "medical_departments": ["Anatomy", "General Medicine", "Cardiology", "Neurology", "Surgical Oncology", "Urology", "Pediatrics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGIMS), Lucknow",
+      "slug": "sgpgims-lucknow",
+      "code": "SGPGIMS-LKO",
+      "college_type": "GOVERNMENT",
+      "category": "Medical",
+      "established_year": 1983,
+      "official_website": "https://sgpgims.org.in",
+      "affiliated_university": "Autonomous Institute under State Legislature Act",
+      "accreditation": "NMC Approved",
+      "is_featured": true,
+      "featured_rank": 5,
+      "short_description": "Apex government postgraduate and super-specialty medical institute in Lucknow ranked #5 in NIRF Medical 2025 (MD, DM, M.Ch programs — no MBBS).",
+      "about_college": "<p>Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGIMS), established in 1983 on Raebareli Road, Lucknow, is an apex tertiary-care referral hospital and medical research university focusing exclusively on postgraduate (MD) and super-specialty (DM, M.Ch) medical education.</p>",
+      "key_highlights": "<ul><li>Ranked #5 in NIRF Medical Rankings 2025 (#6 in 2024)</li><li>Offers Postgraduate (MD) and Super-Specialty (DM, M.Ch) programs — does not offer MBBS</li><li>Apex tertiary referral hospital serving North India</li></ul>",
+      "information_source": "SGPGIMS Official Portal & NIRF 2025",
+      "source_url": "https://sgpgims.org.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow",
+        "full_address": "Raebareli Road, Lucknow, Uttar Pradesh",
+        "pin_code": "226014"
+      },
+      "courses": [
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Compulsory Internship + NEET PG qualification",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "SGPGIMS offers postgraduate MD and super-specialty DM/M.Ch programs only (no MBBS)."
+        },
+        {
+          "course_slug": "dm",
+          "degree": "DM",
+          "duration": "3 Years",
+          "eligibility": "Recognized MD/DNB + NEET SS qualification",
+          "entrance_exam": "NEET SS",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via MCC NEET SS counselling."
+        },
+        {
+          "course_slug": "mch",
+          "degree": "M.Ch",
+          "duration": "3 Years",
+          "eligibility": "Recognized MS/DNB + NEET SS qualification",
+          "entrance_exam": "NEET SS",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Admissions via MCC NEET SS counselling."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "SGPGIMS PG & Super-Specialty Admission (NEET PG / NEET SS)",
+          "admission_process": "<p>Postgraduate MD seats are allotted via NEET PG counselling and super-specialty DM/M.Ch seats via NEET SS centralized MCC counselling.</p>",
+          "eligibility_criteria": "MBBS for MD; recognized MD/MS/DNB for DM/M.Ch.",
+          "entrance_exams": ["NEET PG", "NEET SS"],
+          "counselling_details": "MCC / UP DGME NEET PG & MCC NEET SS centralized counselling.",
+          "application_url": "https://sgpgims.org.in"
+        }
+      ],
+      "rankings": [
+        {
+          "agency": "NIRF Medical",
+          "rank_position": "#5",
+          "ranking_year": 2025,
+          "accreditation": "NMC Approved",
+          "nirf_ranking": 5
+        }
+      ],
+      "facilities": ["Library", "Hostel", "Laboratory", "Wi-Fi", "Attached Teaching Hospital", "ICU & Trauma Centre", "Central Diagnostic Laboratory", "Blood Bank"],
+      "medical_details": {
+        "medical_course_types": ["MD", "DM", "M.Ch"],
+        "mbbs_intake": null,
+        "pg_seats": null,
+        "neet_requirement": "NEET PG required for MD; NEET SS required for DM and M.Ch super-specialty courses (no undergraduate MBBS).",
+        "counselling_authority": "MCC (All India NEET PG & NEET SS) / UP DGME",
+        "counselling_process": "Centralized NEET PG and NEET SS merit counselling.",
+        "internship_details": "Postgraduate residency and senior residency clinical rotations across tertiary specialty departments.",
+        "attached_hospital": "SGPGIMS Apex Super-Specialty Tertiary Hospital, Lucknow",
+        "hospital_beds": null,
+        "clinical_facilities": "Apex tertiary care referral hospital with super-specialty units in Cardiology, Neurology, Gastroenterology, Nephrology, Neurosurgery, and Critical Care.",
+        "medical_departments": ["Cardiology", "Gastroenterology", "Neurology", "Nephrology", "Endocrinology", "Neurosurgery", "Urology", "Critical Care Medicine"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Era's Lucknow Medical College and Hospital, Lucknow",
+      "slug": "eras-lucknow-medical-college-and-hospital-lucknow",
+      "code": "ELMCH-LKO",
+      "college_type": "PRIVATE",
+      "category": "Medical",
+      "established_year": 2001,
+      "official_website": "https://elmcindia.org",
+      "affiliated_university": "Era University, Lucknow",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Established private medical college in Sarfarazganj, Lucknow offering 250 MBBS seats and an 850+ bed teaching hospital.",
+      "about_college": "<p>Era's Lucknow Medical College and Hospital (ELMCH), established in 2001 on Hardoi Road, Lucknow under Era University, offers 250 MBBS seats alongside MD/MS postgraduate specializations backed by an 850+ bedded teaching hospital.</p>",
+      "key_highlights": "<ul><li>250 annual MBBS seats filled through UP DGME NEET UG counselling</li><li>850–1,000+ bedded multi-specialty Era's Hospital in Lucknow</li><li>Established clinical infrastructure since 2001</li></ul>",
+      "information_source": "ELMCH Official Fee Structure",
+      "source_url": "https://elmcindia.org",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow",
+        "full_address": "Sarfarazganj, Hardoi Road, Lucknow, Uttar Pradesh",
+        "pin_code": "226003"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 250,
+          "study_mode": "Regular",
+          "annual_fee": 1790000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹17,90,000/yr tuition fee; hostel, security & misc charges extra."
+        },
+        {
+          "course_slug": "md",
+          "degree": "MD",
+          "duration": "3 Years",
+          "eligibility": "MBBS + Internship + NEET PG",
+          "entrance_exam": "NEET PG",
+          "total_seats": null,
+          "study_mode": "Regular",
+          "annual_fee": null,
+          "total_fee": null,
+          "fee_notes": "Allotted via UP NEET PG counselling."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "ELMCH MBBS Admission via UP NEET UG",
+          "admission_process": "<p>Allotted strictly through UP DGME centralized NEET UG counselling (upneet.gov.in).</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "UP DGME state counselling (upneet.gov.in).",
+          "application_url": "https://elmcindia.org"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Attached Teaching Hospital", "ICU & Trauma Centre", "Blood Bank"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 250,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "UP DGME (upneet.gov.in)",
+        "counselling_process": "100% private minority university seats allotted via UP DGME state counselling.",
+        "internship_details": "1-year CRMI internship at Era's Hospital, Lucknow.",
+        "attached_hospital": "Era's Teaching Hospital, Sarfarazganj, Lucknow",
+        "hospital_beds": 850,
+        "clinical_facilities": "850+ bedded multi-specialty hospital with emergency care, ICUs, modular OTs, and Blood Bank.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Pediatrics", "Orthopedics", "Obstetrics & Gynecology"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "Integral Institute of Medical Sciences and Research (IIMS&R), Lucknow",
+      "slug": "integral-institute-of-medical-sciences-and-research-lucknow",
+      "code": "IIMSR-LKO",
+      "college_type": "PRIVATE",
+      "category": "Medical",
+      "established_year": 2013,
+      "official_website": "https://iimsr.iul.ac.in",
+      "affiliated_university": "Integral University, Lucknow",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Medical constituent institute of Integral University on Kursi Road, Lucknow offering 200 MBBS seats and 700-bed teaching hospital.",
+      "about_college": "<p>Integral Institute of Medical Sciences and Research (IIMS&R), established in 2013 under Integral University on Kursi Road, Lucknow, conducts MBBS and MD/MS clinical programs integrated with its 700-bedded hospital.</p>",
+      "key_highlights": "<ul><li>200 annual MBBS seats filled through UP DGME NEET UG counselling</li><li>700+ bedded multi-specialty teaching hospital on Kursi Road, Lucknow</li><li>Offers UG MBBS and PG MD/MS clinical specialties</li></ul>",
+      "information_source": "Integral University IIMS&R Portal",
+      "source_url": "https://iimsr.iul.ac.in",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow",
+        "full_address": "Kursi Road, Dasauli, Lucknow, Uttar Pradesh",
+        "pin_code": "226026"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 200,
+          "study_mode": "Regular",
+          "annual_fee": 1875000,
+          "total_fee": null,
+          "fee_notes": "Approx. ₹18,75,000/yr tuition fee; hostel, security & miscellaneous charges extra."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "IIMS&R Lucknow MBBS Admission via UP NEET UG",
+          "admission_process": "<p>Admissions filled strictly via UP DGME centralized NEET UG counselling (upneet.gov.in).</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "UP DGME state counselling.",
+          "application_url": "https://iimsr.iul.ac.in"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Wi-Fi", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 200,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "UP DGME (upneet.gov.in)",
+        "counselling_process": "Allotted through UP NEET UG centralized counselling.",
+        "internship_details": "1-year CRMI internship at IIMS&R Teaching Hospital, Lucknow.",
+        "attached_hospital": "IIMS&R Teaching Hospital, Integral University",
+        "hospital_beds": 700,
+        "clinical_facilities": "700+ bedded multi-specialty hospital with ICU, NICU, emergency care, and clinical departments.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Pediatrics", "Orthopedics"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    },
+    {
+      "name": "T.S. Misra Medical College and Hospital, Lucknow",
+      "slug": "ts-misra-medical-college-and-hospital-lucknow",
+      "code": "TSMMCH-LKO",
+      "college_type": "PRIVATE",
+      "category": "Medical",
+      "established_year": 2015,
+      "official_website": "https://www.tsmmch.org",
+      "affiliated_university": "Atal Bihari Vajpayee Medical University (ABVMU) / TSM University",
+      "accreditation": "NMC Approved",
+      "is_featured": false,
+      "featured_rank": null,
+      "short_description": "Private medical college & tertiary care hospital near Amausi, Lucknow offering 250 MBBS seats and postgraduate MD/MS programs.",
+      "about_college": "<p>T.S. Misra Medical College & Hospital, established in 2015 at Anora, Amausi, Lucknow (MBBS started 2016), conducts NMC-approved MBBS and postgraduate MD/MS degrees with a large multi-specialty teaching hospital.</p>",
+      "key_highlights": "<ul><li>250 annual MBBS seats filled through UP DGME NEET UG counselling</li><li>Tertiary care teaching hospital near Amausi, Lucknow</li><li>Offers MBBS and MD/MS clinical postgraduate degrees</li></ul>",
+      "information_source": "TSMMCH Official Website",
+      "source_url": "https://www.tsmmch.org",
+      "location": {
+        "country": "India",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow",
+        "full_address": "Anora, Amausi, Lucknow, Uttar Pradesh",
+        "pin_code": "226008"
+      },
+      "courses": [
+        {
+          "course_slug": "mbbs",
+          "degree": "MBBS",
+          "duration": "4.5 Years + 1 Year Internship",
+          "eligibility": "10+2 PCB + qualifying NEET UG score",
+          "entrance_exam": "NEET UG",
+          "total_seats": 250,
+          "study_mode": "Regular",
+          "annual_fee": 1300000,
+          "total_fee": null,
+          "fee_notes": "Tuition approx. ₹13,00,000–₹18,70,000 per year as per state regulatory norms; hostel/misc extra."
+        }
+      ],
+      "admissions": [
+        {
+          "academic_year": "2026-27",
+          "notification_title": "TSMMCH MBBS Admission via UP NEET UG",
+          "admission_process": "<p>Admissions filled via UP DGME centralized NEET UG counselling (upneet.gov.in).</p>",
+          "eligibility_criteria": "10+2 PCB + NEET UG.",
+          "entrance_exams": ["NEET UG", "NEET PG"],
+          "counselling_details": "UP DGME state counselling.",
+          "application_url": "https://www.tsmmch.org"
+        }
+      ],
+      "rankings": [],
+      "facilities": ["Library", "Hostel", "Laboratory", "Sports", "Attached Teaching Hospital", "24x7 Emergency Services"],
+      "medical_details": {
+        "medical_course_types": ["MBBS", "MD", "MS"],
+        "mbbs_intake": 250,
+        "pg_seats": null,
+        "neet_requirement": "NEET UG for MBBS; NEET PG for MD/MS.",
+        "counselling_authority": "UP DGME (upneet.gov.in)",
+        "counselling_process": "Allotted through UP NEET UG centralized counselling.",
+        "internship_details": "1-year CRMI internship at T.S. Misra Teaching Hospital.",
+        "attached_hospital": "T.S. Misra Teaching Hospital, Amausi, Lucknow",
+        "hospital_beds": null,
+        "clinical_facilities": "Tertiary care multi-specialty teaching hospital with ICU, emergency trauma care, operation theatres, and labs.",
+        "medical_departments": ["Anatomy", "General Medicine", "General Surgery", "Pediatrics", "Orthopedics", "Obstetrics & Gynecology"],
+        "recognized_by": "National Medical Commission (NMC)"
+      }
+    }
+  ]
+}

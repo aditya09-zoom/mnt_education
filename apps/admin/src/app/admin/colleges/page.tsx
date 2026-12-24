@@ -19,11 +19,19 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { SearchBar, FilterDropdown } from '@/components/ui/SearchAndFilter';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { AdminCollegeImage } from '@/components/ui/AdminCollegeImage';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 import { formatCurrencyINR, formatDateShort } from '@shared/utils';
-import { COLLEGE_TYPES, PUBLICATION_STATUSES, DELHI_NCR_CITIES } from '@shared/constants';
+import {
+  COLLEGE_CATEGORIES,
+  COLLEGE_TYPES,
+  DELHI_NCR_CITIES,
+  INDIAN_STATES,
+  PUBLICATION_STATUSES,
+} from '@shared/constants';
 
 interface CollegeRow {
   id: string;
@@ -33,27 +41,61 @@ interface CollegeRow {
   logo_url: string | null;
   cover_image_url: string | null;
   college_type: string;
+  category: string | null;
   established_year: number | null;
   is_featured: boolean;
   featured_rank: number | null;
   status: string;
   updated_at: string;
   college_locations: Array<{ city: string; state: string }> | { city: string; state: string } | null;
-  college_courses: Array<{ id: string }>;
+  college_courses: Array<{
+    id: string;
+    degree?: string | null;
+    courses?: { name?: string; slug?: string; degree?: string } | Array<{ name?: string; slug?: string; degree?: string }> | null;
+  }>;
   starting_annual_fee: number | null;
   average_rating: number | null;
   review_count: number;
 }
 
-const COMMON_STATES = [
-  'Delhi',
-  'Haryana',
-  'Uttar Pradesh',
-  'Rajasthan',
-  'Maharashtra',
-  'Karnataka',
-  'Tamil Nadu',
-];
+const ADMIN_CITIES = [
+  ...DELHI_NCR_CITIES,
+  'Lucknow',
+  'Kanpur',
+  'Varanasi',
+  'Prayagraj',
+  'Meerut',
+  'Agra',
+  'Mumbai',
+  'Pune',
+  'Ahmedabad',
+  'Anand',
+  'Bengaluru',
+  'Manipal',
+  'Chennai',
+  'Tiruchirappalli',
+  'Hyderabad',
+  'Visakhapatnam',
+  'Kolkata',
+  'Indore',
+  'Kozhikode',
+  'Bhubaneswar',
+  'Udaipur',
+  'Jaipur',
+  'Amritsar',
+  'Kashipur',
+  'Bodh Gaya',
+  'Sirmaur',
+  'Jamshedpur',
+] as const;
+
+const MANAGEMENT_PROGRAM_FILTERS = [
+  { label: 'MBA Colleges', value: 'mba-pgdm' },
+  { label: 'BBA Colleges', value: 'bba' },
+  { label: 'Executive MBA Colleges', value: 'executive-mba' },
+] as const;
+
+const COMMON_STATES = INDIAN_STATES;
 
 export default function CollegesListPage() {
   const { toast } = useToast();
@@ -65,9 +107,12 @@ export default function CollegesListPage() {
   const [city, setCity] = useState('');
   const [stateFilter, setStateFilter] = useState('');
   const [collegeType, setCollegeType] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
+  const [courseFilter, setCourseFilter] = useState('');
   const [status, setStatus] = useState('');
   const [featured, setFeatured] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [sortBy, setSortBy] = useState('updated_at');
@@ -75,6 +120,16 @@ export default function CollegesListPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [deleteTarget, setDeleteTarget] = useState<CollegeRow | null>(null);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location.search);
+    const initialStatus = sp.get('status');
+    const initialCategory = sp.get('category');
+    if (initialStatus) setStatus(initialStatus);
+    if (initialCategory) setCategoryFilter(initialCategory);
+  }, []);
 
   const fetchColleges = useCallback(async () => {
     setLoading(true);
@@ -82,7 +137,7 @@ export default function CollegesListPage() {
     try {
       const params = new URLSearchParams({
         page: String(page),
-        limit: '15',
+        limit: String(limit),
         sortBy,
         sortDir,
       });
@@ -90,6 +145,8 @@ export default function CollegesListPage() {
       if (city) params.set('city', city);
       if (stateFilter) params.set('state', stateFilter);
       if (collegeType) params.set('collegeType', collegeType);
+      if (categoryFilter) params.set('category', categoryFilter);
+      if (courseFilter) params.set('courseSlug', courseFilter);
       if (status) params.set('status', status);
       if (featured) params.set('featured', featured);
 
@@ -106,11 +163,23 @@ export default function CollegesListPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, sortBy, sortDir, search, city, stateFilter, collegeType, status, featured]);
+  }, [page, limit, sortBy, sortDir, search, city, stateFilter, collegeType, categoryFilter, courseFilter, status, featured]);
 
   useEffect(() => {
     fetchColleges();
   }, [fetchColleges]);
+
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'colleges',
+    onAfterMutation: fetchColleges,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
 
   const handleSort = (key: string) => {
     if (sortBy === key) {
@@ -155,19 +224,43 @@ export default function CollegesListPage() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/colleges/${id}`, { method: 'DELETE' });
-    const json = await res.json();
-    if (res.ok && json.success) {
-      toast({ title: 'College deleted', variant: 'success' });
+  const handleDelete = async (row: CollegeRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/colleges/${row.id}`,
+      successTitle: 'College deleted successfully.',
+      undoDescription: `"${row.name}" was removed from active listings.`,
+    });
+    if (ok) {
       setDeleteTarget(null);
-      fetchColleges();
-    } else {
-      toast({ title: json.error || 'Delete failed', variant: 'error' });
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
   const handleBulkAction = async (action: 'publish' | 'unpublish' | 'delete') => {
+    if (action === 'delete') {
+      const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+      const deletedOnPage = rows.filter((r) => selectedIds.includes(r.id) && !pendingIds.has(r.id)).length;
+      const ok = await executeDelete({
+        ids: [...selectedIds],
+        endpoint: '/api/colleges/bulk',
+        method: 'POST',
+        body: { action: 'delete', ids: selectedIds },
+        successTitle: `${selectedIds.length} college(s) deleted successfully.`,
+        undoDescription: 'You can undo this deletion within 10 seconds.',
+      });
+      if (ok) {
+        setSelectedIds([]);
+        setBulkDeleteOpen(false);
+        if (deletedOnPage >= visibleBefore && page > 1) {
+          setPage((p) => Math.max(1, p - 1));
+        }
+      }
+      return;
+    }
     const res = await fetch('/api/colleges/bulk', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -217,18 +310,13 @@ export default function CollegesListPage() {
       sortable: true,
       render: (r) => (
         <div className="flex items-center gap-3 min-w-[220px]">
-          {r.logo_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={r.logo_url}
-              alt={r.name}
-              className="h-9 w-9 rounded-lg object-cover border border-brand-border bg-white shrink-0"
-            />
-          ) : (
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-light-blue text-brand-blue shrink-0">
-              <Building2 className="h-4 w-4" />
-            </div>
-          )}
+          <AdminCollegeImage
+            src={r.logo_url}
+            alt={`${r.name} logo`}
+            collegeName={r.name}
+            variant="logo"
+            className="h-9 w-9 rounded-lg"
+          />
           <div className="min-w-0">
             <Link
               href={`/admin/colleges/${r.id}/edit`}
@@ -236,8 +324,13 @@ export default function CollegesListPage() {
             >
               {r.name}
             </Link>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <p className="text-xs text-brand-secondary">{r.code || r.slug}</p>
+              {r.category && (
+                <span className="rounded-full bg-brand-light-blue px-2 py-0.5 text-[10px] font-semibold text-brand-blue">
+                  {r.category}
+                </span>
+              )}
               {r.is_featured && (
                 <span className="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
                   Featured{r.featured_rank != null ? ` #${r.featured_rank}` : ''}
@@ -288,11 +381,25 @@ export default function CollegesListPage() {
     {
       key: 'courses',
       header: 'Courses',
-      render: (r) => (
-        <span className="rounded-full bg-brand-bg px-2.5 py-0.5 text-xs font-semibold text-brand-navy">
-          {r.college_courses?.length ?? 0}
-        </span>
-      ),
+      render: (r) => {
+        const list = r.college_courses ?? [];
+        const labels = [...new Set(list.map((cc) => {
+          const cObj = Array.isArray(cc.courses) ? cc.courses[0] : cc.courses;
+          return cObj?.degree || cObj?.name || cc.degree || '';
+        }).filter(Boolean))];
+        return (
+          <div className="flex flex-wrap items-center gap-1 max-w-[180px]">
+            <span className="rounded-full bg-brand-bg px-2 py-0.5 text-xs font-semibold text-brand-navy">
+              {list.length}
+            </span>
+            {labels.slice(0, 2).map((lbl) => (
+              <span key={lbl} className="rounded bg-brand-light-blue/70 px-1.5 py-0.5 text-[10px] font-medium text-brand-blue truncate max-w-[90px]">
+                {lbl}
+              </span>
+            ))}
+          </div>
+        );
+      },
     },
     {
       key: 'starting_annual_fee',
@@ -432,7 +539,25 @@ export default function CollegesListPage() {
             setCity(v);
             setPage(1);
           }}
-          options={DELHI_NCR_CITIES.map((c) => ({ label: c, value: c }))}
+          options={ADMIN_CITIES.map((c) => ({ label: c, value: c }))}
+        />
+        <FilterDropdown
+          label="Category"
+          value={categoryFilter}
+          onChange={(v) => {
+            setCategoryFilter(v);
+            setPage(1);
+          }}
+          options={COLLEGE_CATEGORIES.map((cat) => ({ label: cat, value: cat }))}
+        />
+        <FilterDropdown
+          label="Program"
+          value={courseFilter}
+          onChange={(v) => {
+            setCourseFilter(v);
+            setPage(1);
+          }}
+          options={MANAGEMENT_PROGRAM_FILTERS.map((p) => ({ label: p.label, value: p.value }))}
         />
         <FilterDropdown
           label="State"
@@ -512,11 +637,16 @@ export default function CollegesListPage() {
       ) : (
         <DataTable
           columns={columns}
-          data={rows}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
           loading={loading}
           page={page}
           totalPages={totalPages}
           total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
           onPageChange={setPage}
           sortBy={sortBy}
           onSort={handleSort}
@@ -533,7 +663,8 @@ export default function CollegesListPage() {
         title="Delete College"
         description={`Are you sure you want to delete "${deleteTarget?.name}"?`}
         confirmLabel="Delete"
-        onConfirm={() => deleteTarget && handleDelete(deleteTarget.id)}
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
 
@@ -542,6 +673,7 @@ export default function CollegesListPage() {
         title="Bulk Delete Colleges"
         description={`Delete ${selectedIds.length} selected college(s)?`}
         confirmLabel="Delete All"
+        loading={deleting}
         onConfirm={() => handleBulkAction('delete')}
         onCancel={() => setBulkDeleteOpen(false)}
       />

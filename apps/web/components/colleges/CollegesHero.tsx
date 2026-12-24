@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { CollegeFilterOptions, CollegeFilterParams } from '@/lib/colleges/types';
@@ -18,12 +18,29 @@ export function CollegesHero({
   initialParams,
   filterOptions,
   totalCount,
+  basePath = '/colleges',
+  panIndiaDefault = false,
+  customGreenHeading,
+  customBlackHeading,
+  customDescription,
+  customBadgeLabel,
+  lockedStream,
+  lockedCourse,
 }: {
   initialParams: CollegeFilterParams;
   filterOptions: CollegeFilterOptions;
   totalCount: number;
+  basePath?: string;
+  panIndiaDefault?: boolean;
+  customGreenHeading?: string;
+  customBlackHeading?: string;
+  customDescription?: string;
+  customBadgeLabel?: string;
+  lockedStream?: string;
+  lockedCourse?: string;
 }) {
   const router = useRouter();
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [isPending, startTransition] = useTransition();
   const [q, setQ] = useState(initialParams.q ?? '');
   const [state, setState] = useState(
@@ -32,6 +49,7 @@ export function CollegesHero({
   );
   const [city, setCity] = useState(initialParams.city ?? '');
   const [stream, setStream] = useState(initialParams.stream ?? '');
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
     setQ(initialParams.q ?? '');
@@ -61,16 +79,20 @@ export function CollegesHero({
 
   const activeRegionLabel =
     initialParams.state ||
-    (initialParams.region === DELHI_NCR_REGION ? 'Delhi NCR' : ALLOWED_STATE);
+    (initialParams.region === DELHI_NCR_REGION
+      ? 'Delhi NCR'
+      : panIndiaDefault
+        ? 'India'
+        : ALLOWED_STATE);
   const locationLabel = initialParams.city
     ? `${initialParams.city}, ${activeRegionLabel}`
     : activeRegionLabel;
   const activeStream = initialParams.stream?.trim() || '';
 
-  const greenHeading = activeStream
-    ? `Explore ${activeStream} Colleges`
-    : 'Explore Top Colleges';
-  const blackHeading = `in ${locationLabel}`;
+  const greenHeading =
+    customGreenHeading ??
+    (activeStream ? `Explore ${activeStream} Colleges` : 'Explore Top Colleges');
+  const blackHeading = customBlackHeading ?? `in ${locationLabel}`;
 
   const matchingCourseCount = activeStream
     ? filterOptions.courses.filter(
@@ -78,26 +100,46 @@ export function CollegesHero({
       ).length
     : filterOptions.courses.length;
 
-  const heroDescription = activeStream
-    ? `Discover verified ${activeStream.toLowerCase()} colleges in ${locationLabel}, explore available degree programs, compare tuition fees and admission criteria, and visit official college profiles.`
-    : `Discover verified colleges across ${locationLabel}. Compare degree programs, fees, admissions, and campus profiles in one structured directory.`;
+  const heroDescription =
+    customDescription ??
+    (activeStream
+      ? `Discover verified ${activeStream.toLowerCase()} colleges in ${locationLabel}, explore available degree programs, compare tuition fees and admission criteria, and visit official college profiles.`
+      : `Discover verified colleges across ${locationLabel}. Compare degree programs, fees, admissions, and campus profiles in one structured directory.`);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isPending) return;
+
+    const trimmedQ = q.trim();
+    if (!trimmedQ && !state && !city && !stream) {
+      setValidationError(
+        'Please enter a college name or select a location or stream.'
+      );
+      searchInputRef.current?.focus();
+      return;
+    }
+
+    if (trimmedQ.length === 1) {
+      setValidationError('Please enter at least 2 characters to search.');
+      searchInputRef.current?.focus();
+      return;
+    }
+
+    setValidationError(null);
     const isNcrSelected = state === DELHI_NCR_REGION;
     const nextUrl = buildCollegesUrl(
       {
         ...initialParams,
         region: isNcrSelected ? DELHI_NCR_REGION : undefined,
-        q: q.trim() || undefined,
+        q: trimmedQ || undefined,
         state: !isNcrSelected && state ? state : undefined,
         city: city || undefined,
-        stream: stream || undefined,
+        stream: lockedStream ? undefined : stream || undefined,
+        course: lockedCourse ? undefined : initialParams.course,
         page: 1,
       },
-      '/colleges',
-      { forceListing: true }
+      basePath,
+      { forceListing: basePath === '/colleges' }
     );
     startTransition(() => {
       router.push(nextUrl);
@@ -112,12 +154,12 @@ export function CollegesHero({
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
           {/* Left Hero Copy & CTAs */}
-          <div className="min-w-0 text-center lg:col-span-8 lg:text-left">
-            <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+          <div className="min-w-0 text-center lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/45 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-mmt-green shadow-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
-                {locationLabel}
-                {activeStream ? ` • ${activeStream}` : ''}
+                {customBadgeLabel ??
+                  `${locationLabel}${activeStream ? ` • ${activeStream}` : ''}`}
               </span>
 
               <span className="inline-flex items-center rounded-full border border-mmt-green/20 bg-mmt-tint px-3 py-1 text-xs font-semibold text-mmt-green">
@@ -136,11 +178,11 @@ export function CollegesHero({
               className="mt-3.5 text-2xl sm:text-4xl lg:text-[2.55rem] lg:leading-[1.12]"
             />
 
-            <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
               {heroDescription}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
               <a
                 href="#best-colleges"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-5 py-2.5 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
@@ -164,9 +206,6 @@ export function CollegesHero({
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-mmt-green">
                   Directory Overview
-                </span>
-                <span className="rounded-full bg-mmt-neutral px-2.5 py-0.5 text-[11px] font-semibold text-mmt-black">
-                  Live Supabase Data
                 </span>
               </div>
 
@@ -205,9 +244,12 @@ export function CollegesHero({
         {/* Search & Quick Filter Bar */}
         <form
           onSubmit={handleSubmit}
+          noValidate
           role="search"
           aria-label={`Search ${activeStream ? `${activeStream} ` : ''}colleges in ${locationLabel}`}
-          className="mt-6 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4"
+          className={`mt-6 rounded-2xl border bg-white p-3 shadow-sm sm:p-4 ${
+            validationError ? 'border-red-300 ring-2 ring-red-100' : 'border-slate-200'
+          }`}
         >
           <div className="grid gap-3 md:grid-cols-12">
             <div className="md:col-span-5">
@@ -215,12 +257,22 @@ export function CollegesHero({
                 Search colleges
               </label>
               <input
+                ref={searchInputRef}
                 id="hero-college-search"
                 type="search"
                 value={q}
-                onChange={(e) => setQ(e.target.value)}
+                aria-invalid={Boolean(validationError && q.trim().length < 2)}
+                aria-describedby={validationError ? 'hero-search-error' : undefined}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                  if (validationError) setValidationError(null);
+                }}
                 placeholder="Search college name, specialization, or city..."
-                className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-4 py-2.5 text-sm text-mmt-black placeholder:text-slate-400 focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
+                className={`min-h-[44px] w-full rounded-xl border bg-mmt-neutral/60 px-4 py-2.5 text-sm text-mmt-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${
+                  validationError && q.trim().length < 2
+                    ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                    : 'border-slate-200 focus:border-mmt-green focus:ring-mmt-green/15'
+                }`}
               />
             </div>
 
@@ -234,6 +286,7 @@ export function CollegesHero({
                 onChange={(e) => {
                   setState(e.target.value);
                   setCity('');
+                  if (validationError) setValidationError(null);
                 }}
                 className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
               >
@@ -254,7 +307,10 @@ export function CollegesHero({
               <select
                 id="hero-city-select"
                 value={city}
-                onChange={(e) => setCity(e.target.value)}
+                onChange={(e) => {
+                  setCity(e.target.value);
+                  if (validationError) setValidationError(null);
+                }}
                 className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
               >
                 <option value="">All Cities</option>
@@ -274,7 +330,10 @@ export function CollegesHero({
                 <select
                   id="hero-stream-select"
                   value={stream}
-                  onChange={(e) => setStream(e.target.value)}
+                  onChange={(e) => {
+                    setStream(e.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
                   className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-mmt-neutral/60 px-3 py-2.5 text-sm font-medium text-mmt-black focus:border-mmt-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-mmt-green/15"
                 >
                   <option value="">All Streams</option>
@@ -296,7 +355,7 @@ export function CollegesHero({
                 type="submit"
                 isLoading={isPending}
                 loadingText="..."
-                rounded="xl"
+                rounded="full"
                 size="md"
                 fullWidth
               >
@@ -304,6 +363,16 @@ export function CollegesHero({
               </LoadingButton>
             </div>
           </div>
+
+          {validationError && (
+            <p
+              id="hero-search-error"
+              role="alert"
+              className="mt-2.5 text-left text-xs font-semibold text-red-600"
+            >
+              {validationError}
+            </p>
+          )}
         </form>
       </div>
     </section>

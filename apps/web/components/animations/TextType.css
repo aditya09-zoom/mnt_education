@@ -4,6 +4,28 @@
   word-break: normal;
 }
 
+.text-type--reserved {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: baseline;
+  justify-items: center;
+  max-width: 100%;
+}
+
+.text-type__placeholder {
+  grid-column: 1 / 1;
+  grid-row: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.text-type__live {
+  grid-column: 1 / 1;
+  grid-row: 1 / 1;
+  width: 100%;
+}
+
 .text-type__content {
   display: inline;
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -16,10 +38,15 @@
 .text-type__cursor {
   display: inline-block;
   margin-left: 0.14em;
-  vertical-align: -0.1em;
+  vertical-align: -0.05em;
   opacity: 1;
   user-select: none;
   pointer-events: none;
+}
+
+.text-type__cursor--glide {
+  transition: transform 0.09s ease-out, color 0.15s ease;
+  will-change: opacity, transform;
 }
 
 .text-type__cursor--bar {

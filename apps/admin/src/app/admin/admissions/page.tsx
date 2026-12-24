@@ -3,11 +3,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Plus, Trash2, X } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { SearchBar, FilterDropdown } from '@/components/ui/SearchAndFilter';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { FormField } from '@/components/ui/FormSection';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 import { formatDateShort } from '@shared/utils';
 
 interface AdmissionRow {
@@ -31,8 +34,17 @@ export default function AdmissionsPage() {
   const [colleges, setColleges] = useState<Array<{ id: string; name: string }>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const [status, setStatus] = useState('');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+  const [deleteTarget, setDeleteTarget] = useState<AdmissionRow | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [form, setForm] = useState({
     college_id: '',
     academic_year: '2026-27',
@@ -48,8 +60,11 @@ export default function AdmissionsPage() {
     setLoading(true);
     setError(null);
     try {
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+      if (search) params.set('search', search);
+      if (status) params.set('status', status);
       const [admRes, colRes] = await Promise.all([
-        fetch('/api/admissions'),
+        fetch(`/api/admissions?${params.toString()}`),
         fetch('/api/colleges?limit=100'),
       ]);
       const admJson = await admRes.json();
@@ -57,19 +72,34 @@ export default function AdmissionsPage() {
       if (!admRes.ok || !admJson.success) throw new Error(admJson.error || 'Failed to load admissions');
       setRows(admJson.data);
       setColleges(colJson.data || []);
+      setTotal(admJson.meta?.total ?? admJson.data.length);
+      setTotalPages(admJson.meta?.totalPages ?? 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load admissions');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [page, limit, search, status]);
 
   useEffect(() => {
     fetchData();
   }, [fetchData]);
 
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'admissions',
+    onAfterMutation: fetchData,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     setSaving(true);
     try {
       const res = await fetch('/api/admissions', {
@@ -83,17 +113,27 @@ export default function AdmissionsPage() {
       setModalOpen(false);
       fetchData();
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Error', variant: 'error' });
+      const msg = err instanceof Error ? err.message : 'Error';
+      setFormError(msg);
+      toast({ title: msg, variant: 'error' });
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/admissions/${id}`, { method: 'DELETE' });
-    if (res.ok) {
-      toast({ title: 'Admission entry deleted', variant: 'success' });
-      fetchData();
+  const handleDelete = async (row: AdmissionRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/admissions/${row.id}`,
+      successTitle: 'Admission entry deleted successfully.',
+      undoDescription: `"${row.notification_title || row.colleges?.name || 'Admission cycle'}" was removed.`,
+    });
+    if (ok) {
+      setDeleteTarget(null);
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
@@ -122,7 +162,7 @@ export default function AdmissionsPage() {
       render: (r) => (
         <button
           type="button"
-          onClick={() => handleDelete(r.id)}
+          onClick={() => setDeleteTarget(r)}
           className="rounded p-1.5 text-brand-secondary hover:bg-red-50 hover:text-brand-danger"
           title="Delete"
         >
@@ -141,7 +181,10 @@ export default function AdmissionsPage() {
         actions={
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={() => {
+              setFormError(null);
+              setModalOpen(true);
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
           >
             <Plus className="h-4 w-4" /> Add Admission Cycle
@@ -149,10 +192,47 @@ export default function AdmissionsPage() {
         }
       />
 
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-border bg-white p-4 shadow-card">
+        <SearchBar
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="Search notifications or academic year..."
+        />
+        <FilterDropdown
+          label="Status"
+          value={status}
+          onChange={(v) => {
+            setStatus(v);
+            setPage(1);
+          }}
+          options={[
+            { label: 'Published', value: 'PUBLISHED' },
+            { label: 'Draft', value: 'DRAFT' },
+          ]}
+        />
+      </div>
+
       {error ? (
         <ErrorState message={error} onRetry={fetchData} />
       ) : (
-        <DataTable columns={columns} data={rows} loading={loading} emptyTitle="No admission cycles yet" />
+        <DataTable
+          columns={columns}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
+          loading={loading}
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
+          onPageChange={setPage}
+          emptyTitle="No admission cycles yet"
+        />
       )}
 
       {modalOpen && (
@@ -165,6 +245,11 @@ export default function AdmissionsPage() {
               </button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
+              {formError && (
+                <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                  {formError}
+                </div>
+              )}
               <FormField label="College" required>
                 <select required value={form.college_id} onChange={(e) => setForm({ ...form, college_id: e.target.value })} className={inputClass}>
                   <option value="">Select college...</option>
@@ -211,6 +296,15 @@ export default function AdmissionsPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete Admission Cycle"
+        description={`Delete "${deleteTarget?.notification_title || deleteTarget?.colleges?.name || 'this admission cycle'}"?`}
+        confirmLabel="Delete"
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   const folder = searchParams.get('folder') || '';
   const mimeType = searchParams.get('mimeType') || '';
   const page = Math.max(1, Number(searchParams.get('page') || 1));
-  const limit = Math.min(50, Math.max(1, Number(searchParams.get('limit') || 24)));
+  const limit = Math.min(100, Math.max(1, Number(searchParams.get('limit') || 20)));
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 

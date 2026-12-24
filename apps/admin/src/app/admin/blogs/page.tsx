@@ -12,6 +12,7 @@ import { FormField } from '@/components/ui/FormSection';
 import { RichTextEditor } from '@/components/ui/RichTextEditor';
 import { ImageUploader } from '@/components/ui/ImageUploader';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 import { formatDateShort, slugify } from '@shared/utils';
 import { PUBLICATION_STATUSES } from '@shared/constants';
 
@@ -45,11 +46,17 @@ export default function BlogsPage() {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<BlogRow | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<BlogRow | null>(null);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [form, setForm] = useState({
     title: '',
@@ -69,7 +76,10 @@ export default function BlogsPage() {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams();
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+      });
       if (search) params.set('search', search);
       if (status) params.set('status', status);
       const res = await fetch(`/api/blogs?${params.toString()}`);
@@ -77,18 +87,33 @@ export default function BlogsPage() {
       if (!res.ok || !json.success) throw new Error(json.error || 'Failed to load blogs');
       setRows(json.data);
       setCategories(json.categories || []);
+      setTotal(json.meta?.total ?? json.data.length);
+      setTotalPages(json.meta?.totalPages ?? 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load blogs');
     } finally {
       setLoading(false);
     }
-  }, [search, status]);
+  }, [page, limit, search, status]);
 
   useEffect(() => {
     fetchBlogs();
   }, [fetchBlogs]);
 
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'blogs',
+    onAfterMutation: fetchBlogs,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
+
   const openCreate = () => {
+    setFormError(null);
     setEditing(null);
     setForm({
       title: '',
@@ -107,6 +132,7 @@ export default function BlogsPage() {
   };
 
   const openEdit = (row: BlogRow) => {
+    setFormError(null);
     setEditing(row);
     setForm({
       title: row.title,
@@ -125,6 +151,7 @@ export default function BlogsPage() {
   };
 
   const handleSave = async (targetStatus: string) => {
+    setFormError(null);
     setSaving(true);
     try {
       const payload = {
@@ -144,18 +171,27 @@ export default function BlogsPage() {
       setModalOpen(false);
       fetchBlogs();
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Error', variant: 'error' });
+      const msg = err instanceof Error ? err.message : 'Error';
+      setFormError(msg);
+      toast({ title: msg, variant: 'error' });
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/blogs/${id}`, { method: 'DELETE' });
-    if (res.ok) {
-      toast({ title: 'Blog deleted', variant: 'success' });
+  const handleDelete = async (row: BlogRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/blogs/${row.id}`,
+      successTitle: 'Blog deleted successfully.',
+      undoDescription: `"${row.title}" was moved out of active blogs.`,
+    });
+    if (ok) {
       setDeleteTarget(null);
-      fetchBlogs();
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
@@ -213,11 +249,21 @@ export default function BlogsPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-border bg-white p-4 shadow-card">
-        <SearchBar value={search} onChange={setSearch} placeholder="Search blog titles..." />
+        <SearchBar
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="Search blog titles..."
+        />
         <FilterDropdown
           label="Status"
           value={status}
-          onChange={setStatus}
+          onChange={(v) => {
+            setStatus(v);
+            setPage(1);
+          }}
           options={PUBLICATION_STATUSES.map((s) => ({ label: s, value: s }))}
         />
       </div>
@@ -225,7 +271,21 @@ export default function BlogsPage() {
       {error ? (
         <ErrorState message={error} onRetry={fetchBlogs} />
       ) : (
-        <DataTable columns={columns} data={rows} loading={loading} emptyTitle="No blogs created yet" />
+        <DataTable
+          columns={columns}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
+          loading={loading}
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
+          onPageChange={setPage}
+          emptyTitle="No blogs created yet"
+        />
       )}
 
       {modalOpen && (
@@ -238,6 +298,11 @@ export default function BlogsPage() {
               </button>
             </div>
             <div className="space-y-4">
+              {formError && (
+                <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                  {formError}
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField label="Blog Title" required>
                   <input
@@ -313,7 +378,8 @@ export default function BlogsPage() {
         title="Delete Blog"
         description={`Delete "${deleteTarget?.title}"?`}
         confirmLabel="Delete"
-        onConfirm={() => deleteTarget && handleDelete(deleteTarget.id)}
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
     </div>

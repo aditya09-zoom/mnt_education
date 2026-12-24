@@ -10,6 +10,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { FormField } from '@/components/ui/FormSection';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 import { formatDateShort } from '@shared/utils';
 import { REVIEW_STATUSES } from '@shared/constants';
 
@@ -40,8 +41,10 @@ export default function CollegeReviewsPage() {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
 
   const [moderating, setModerating] = useState<ReviewRow | null>(null);
   const [modStatus, setModStatus] = useState<'PENDING' | 'APPROVED' | 'REJECTED'>('APPROVED');
@@ -55,7 +58,7 @@ export default function CollegeReviewsPage() {
     try {
       const params = new URLSearchParams({
         page: String(page),
-        limit: '20',
+        limit: String(limit),
       });
       if (search) params.set('search', search);
       if (status) params.set('status', status);
@@ -73,11 +76,23 @@ export default function CollegeReviewsPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, status]);
+  }, [page, limit, search, status]);
 
   useEffect(() => {
     fetchReviews();
   }, [fetchReviews]);
+
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'reviews',
+    onAfterMutation: fetchReviews,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
 
   const handleQuickModerate = async (
     row: ReviewRow,
@@ -125,15 +140,19 @@ export default function CollegeReviewsPage() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/reviews/${id}`, { method: 'DELETE' });
-    const json = await res.json();
-    if (res.ok && json.success) {
-      toast({ title: 'Review deleted', variant: 'success' });
+  const handleDelete = async (row: ReviewRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/reviews/${row.id}`,
+      successTitle: 'Review deleted successfully.',
+      undoDescription: `"${row.review_title}" was removed.`,
+    });
+    if (ok) {
       setDeleteTarget(null);
-      fetchReviews();
-    } else {
-      toast({ title: json.error || 'Delete failed', variant: 'error' });
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
@@ -275,11 +294,16 @@ export default function CollegeReviewsPage() {
       ) : (
         <DataTable
           columns={columns}
-          data={rows}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
           loading={loading}
           page={page}
           totalPages={totalPages}
           total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
           onPageChange={setPage}
           emptyTitle="No student reviews yet"
           emptyDescription="Submitted student college reviews will appear here for moderation."
@@ -361,7 +385,8 @@ export default function CollegeReviewsPage() {
         title="Delete Review"
         description={`Are you sure you want to delete "${deleteTarget?.review_title}"?`}
         confirmLabel="Delete"
-        onConfirm={() => deleteTarget && handleDelete(deleteTarget.id)}
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
     </div>

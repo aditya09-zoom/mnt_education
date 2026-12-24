@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { formatCollegeType, formatFeeAmount, formatPackageINR } from '@/lib/colleges/format';
+import { LoadingLinkButton } from '@/components/LoadingButton';
 import { CompareToggleButton, WishlistButton } from './CollegeCardActions';
+import { CollegeImage } from './CollegeImage';
 
 export function CollegeCard({ college }: { college: CollegeListItem }) {
   const locationText = college.location
@@ -18,45 +20,51 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
 
   const visibleCourses = college.courses.slice(0, 3);
   const remainingCourses = Math.max(0, college.courses.length - visibleCourses.length);
+  const isMedical =
+    (college.category ?? '').toLowerCase().includes('medical') ||
+    college.courses.some((c) => c.stream.toLowerCase() === 'medical');
+  const mbbsCourse = college.courses.find(
+    (c) =>
+      c.degree.toUpperCase().includes('MBBS') ||
+      c.name.toUpperCase().includes('MBBS')
+  );
+  const mbbsSeats = mbbsCourse?.total_seats ?? null;
+  const neetLabel =
+    mbbsCourse?.entrance_exam ||
+    college.courses.map((c) => c.entrance_exam).find(Boolean) ||
+    null;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-mmt-green/35 hover:shadow-md">
-      {/* Optional Cover Banner */}
-      {college.cover_image_url && (
-        <div className="relative h-44 w-full overflow-hidden bg-mmt-neutral">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={college.cover_image_url}
-            alt={`Campus building of ${college.name}${college.location?.city ? `, ${college.location.city}` : ''}.`}
-            loading="lazy"
-            className="h-full w-full object-cover object-center transition duration-300 group-hover:scale-[1.02]"
-          />
-          {college.is_featured && (
-            <span className="absolute left-3 top-3 rounded-full border border-mmt-gold/60 bg-mmt-green/95 px-2.5 py-0.5 text-[11px] font-semibold text-mmt-gold-soft backdrop-blur-sm">
-              Featured
-            </span>
-          )}
-        </div>
-      )}
+      {/* Campus Photograph Banner (uniform aspect & fallback placeholder) */}
+      <div className="relative h-44 w-full overflow-hidden border-b border-slate-100 bg-mmt-neutral">
+        <CollegeImage
+          src={college.cover_image_url}
+          alt={`Campus building of ${college.name}${college.location?.city ? `, ${college.location.city}` : ''}.`}
+          collegeName={college.name}
+          variant="campus"
+          fallbackLogoSrc={college.logo_url}
+          className="h-full w-full"
+          imgClassName="transition duration-300 group-hover:scale-[1.02]"
+        />
+        {college.is_featured && (
+          <span className="absolute left-3 top-3 rounded-full border border-mmt-gold/60 bg-mmt-green/95 px-2.5 py-0.5 text-[11px] font-semibold text-mmt-gold-soft backdrop-blur-sm">
+            Featured
+          </span>
+        )}
+      </div>
 
       <div className="flex flex-1 flex-col p-5">
-        {/* Top Row: Logo + Title + Rating */}
+        {/* Top Row: Official College Logo + Title + Rating */}
         <div className="flex items-start gap-3.5">
-          {college.logo_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={college.logo_url}
-              alt={`${college.name} logo`}
-              width={56}
-              height={56}
-              loading="lazy"
-              className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"
-            />
-          ) : (
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-slate-200 bg-mmt-tint text-xs font-extrabold text-mmt-green">
-              {college.name.slice(0, 2).toUpperCase()}
-            </div>
-          )}
+          <CollegeImage
+            src={college.logo_url}
+            alt={`${college.name} logo`}
+            collegeName={college.name}
+            variant="logo"
+            className="h-14 w-14 rounded-xl text-xs shadow-xs"
+            imgClassName="p-1.5"
+          />
 
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
@@ -106,14 +114,14 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
 
         {/* Metadata Badges */}
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {!college.cover_image_url && college.is_featured && (
-            <span className="rounded-md border border-mmt-gold/50 bg-mmt-green px-2 py-0.5 text-[11px] font-semibold text-mmt-gold-soft">
-              Featured
-            </span>
-          )}
           <span className="rounded-md bg-mmt-tint px-2.5 py-0.5 text-xs font-semibold text-mmt-green">
             {formatCollegeType(college.college_type)}
           </span>
+          {isMedical && (
+            <span className="rounded-md border border-mmt-green/25 bg-white px-2 py-0.5 text-xs font-semibold text-mmt-green">
+              Medical
+            </span>
+          )}
           {college.accreditation && (
             <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-mmt-neutral px-2 py-0.5 text-xs font-medium text-mmt-black">
               <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
@@ -153,10 +161,12 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
         )}
 
         {/* Key Metrics Row */}
-        {(startingFeeText || avgPkgText) && (
+        {(startingFeeText || avgPkgText || (isMedical && (mbbsSeats != null || neetLabel))) && (
           <dl
             className={`mt-4 grid gap-3 rounded-xl border border-slate-100 bg-mmt-neutral p-3 ${
-              startingFeeText && avgPkgText ? 'grid-cols-2' : 'grid-cols-1'
+              startingFeeText && (avgPkgText || (isMedical && (mbbsSeats != null || neetLabel)))
+                ? 'grid-cols-2'
+                : 'grid-cols-1'
             }`}
           >
             {startingFeeText && (
@@ -170,7 +180,7 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
                 </dd>
               </div>
             )}
-            {avgPkgText && (
+            {avgPkgText ? (
               <div>
                 <dt className="text-[11px] font-medium text-slate-500">
                   Avg. Package
@@ -180,53 +190,68 @@ export function CollegeCard({ college }: { college: CollegeListItem }) {
                 </dt>
                 <dd className="mt-0.5 text-sm font-bold text-mmt-black">{avgPkgText}</dd>
               </div>
+            ) : (
+              isMedical &&
+              (mbbsSeats != null || neetLabel) && (
+                <div>
+                  <dt className="text-[11px] font-medium text-slate-500">
+                    {mbbsSeats != null ? 'MBBS Annual Intake' : 'Entrance Exam'}
+                  </dt>
+                  <dd className="mt-0.5 text-sm font-bold text-mmt-black">
+                    {mbbsSeats != null ? `${mbbsSeats} Seats` : neetLabel}
+                  </dd>
+                </div>
+              )
             )}
           </dl>
         )}
 
         {/* Actions */}
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
-          <Link
+        <div className="mt-auto space-y-2.5 pt-4">
+          {/* Row 1: Full-width View College Details button */}
+          <LoadingLinkButton
             href={`/colleges/${college.slug}`}
-            className="inline-flex min-h-[44px] w-full flex-1 items-center justify-center gap-1.5 rounded-full border border-mmt-green bg-mmt-green px-5 py-2 text-sm font-semibold text-white transition hover:border-mmt-gold/70 hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green lg:min-h-[42px] lg:w-auto"
+            variant="primary"
+            size="md"
+            rounded="full"
+            fullWidth
+            loadingText="Opening..."
+            className="min-h-[44px] whitespace-nowrap px-5 py-2 text-sm"
           >
             <span>View College Details</span>
             <span className="text-mmt-gold-soft" aria-hidden="true">
               →
             </span>
-          </Link>
+          </LoadingLinkButton>
 
-          <span className="hidden lg:inline-flex">
+          {/* Row 2 (Desktop): Equal 2-column Compare + Apply buttons */}
+          <div className="hidden lg:grid lg:grid-cols-2 lg:gap-2.5">
             <CompareToggleButton
               collegeId={college.id}
               collegeName={college.name}
               variant="card"
+              className="h-[42px] min-h-[42px] w-full justify-center whitespace-nowrap px-3 !text-xs"
             />
-          </span>
 
-          {college.brochure_url && (
-            <a
-              href={college.brochure_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-mmt-green/35 bg-white px-3.5 py-2 text-xs font-semibold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-tint/50 lg:inline-flex"
-              aria-label={`Download brochure for ${college.name}`}
-            >
-              Brochure
-            </a>
-          )}
-
-          {college.application_url && (
-            <a
-              href={college.application_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden min-h-[42px] items-center justify-center gap-1 rounded-full border border-mmt-gold/50 bg-mmt-neutral px-3.5 py-2 text-xs font-semibold text-mmt-green transition hover:bg-mmt-green hover:text-white lg:inline-flex"
+            <LoadingLinkButton
+              href={
+                college.application_url ||
+                college.official_website ||
+                `/free-counselling?college=${encodeURIComponent(college.slug)}`
+              }
+              external={Boolean(college.application_url || college.official_website)}
+              variant="secondary"
+              size="sm"
+              rounded="full"
+              fullWidth
+              loadingText="Opening..."
               aria-label={`Apply to ${college.name}`}
+              className="h-[42px] min-h-[42px] w-full justify-center whitespace-nowrap border-mmt-gold/55 bg-mmt-neutral px-3 py-2 !text-xs font-semibold text-mmt-green hover:border-mmt-green hover:bg-mmt-green hover:text-white"
             >
-              Apply <span aria-hidden="true">↗</span>
-            </a>
-          )}
+              <span>Apply</span>
+              <span aria-hidden="true">↗</span>
+            </LoadingLinkButton>
+          </div>
         </div>
       </div>
     </article>

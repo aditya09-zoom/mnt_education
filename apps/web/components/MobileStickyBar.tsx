@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { LoadingLinkButton } from '@/components/LoadingButton';
 import { useStudentPortal } from '@/components/student/StudentPortalProvider';
 import {
   CompareIcon,
@@ -95,29 +96,20 @@ export function MobileStickyBar() {
             </button>
 
             {/* Center: Apply Now Button */}
-            {isExternalApply ? (
-              <a
-                href={applyHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-mmt-green bg-mmt-green px-3.5 py-2 text-center text-xs font-bold text-white shadow-sm transition active:scale-[0.98] hover:border-mmt-gold hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green sm:text-sm"
-              >
-                <span>Apply Now</span>
-                <span aria-hidden="true" className="text-mmt-gold-soft">
-                  ↗
-                </span>
-              </a>
-            ) : (
-              <Link
-                href={applyHref}
-                className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-mmt-green bg-mmt-green px-3.5 py-2 text-center text-xs font-bold text-white shadow-sm transition active:scale-[0.98] hover:border-mmt-gold hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green sm:text-sm"
-              >
-                <span>Apply Now</span>
-                <span aria-hidden="true" className="text-mmt-gold-soft">
-                  →
-                </span>
-              </Link>
-            )}
+            <LoadingLinkButton
+              href={applyHref}
+              external={isExternalApply}
+              variant="primary"
+              size="md"
+              rounded="full"
+              loadingText="Opening..."
+              className="min-h-[46px] px-3.5 py-2 text-center text-xs font-bold sm:text-sm"
+            >
+              <span>Apply Now</span>
+              <span aria-hidden="true" className="text-mmt-gold-soft">
+                {isExternalApply ? '↗' : '→'}
+              </span>
+            </LoadingLinkButton>
 
             {/* Right: Add to Compare Button */}
             <button
@@ -179,15 +171,19 @@ export function MobileStickyBar() {
           </Link>
 
           {/* Center: Apply Now */}
-          <Link
+          <LoadingLinkButton
             href="/free-counselling"
-            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-mmt-green bg-mmt-green px-3.5 py-2 text-center text-xs font-bold text-white shadow-sm transition active:scale-[0.98] hover:border-mmt-gold hover:bg-mmt-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green sm:text-sm"
+            variant="primary"
+            size="md"
+            rounded="full"
+            loadingText="Opening..."
+            className="min-h-[46px] px-3.5 py-2 text-center text-xs font-bold sm:text-sm"
           >
             <span>Apply Now</span>
             <span aria-hidden="true" className="text-mmt-gold-soft">
               →
             </span>
-          </Link>
+          </LoadingLinkButton>
 
           {/* Right: Compare */}
           <Link

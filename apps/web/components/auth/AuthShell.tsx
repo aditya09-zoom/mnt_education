@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Logo } from '@/components/Navbar';
+import { HeadingType } from '@/components/animations/SplitHeading';
 
 interface AuthShellProps {
   children: React.ReactNode;
@@ -60,15 +61,17 @@ export function AuthShell({
 
           {/* Subtle Desktop Education Info Column */}
           <aside className="hidden lg:col-span-5 lg:block">
-            <div className="rounded-3xl border border-mmt-green/15 bg-white p-7 shadow-sm">
+            <div className="rounded-3xl border border-mmt-green/15 bg-white p-7 text-center shadow-sm">
               <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/45 bg-mmt-neutral px-3 py-1 text-xs font-bold uppercase tracking-wider text-mmt-green">
                 <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
                 {badgeText}
               </span>
 
-              <h2 className="mt-4 text-2xl font-extrabold leading-snug text-mmt-green">
-                {asideHeading}
-              </h2>
+              <HeadingType
+                as="h2"
+                text={asideHeading}
+                className="mt-4 text-2xl font-extrabold leading-snug text-mmt-green"
+              />
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                 {asideSubtitle}
               </p>

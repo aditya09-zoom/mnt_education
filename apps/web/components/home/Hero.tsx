@@ -9,7 +9,7 @@ export default function Hero() {
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-white text-mmt-black">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
         {/* Left Content Column */}
-        <div className="text-center lg:col-span-7 lg:text-left">
+        <div className="text-center lg:col-span-7">
           <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-mmt-green">
             <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
             MMT Education • Discover • Compare • Choose
@@ -48,7 +48,7 @@ export default function Hero() {
             />
           </p>
 
-          <p className="mx-auto mt-3 max-w-xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
+          <p className="mx-auto mt-3 max-w-xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
             Explore verified colleges in Delhi NCR and Uttar Pradesh with MMT
             Education — compare courses, annual fees, entrance exams, and
             placements in one place.
@@ -56,7 +56,7 @@ export default function Hero() {
 
           <HeroSearchForm />
 
-          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-sm text-slate-600 lg:justify-start">
+          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-sm text-slate-600">
             <b className="text-mmt-black">Popular:</b>
             {[
               {

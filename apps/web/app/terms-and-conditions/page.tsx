@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/colleges/Breadcrumbs';
-import { SplitHeading } from '@/components/animations/SplitHeading';
+import { HeadingType, SplitHeading } from '@/components/animations/SplitHeading';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/seo/schema';
@@ -51,7 +51,7 @@ export default function TermsAndConditionsPage() {
 
       <main className="bg-white py-10 sm:py-14">
         <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <header className="border-b border-slate-200 pb-6 text-center sm:text-left">
+          <header className="border-b border-slate-200 pb-6 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-mmt-gold/40 bg-mmt-neutral px-3 py-1 text-xs font-semibold uppercase tracking-wider text-mmt-green">
               <span className="h-1.5 w-1.5 rounded-full bg-mmt-gold" aria-hidden="true" />
               Legal Agreement
@@ -78,9 +78,7 @@ export default function TermsAndConditionsPage() {
 
           <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700 sm:text-base">
             <section aria-labelledby="tc-1">
-              <h2 id="tc-1" className="text-lg font-bold text-mmt-green sm:text-xl">
-                1. Introduction and Acceptance of Terms
-              </h2>
+              <HeadingType as="h2" id="tc-1" text="1. Introduction and Acceptance of Terms" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern your access to
                 and use of the MMT Education website (also operating under the CampusGuide
@@ -99,9 +97,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-2">
-              <h2 id="tc-2" className="text-lg font-bold text-mmt-green sm:text-xl">
-                2. About MMT Education
-              </h2>
+              <HeadingType as="h2" id="tc-2" text="2. About MMT Education" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 MMT Education is an independent higher-education discovery, information,
                 and student counselling platform designed to help prospective students and
@@ -116,9 +112,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-3">
-              <h2 id="tc-3" className="text-lg font-bold text-mmt-green sm:text-xl">
-                3. Eligibility to Use the Website
-              </h2>
+              <HeadingType as="h2" id="tc-3" text="3. Eligibility to Use the Website" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Public browsing of college directories and educational articles is available
                 to general visitors. To register a student account or submit a Free
@@ -131,9 +125,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-4">
-              <h2 id="tc-4" className="text-lg font-bold text-mmt-green sm:text-xl">
-                4. User Registration and Account Responsibilities
-              </h2>
+              <HeadingType as="h2" id="tc-4" text="4. User Registration and Account Responsibilities" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Access to personalized services such as{' '}
                 <Link
@@ -164,9 +156,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-5">
-              <h2 id="tc-5" className="text-lg font-bold text-mmt-green sm:text-xl">
-                5. Accuracy of User-Provided Information
-              </h2>
+              <HeadingType as="h2" id="tc-5" text="5. Accuracy of User-Provided Information" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 When filling out registration, counselling, or grievance forms, you agree to
                 submit true, complete, and up-to-date details (including full name, active
@@ -177,9 +167,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-6">
-              <h2 id="tc-6" className="text-lg font-bold text-mmt-green sm:text-xl">
-                6. Educational Information and College Details
-              </h2>
+              <HeadingType as="h2" id="tc-6" text="6. Educational Information and College Details" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 MMT Education compiles institutional data—including course durations,
                 specializations, fee notes, accreditations, approvals, campus photos, and
@@ -191,9 +179,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-7">
-              <h2 id="tc-7" className="text-lg font-bold text-mmt-green sm:text-xl">
-                7. College Listings and Admission Information
-              </h2>
+              <HeadingType as="h2" id="tc-7" text="7. College Listings and Admission Information" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Listing of any university, college, or institute on MMT Education does not
                 constitute an endorsement, agency appointment, or affiliation unless
@@ -205,9 +191,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-8">
-              <h2 id="tc-8" className="text-lg font-bold text-mmt-green sm:text-xl">
-                8. Counselling and Enquiry Services
-              </h2>
+              <HeadingType as="h2" id="tc-8" text="8. Counselling and Enquiry Services" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 Free Counselling requests submitted on MMT Education are intended solely to
                 assist students in shortlisting institutions, reviewing eligibility criteria,
@@ -220,9 +204,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-9">
-              <h2 id="tc-9" className="text-lg font-bold text-mmt-green sm:text-xl">
-                9. No Guarantee of Admission, Placement or Scholarship
-              </h2>
+              <HeadingType as="h2" id="tc-9" text="9. No Guarantee of Admission, Placement or Scholarship" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 MMT Education provides informational guidance only and does not guarantee
                 admission to any university or college, allotment of a specific branch or
@@ -234,9 +216,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-10">
-              <h2 id="tc-10" className="text-lg font-bold text-mmt-green sm:text-xl">
-                10. Intellectual Property and Website Content Ownership
-              </h2>
+              <HeadingType as="h2" id="tc-10" text="10. Intellectual Property and Website Content Ownership" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 All original editorial text, blog articles, layout architecture, graphics,
                 MMT Education brand logos, and compilation structures on this website belong
@@ -248,9 +228,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-11">
-              <h2 id="tc-11" className="text-lg font-bold text-mmt-green sm:text-xl">
-                11. Permitted and Prohibited Website Usage
-              </h2>
+              <HeadingType as="h2" id="tc-11" text="11. Permitted and Prohibited Website Usage" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 You may view, search, and download publicly accessible pages for personal,
                 non-commercial academic research. You must not:
@@ -272,9 +250,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-12">
-              <h2 id="tc-12" className="text-lg font-bold text-mmt-green sm:text-xl">
-                12. Third-Party Websites and External Links
-              </h2>
+              <HeadingType as="h2" id="tc-12" text="12. Third-Party Websites and External Links" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 College profile pages and educational articles contain outbound links to
                 official university websites, application portals, and public brochure PDFs.
@@ -285,9 +261,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-13">
-              <h2 id="tc-13" className="text-lg font-bold text-mmt-green sm:text-xl">
-                13. Limitation of Liability
-              </h2>
+              <HeadingType as="h2" id="tc-13" text="13. Limitation of Liability" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 To the maximum extent permitted by applicable law, MMT Education and its
                 operators, employees, and advisors shall not be liable for any indirect,
@@ -299,9 +273,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-14">
-              <h2 id="tc-14" className="text-lg font-bold text-mmt-green sm:text-xl">
-                14. Disclaimer Regarding Educational Information
-              </h2>
+              <HeadingType as="h2" id="tc-14" text="14. Disclaimer Regarding Educational Information" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 The platform and all listings are provided on an &ldquo;as is&rdquo; and
                 &ldquo;as available&rdquo; basis. While reasonable efforts are made to
@@ -313,9 +285,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-15">
-              <h2 id="tc-15" className="text-lg font-bold text-mmt-green sm:text-xl">
-                15. Changes to Website Services and Terms
-              </h2>
+              <HeadingType as="h2" id="tc-15" text="15. Changes to Website Services and Terms" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 MMT Education reserves the right to modify, suspend, or update website
                 features or revise these Terms at any time. Updated Terms take effect upon
@@ -325,9 +295,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-16">
-              <h2 id="tc-16" className="text-lg font-bold text-mmt-green sm:text-xl">
-                16. Suspension or Termination of User Access
-              </h2>
+              <HeadingType as="h2" id="tc-16" text="16. Suspension or Termination of User Access" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 We reserve the right to suspend or terminate user accounts or block access if
                 an account violates these Terms, supplies fabricated identity details, or
@@ -336,9 +304,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-17">
-              <h2 id="tc-17" className="text-lg font-bold text-mmt-green sm:text-xl">
-                17. Governing Law and Jurisdiction in India
-              </h2>
+              <HeadingType as="h2" id="tc-17" text="17. Governing Law and Jurisdiction in India" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <p className="mt-2.5">
                 These Terms shall be governed by and construed in accordance with the laws of
                 India. Any disputes arising out of or relating to the use of MMT Education
@@ -351,9 +317,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             <section aria-labelledby="tc-18">
-              <h2 id="tc-18" className="text-lg font-bold text-mmt-green sm:text-xl">
-                18. Contact Information
-              </h2>
+              <HeadingType as="h2" id="tc-18" text="18. Contact Information" className="text-lg font-bold text-mmt-green sm:text-xl" />
               <div className="mt-3 rounded-2xl border border-slate-200 bg-mmt-neutral/60 p-5 text-sm">
                 <p>
                   <strong className="text-mmt-black">Entity / Brand:</strong> MMT Education (

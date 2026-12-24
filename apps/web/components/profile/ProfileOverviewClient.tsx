@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { HeadingType } from '@/components/animations/SplitHeading';
 import { useStudentPortal } from '@/components/student/StudentPortalProvider';
 import { ProfileShell } from './ProfileShell';
 import type { StudentProfileRecord } from '@/lib/student/profile';
@@ -86,18 +87,20 @@ export function ProfileOverviewClient({
 
       {/* Account Information Card */}
       <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <h2 className="text-lg font-bold text-mmt-black">
-              Account Information
-            </h2>
+        <div className="flex flex-col items-center justify-between gap-3 border-b border-slate-100 pb-4 text-center sm:flex-row sm:text-left">
+          <div className="w-full text-center">
+            <HeadingType
+              as="h2"
+              text="Account Information"
+              className="text-lg font-bold text-mmt-black"
+            />
             <p className="mt-0.5 text-xs text-slate-500">
               Your registered CampusGuide student details.
             </p>
           </div>
           <Link
             href="/profile/settings"
-            className="inline-flex min-h-[38px] items-center rounded-xl border border-mmt-green/30 bg-mmt-tint/40 px-4 py-1.5 text-xs font-bold text-mmt-green transition hover:border-mmt-green hover:bg-mmt-green hover:text-white"
+            className="inline-flex min-h-[38px] shrink-0 items-center rounded-xl border border-mmt-green/30 bg-mmt-tint/40 px-4 py-1.5 text-xs font-bold text-mmt-green transition hover:border-mmt-green hover:bg-mmt-green hover:text-white"
           >
             Edit Profile
           </Link>

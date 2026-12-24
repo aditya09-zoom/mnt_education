@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   validateEmail,
   validateFullName,
@@ -31,6 +31,12 @@ export function GrievanceFormClient() {
   const [submitting, setSubmitting] = useState(false);
   const [justSubmitted, setJustSubmitted] = useState(false);
 
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const categoryRef = useRef<HTMLSelectElement>(null);
+  const descRef = useRef<HTMLTextAreaElement>(null);
+
   const validate = () => {
     const next: Record<string, string | undefined> = {
       fullName: validateFullName(fullName),
@@ -43,6 +49,11 @@ export function GrievanceFormClient() {
           : 'Please describe your concern in at least 15 characters.',
     };
     setErrors(next);
+    if (next.fullName) nameRef.current?.focus();
+    else if (next.phone) phoneRef.current?.focus();
+    else if (next.email) emailRef.current?.focus();
+    else if (next.category) categoryRef.current?.focus();
+    else if (next.description) descRef.current?.focus();
     return !Object.values(next).some(Boolean);
   };
 
@@ -131,10 +142,15 @@ export function GrievanceFormClient() {
             Full Name <span className="text-red-600">*</span>
           </label>
           <input
+            ref={nameRef}
             id="gr-name"
             type="text"
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
+            aria-invalid={Boolean(errors.fullName)}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              if (errors.fullName) setErrors((p) => ({ ...p, fullName: undefined }));
+            }}
             placeholder="Your full name"
             className={inputClass(errors.fullName)}
           />
@@ -148,11 +164,16 @@ export function GrievanceFormClient() {
             Mobile Number <span className="text-red-600">*</span>
           </label>
           <input
+            ref={phoneRef}
             id="gr-phone"
             type="tel"
             inputMode="numeric"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            aria-invalid={Boolean(errors.phone)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
+            }}
             placeholder="10-digit mobile number"
             className={inputClass(errors.phone)}
           />
@@ -168,10 +189,15 @@ export function GrievanceFormClient() {
             Email Address <span className="text-red-600">*</span>
           </label>
           <input
+            ref={emailRef}
             id="gr-email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={Boolean(errors.email)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+            }}
             placeholder="you@example.com"
             className={inputClass(errors.email)}
           />
@@ -185,9 +211,14 @@ export function GrievanceFormClient() {
             Complaint Category <span className="text-red-600">*</span>
           </label>
           <select
+            ref={categoryRef}
             id="gr-category"
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            aria-invalid={Boolean(errors.category)}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              if (errors.category) setErrors((p) => ({ ...p, category: undefined }));
+            }}
             className={inputClass(errors.category)}
           >
             <option value="">Select category</option>
@@ -222,10 +253,15 @@ export function GrievanceFormClient() {
           Description of Grievance <span className="text-red-600">*</span>
         </label>
         <textarea
+          ref={descRef}
           id="gr-desc"
           rows={4}
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          aria-invalid={Boolean(errors.description)}
+          onChange={(e) => {
+            setDescription(e.target.value);
+            if (errors.description) setErrors((p) => ({ ...p, description: undefined }));
+          }}
           placeholder="Share specific details, supporting context, or requested correction..."
           className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-mmt-black outline-none transition focus:ring-2 ${
             errors.description

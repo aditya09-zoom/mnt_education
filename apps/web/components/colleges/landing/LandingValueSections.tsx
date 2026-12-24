@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { CollegeFilterOptions } from '@/lib/colleges/types';
 import { ALLOWED_CITIES, ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { SplitHeading } from '../../animations/SplitHeading';
+import { LoadingLinkButton } from '../../LoadingButton';
 import { Label } from '../../ui';
 
 const trustPillars = [
@@ -158,18 +159,17 @@ export function TrustCredibilitySection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="text-center lg:col-span-7 lg:text-left">
+          <div className="text-center lg:col-span-7">
             <Label>Independent Discovery Platform</Label>
             <SplitHeading
               as="h2"
               id="trust-heading"
               greenText="Make Your College Decision"
               blackText="With Confidence"
-              align="left"
-              mobileCenter
+              align="center"
               className="mt-3 text-2xl sm:text-3xl"
             />
-            <p className="mx-auto mt-3.5 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-3.5 max-w-2xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
               MMT Education structures publicly available and officially sourced college
               details in one place to help students research institutions objectively.
             </p>
@@ -353,13 +353,16 @@ export function HowItWorksSection() {
         </ol>
 
         <div className="mt-8 text-center">
-          <Link
+          <LoadingLinkButton
             href={buildCollegesUrl({ state: ALLOWED_STATE })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-mmt-green bg-mmt-green px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-mmt-gold/70 hover:bg-mmt-forest hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-mmt-green"
+            variant="primary"
+            size="md"
+            rounded="full"
+            loadingText="Opening..."
           >
             <span>Explore Colleges</span>
             <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
-          </Link>
+          </LoadingLinkButton>
         </div>
       </div>
     </section>

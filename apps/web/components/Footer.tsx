@@ -3,7 +3,13 @@ import { Logo } from "./Navbar";
 
 const discoverLinks = [
   { label: "College Discovery Hub", href: "/colleges" },
+  { label: "Management Colleges (India)", href: "/management-colleges" },
+  { label: "MBA / PGDM Colleges", href: "/mba-colleges" },
+  { label: "BBA / BMS / IPM Colleges", href: "/bba-colleges" },
+  { label: "Executive MBA Colleges", href: "/executive-mba-colleges" },
   { label: "Delhi NCR Colleges", href: "/colleges?region=delhi-ncr" },
+  { label: "Medical Colleges in Delhi NCR", href: "/colleges?region=delhi-ncr&stream=Medical" },
+  { label: "Medical Colleges in UP", href: "/colleges?state=Uttar%20Pradesh&stream=Medical" },
   { label: "Compare Colleges", href: "/compare" },
   { label: "All Colleges in Uttar Pradesh", href: "/colleges?state=Uttar%20Pradesh" },
   { label: "Colleges in Delhi", href: "/colleges?state=Delhi" },
@@ -18,6 +24,14 @@ const cityLinks = [
   {
     label: "Colleges in Noida",
     href: "/colleges?state=Uttar%20Pradesh&city=Noida",
+  },
+  {
+    label: "Medical Colleges in Lucknow",
+    href: "/colleges?state=Uttar%20Pradesh&city=Lucknow&stream=Medical",
+  },
+  {
+    label: "Medical Colleges in Greater Noida",
+    href: "/colleges?state=Uttar%20Pradesh&city=Greater%20Noida&stream=Medical",
   },
   {
     label: "School of Law, Galgotias University",

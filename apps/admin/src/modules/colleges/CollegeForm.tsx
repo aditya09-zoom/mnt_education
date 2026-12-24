@@ -21,26 +21,16 @@ import { ImageUploader } from '@/components/ui/ImageUploader';
 import { useToast } from '@/components/ui/ToastNotification';
 import { slugify } from '@shared/utils';
 import {
+  COLLEGE_CATEGORIES,
   COLLEGE_TYPES,
   DELHI_NCR_CITIES,
+  INDIAN_STATES,
+  MANAGEMENT_COURSE_GROUPS,
+  MEDICAL_COURSE_TYPES,
   PUBLICATION_STATUSES,
   STUDY_MODES,
 } from '@shared/constants';
 import { cn } from '@/utils/cn';
-
-const STEPS = [
-  'Basic Info',
-  'Location',
-  'Overview',
-  'Courses & Fees',
-  'Admission',
-  'Placements',
-  'Rankings',
-  'Facilities',
-  'Gallery',
-  'SEO',
-  'Verification',
-] as const;
 
 const FACILITY_OPTIONS = [
   'Library',
@@ -53,9 +43,21 @@ const FACILITY_OPTIONS = [
   'Wi-Fi',
 ];
 
+const MEDICAL_FACILITY_OPTIONS = [
+  ...FACILITY_OPTIONS,
+  'Attached Teaching Hospital',
+  'ICU & Trauma Centre',
+  '24x7 Emergency Services',
+  'Clinical Skills Lab',
+  'Central Diagnostic Laboratory',
+  'Blood Bank',
+];
+
 interface CourseOption {
   id: string;
   name: string;
+  slug?: string;
+  stream?: string;
   degree: string;
   duration: string;
 }
@@ -70,6 +72,11 @@ export interface CollegeCourseItem {
   entrance_exam: string;
   total_seats: string;
   study_mode: string;
+  program_group: string;
+  work_experience_required: string;
+  course_description: string;
+  application_url: string;
+  academic_year: string;
 }
 
 export interface CollegeFeeItem {
@@ -80,6 +87,7 @@ export interface CollegeFeeItem {
   total_fee: string;
   currency: string;
   fee_notes: string;
+  academic_year: string;
 }
 
 export interface CollegeAdmissionItem {
@@ -179,6 +187,20 @@ export interface CollegeFormInitialData {
     og_image_url: string;
     seo_slug: string;
   };
+  medical_details: {
+    medical_course_types: string[];
+    mbbs_intake: string;
+    pg_seats: string;
+    neet_requirement: string;
+    counselling_authority: string;
+    counselling_process: string;
+    internship_details: string;
+    attached_hospital: string;
+    hospital_beds: string;
+    clinical_facilities: string;
+    medical_departments: string;
+    recognized_by: string;
+  };
   verification: {
     information_source: string;
     source_url: string;
@@ -198,6 +220,11 @@ const EMPTY_COURSE: CollegeCourseItem = {
   entrance_exam: '',
   total_seats: '',
   study_mode: '',
+  program_group: '',
+  work_experience_required: '',
+  course_description: '',
+  application_url: '',
+  academic_year: '2026-27',
 };
 
 const EMPTY_FEE: CollegeFeeItem = {
@@ -206,6 +233,7 @@ const EMPTY_FEE: CollegeFeeItem = {
   total_fee: '',
   currency: 'INR',
   fee_notes: '',
+  academic_year: '2026-27',
 };
 
 const EMPTY_ADMISSION: CollegeAdmissionItem = {
@@ -293,6 +321,20 @@ const DEFAULT_DATA: CollegeFormInitialData = {
     og_image_url: '',
     seo_slug: '',
   },
+  medical_details: {
+    medical_course_types: [],
+    mbbs_intake: '',
+    pg_seats: '',
+    neet_requirement: '',
+    counselling_authority: '',
+    counselling_process: '',
+    internship_details: '',
+    attached_hospital: '',
+    hospital_beds: '',
+    clinical_facilities: '',
+    medical_departments: '',
+    recognized_by: '',
+  },
   verification: {
     information_source: '',
     source_url: '',
@@ -321,6 +363,7 @@ export function CollegeForm({
   const { toast } = useToast();
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [courseOptions, setCourseOptions] = useState<CourseOption[]>([]);
   const [slugEdited, setSlugEdited] = useState(Boolean(initialData?.basic?.slug));
@@ -331,6 +374,7 @@ export function CollegeForm({
     basic: { ...DEFAULT_DATA.basic, ...initialData?.basic },
     location: { ...DEFAULT_DATA.location, ...initialData?.location },
     overview: { ...DEFAULT_DATA.overview, ...initialData?.overview },
+    medical_details: { ...DEFAULT_DATA.medical_details, ...initialData?.medical_details },
     seo: { ...DEFAULT_DATA.seo, ...initialData?.seo },
     verification: { ...DEFAULT_DATA.verification, ...initialData?.verification },
     courses: initialData?.courses ?? [],
@@ -354,6 +398,7 @@ export function CollegeForm({
   }, []);
 
   const updateBasic = (key: keyof CollegeFormInitialData['basic'], val: string) => {
+    if (submitError) setSubmitError(null);
     setForm((prev) => {
       const nextBasic = { ...prev.basic, [key]: val };
       if (key === 'name' && !slugEdited) {
@@ -364,8 +409,21 @@ export function CollegeForm({
   };
 
   const handleSubmit = async (targetStatus?: 'DRAFT' | 'PUBLISHED') => {
+    setSubmitError(null);
+    if (!form.basic.category.trim()) {
+      setStep(0);
+      setSubmitError('Please select a College Type (Category) first.');
+      toast({
+        title: 'Validation error',
+        description: 'Please select a College Type (Category) first.',
+        variant: 'error',
+      });
+      return;
+    }
+
     if (!form.basic.name.trim() || !form.basic.slug.trim()) {
       setStep(0);
+      setSubmitError('College Name and Slug are required.');
       toast({
         title: 'Validation error',
         description: 'College Name and Slug are required.',
@@ -404,6 +462,22 @@ export function CollegeForm({
             .map((s) => s.trim())
             .filter(Boolean),
         })),
+        medical_details: {
+          ...form.medical_details,
+          mbbs_intake: form.medical_details.mbbs_intake
+            ? Number(form.medical_details.mbbs_intake)
+            : null,
+          pg_seats: form.medical_details.pg_seats
+            ? Number(form.medical_details.pg_seats)
+            : null,
+          hospital_beds: form.medical_details.hospital_beds
+            ? Number(form.medical_details.hospital_beds)
+            : null,
+          medical_departments: form.medical_details.medical_departments
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean),
+        },
         gallery: form.gallery.map((g, idx) => ({
           ...g,
           sort_order: g.sort_order !== '' ? Number(g.sort_order) : idx,
@@ -437,9 +511,17 @@ export function CollegeForm({
       router.push('/admin/colleges');
       router.refresh();
     } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to save college';
+      setSubmitError(msg);
+      if (msg.toLowerCase().includes('already') || msg.toLowerCase().includes('slug') || msg.toLowerCase().includes('college')) {
+        setStep(0);
+      }
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       toast({
         title: 'Save failed',
-        description: err instanceof Error ? err.message : 'Unable to save college',
+        description: msg,
         variant: 'error',
       });
     } finally {
@@ -447,12 +529,64 @@ export function CollegeForm({
     }
   };
 
+  const isMedical = form.basic.category.trim().toLowerCase().includes('medical');
+  const isManagement = form.basic.category.trim().toLowerCase().includes('management');
+  const addManagementProgram = (group: 'MBA' | 'BBA' | 'Executive MBA') => {
+    const slugMatch =
+      group === 'Executive MBA' ? 'executive-mba' : group === 'BBA' ? 'bba' : 'mba-pgdm';
+    const matched =
+      courseOptions.find((c) => c.slug === slugMatch) ||
+      courseOptions.find((c) => c.name.toLowerCase().includes(group.toLowerCase()));
+    setForm((prev) => ({
+      ...prev,
+      courses: [
+        ...prev.courses,
+        {
+          ...EMPTY_COURSE,
+          course_id: matched?.id ?? '',
+          degree: matched?.degree || (group === 'MBA' ? 'MBA / PGDM' : group),
+          duration: matched?.duration || (group === 'BBA' ? '3 Years' : group === 'Executive MBA' ? '15–24 Months' : '2 Years'),
+          study_mode: 'Regular',
+          program_group: group,
+        },
+      ],
+    }));
+  };
+  const stepLabels = [
+    'Basic Info',
+    'Location',
+    'Overview',
+    'Courses & Fees',
+    'Admission',
+    isMedical ? 'Medical & Hospital' : 'Placements',
+    'Rankings',
+    'Facilities',
+    'Gallery',
+    'SEO',
+    'Verification',
+  ] as const;
+
+  const isLegacyCategory =
+    Boolean(form.basic.category) &&
+    !COLLEGE_CATEGORIES.some((cat) => cat === form.basic.category);
+
+  const facilityChoices = isMedical ? MEDICAL_FACILITY_OPTIONS : FACILITY_OPTIONS;
+
   return (
     <div className="space-y-6">
+      {submitError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+        >
+          {submitError}
+        </div>
+      )}
+
       {/* Step Navigation Pills */}
       <div className="rounded-xl border border-brand-border bg-white p-3 shadow-card overflow-x-auto">
         <div className="flex items-center gap-1.5 min-w-max">
-          {STEPS.map((label, idx) => (
+          {stepLabels.map((label, idx) => (
             <button
               key={label}
               type="button"
@@ -472,15 +606,58 @@ export function CollegeForm({
 
       {/* Step 1: Basic Information */}
       {step === 0 && (
-        <FormSection title="Step 1: Basic Information" description="Core identity, branding, featured status, and contact details.">
+        <FormSection title="Step 1: Basic Information" description="Select the college category first, then enter core identity, branding, and contact details.">
+          <div className="mb-4 rounded-xl border border-brand-blue/25 bg-brand-light-blue/35 p-4">
+            <FormField
+              label="Select College Type (Category)"
+              required
+              hint={
+                isMedical
+                  ? 'Selecting Medical unlocks MBBS/MD/MS, NEET eligibility, Counselling Authority, Attached Hospital & Clinical Facility fields.'
+                  : isManagement
+                    ? 'Management unlocks MBA, BBA, and Executive MBA multi-program fields in Step 4 (Courses & Fees) under a single college profile.'
+                    : 'Choose the primary category to load category-relevant fields across subsequent steps.'
+              }
+            >
+              <select
+                value={form.basic.category}
+                onChange={(e) => updateBasic('category', e.target.value)}
+                className={inputClass}
+              >
+                <option value="">Select College Type...</option>
+                {COLLEGE_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+                {isLegacyCategory && (
+                  <option value={form.basic.category}>{form.basic.category}</option>
+                )}
+              </select>
+            </FormField>
+            {isManagement && (
+              <p className="mt-2 text-xs text-brand-navy">
+                You can attach multiple programs (<strong>MBA</strong>, <strong>BBA</strong>, and{' '}
+                <strong>Executive MBA</strong>) with distinct durations, fees, exams, and executive work-experience rules under this single college record in Step 4.
+              </p>
+            )}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField label="College Name" required>
               <input
                 type="text"
                 value={form.basic.name}
                 onChange={(e) => updateBasic('name', e.target.value)}
-                placeholder="e.g., Delhi Technological University"
-                className={inputClass}
+                placeholder={
+                  isMedical
+                    ? "e.g., King George's Medical University"
+                    : 'e.g., Delhi Technological University'
+                }
+                className={cn(
+                  inputClass,
+                  submitError && submitError.toLowerCase().includes('already') && 'border-red-400 focus:border-red-500'
+                )}
               />
             </FormField>
             <FormField label="Slug" required hint="Used in public URL: /colleges/<slug>">
@@ -491,11 +668,18 @@ export function CollegeForm({
                   setSlugEdited(true);
                   updateBasic('slug', slugify(e.target.value));
                 }}
-                placeholder="delhi-technological-university"
-                className={inputClass}
+                placeholder={
+                  isMedical
+                    ? 'kgmu-lucknow'
+                    : 'delhi-technological-university'
+                }
+                className={cn(
+                  inputClass,
+                  submitError && submitError.toLowerCase().includes('slug') && 'border-red-400 focus:border-red-500'
+                )}
               />
             </FormField>
-            <FormField label="College Type / Ownership" required>
+            <FormField label="Ownership Type" required>
               <select
                 value={form.basic.college_type}
                 onChange={(e) => updateBasic('college_type', e.target.value)}
@@ -520,15 +704,6 @@ export function CollegeForm({
                   </option>
                 ))}
               </select>
-            </FormField>
-            <FormField label="College Category">
-              <input
-                type="text"
-                value={form.basic.category}
-                onChange={(e) => updateBasic('category', e.target.value)}
-                placeholder="Engineering, Management, Medical..."
-                className={inputClass}
-              />
             </FormField>
             <FormField label="Establishment Year">
               <input
@@ -642,6 +817,7 @@ export function CollegeForm({
                 bucket="college-logos"
                 folder="logos"
                 label="Upload College Logo"
+                previewVariant="logo"
               />
             </FormField>
             <FormField
@@ -676,11 +852,17 @@ export function CollegeForm({
             <FormField label="State" required>
               <input
                 type="text"
+                list="indian-states-list"
                 value={form.location.state}
                 onChange={(e) => setForm({ ...form, location: { ...form.location, state: e.target.value } })}
-                placeholder="Delhi / Haryana / Uttar Pradesh"
+                placeholder="Maharashtra / Delhi / Karnataka / Uttar Pradesh"
                 className={inputClass}
               />
+              <datalist id="indian-states-list">
+                {INDIAN_STATES.map((s) => (
+                  <option key={s} value={s} />
+                ))}
+              </datalist>
             </FormField>
             <FormField label="City" required>
               <input
@@ -799,11 +981,42 @@ export function CollegeForm({
         <FormSection title="Step 4: Courses & Fees" description="Manage course offerings and multiple fee records for this college.">
           <div className="space-y-6">
             <div className="space-y-4">
-              <h4 className="text-sm font-semibold text-brand-navy">Courses Offered</h4>
-              {form.courses.map((item, idx) => (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="text-sm font-semibold text-brand-navy">Courses Offered</h4>
+                {isManagement && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-medium text-brand-secondary">Quick add:</span>
+                    {MANAGEMENT_COURSE_GROUPS.map((grp) => (
+                      <button
+                        key={grp}
+                        type="button"
+                        onClick={() => addManagementProgram(grp)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-brand-blue/35 bg-brand-light-blue/50 px-2.5 py-1 text-xs font-semibold text-brand-blue hover:bg-brand-light-blue"
+                      >
+                        <Plus className="h-3.5 w-3.5" /> {grp}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {form.courses.map((item, idx) => {
+                const selectedOpt = courseOptions.find((c) => c.id === item.course_id);
+                const isExecMba =
+                  item.program_group === 'Executive MBA' ||
+                  selectedOpt?.slug === 'executive-mba' ||
+                  item.degree.toLowerCase().includes('executive');
+                const isMgmtCourse =
+                  isManagement ||
+                  selectedOpt?.stream?.toLowerCase() === 'management' ||
+                  Boolean(item.program_group);
+
+                return (
                 <div key={item.id || idx} className="rounded-xl border border-brand-border bg-brand-bg/40 p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-brand-navy">Course #{idx + 1}</span>
+                    <span className="text-xs font-semibold text-brand-navy">
+                      Course #{idx + 1}
+                      {item.program_group ? ` • ${item.program_group}` : ''}
+                    </span>
                     <button
                       type="button"
                       onClick={() =>
@@ -823,12 +1036,21 @@ export function CollegeForm({
                         value={item.course_id}
                         onChange={(e) => {
                           const selected = courseOptions.find((c) => c.id === e.target.value);
+                          const inferredGroup =
+                            selected?.slug === 'executive-mba'
+                              ? 'Executive MBA'
+                              : selected?.slug === 'bba'
+                                ? 'BBA'
+                                : selected?.slug === 'mba-pgdm'
+                                  ? 'MBA'
+                                  : item.program_group;
                           setForm((prev) => ({
                             ...prev,
                             courses: updateListItem(prev.courses, idx, {
                               course_id: e.target.value,
                               degree: selected?.degree || item.degree,
                               duration: selected?.duration || item.duration,
+                              program_group: inferredGroup,
                             }),
                           }));
                         }}
@@ -842,6 +1064,27 @@ export function CollegeForm({
                         ))}
                       </select>
                     </FormField>
+                    {isMgmtCourse && (
+                      <FormField label="Management Program Type">
+                        <select
+                          value={item.program_group}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              courses: updateListItem(prev.courses, idx, { program_group: e.target.value }),
+                            }))
+                          }
+                          className={inputClass}
+                        >
+                          <option value="">Auto / Standard</option>
+                          {MANAGEMENT_COURSE_GROUPS.map((grp) => (
+                            <option key={grp} value={grp}>
+                              {grp}
+                            </option>
+                          ))}
+                        </select>
+                      </FormField>
+                    )}
                     <FormField label="Degree">
                       <input
                         type="text"
@@ -852,7 +1095,7 @@ export function CollegeForm({
                             courses: updateListItem(prev.courses, idx, { degree: e.target.value }),
                           }))
                         }
-                        placeholder="B.Tech / MBA"
+                        placeholder={isMedical ? 'MBBS / MD / MS' : 'B.Tech / MBA'}
                         className={inputClass}
                       />
                     </FormField>
@@ -866,7 +1109,7 @@ export function CollegeForm({
                             courses: updateListItem(prev.courses, idx, { specialization: e.target.value }),
                           }))
                         }
-                        placeholder="Computer Science"
+                        placeholder={isMedical ? 'General Medicine / Surgery' : 'Computer Science'}
                         className={inputClass}
                       />
                     </FormField>
@@ -880,7 +1123,7 @@ export function CollegeForm({
                             courses: updateListItem(prev.courses, idx, { duration: e.target.value }),
                           }))
                         }
-                        placeholder="4 Years"
+                        placeholder={isMedical ? '4.5 Years + 1 Year Internship' : '4 Years'}
                         className={inputClass}
                       />
                     </FormField>
@@ -894,7 +1137,7 @@ export function CollegeForm({
                             courses: updateListItem(prev.courses, idx, { eligibility: e.target.value }),
                           }))
                         }
-                        placeholder="10+2 PCM with 60%"
+                        placeholder={isMedical ? '10+2 PCB (50%) + NEET UG' : '10+2 PCM with 60%'}
                         className={inputClass}
                       />
                     </FormField>
@@ -908,7 +1151,13 @@ export function CollegeForm({
                             courses: updateListItem(prev.courses, idx, { entrance_exam: e.target.value }),
                           }))
                         }
-                        placeholder="JEE Main / CAT"
+                        placeholder={
+                          isMedical
+                            ? 'NEET UG / NEET PG / INI-CET'
+                            : isManagement
+                              ? 'CAT / XAT / MAT / CMAT / GMAT / NMAT / SNAP / CUET'
+                              : 'JEE Main / CAT'
+                        }
                         className={inputClass}
                       />
                     </FormField>
@@ -944,9 +1193,74 @@ export function CollegeForm({
                         ))}
                       </select>
                     </FormField>
+                    <FormField label="Academic Year">
+                      <input
+                        type="text"
+                        value={item.academic_year}
+                        onChange={(e) =>
+                          setForm((prev) => ({
+                            ...prev,
+                            courses: updateListItem(prev.courses, idx, { academic_year: e.target.value }),
+                          }))
+                        }
+                        placeholder="2026-27"
+                        className={inputClass}
+                      />
+                    </FormField>
+                    <FormField label="Course Application URL">
+                      <input
+                        type="url"
+                        value={item.application_url}
+                        onChange={(e) =>
+                          setForm((prev) => ({
+                            ...prev,
+                            courses: updateListItem(prev.courses, idx, { application_url: e.target.value }),
+                          }))
+                        }
+                        placeholder="https://admissions.college.edu/mba"
+                        className={inputClass}
+                      />
+                    </FormField>
+                    {isExecMba && (
+                      <FormField label="Work Experience Required" hint="Executive MBA requirement">
+                        <input
+                          type="text"
+                          value={item.work_experience_required}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              courses: updateListItem(prev.courses, idx, {
+                                work_experience_required: e.target.value,
+                              }),
+                            }))
+                          }
+                          placeholder="Minimum 2–5 years full-time managerial experience"
+                          className={inputClass}
+                        />
+                      </FormField>
+                    )}
                   </div>
+                  <FormField label="Course Description">
+                    <textarea
+                      rows={2}
+                      value={item.course_description}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          courses: updateListItem(prev.courses, idx, { course_description: e.target.value }),
+                        }))
+                      }
+                      placeholder={
+                        isExecMba
+                          ? 'Weekend / modular / one-year full-time Executive MBA for mid-career professionals.'
+                          : 'Program overview, specializations covered, and curriculum structure.'
+                      }
+                      className={inputClass}
+                    />
+                  </FormField>
                 </div>
-              ))}
+                );
+              })}
               <button
                 type="button"
                 onClick={() =>
@@ -1063,6 +1377,20 @@ export function CollegeForm({
                           className={inputClass}
                         />
                       </FormField>
+                      <FormField label="Academic Year">
+                        <input
+                          type="text"
+                          value={fee.academic_year}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              fees: updateListItem(prev.fees, fIdx, { academic_year: e.target.value }),
+                            }))
+                          }
+                          placeholder="2026-27"
+                          className={inputClass}
+                        />
+                      </FormField>
                       <FormField label="Fee Notes">
                         <input
                           type="text"
@@ -1073,7 +1401,7 @@ export function CollegeForm({
                               fees: updateListItem(prev.fees, fIdx, { fee_notes: e.target.value }),
                             }))
                           }
-                          placeholder="Includes hostel / exam fee"
+                          placeholder="Includes tuition / hostel / academic year note"
                           className={inputClass}
                         />
                       </FormField>
@@ -1201,7 +1529,7 @@ export function CollegeForm({
                           admissions: updateListItem(prev.admissions, idx, { entrance_exams: e.target.value }),
                         }))
                       }
-                      placeholder="JEE Main, CUET, IPU CET"
+                      placeholder={isMedical ? 'NEET UG, NEET PG, INI-CET' : 'JEE Main, CUET, IPU CET'}
                       className={inputClass}
                     />
                   </FormField>
@@ -1290,8 +1618,219 @@ export function CollegeForm({
         </FormSection>
       )}
 
-      {/* Step 6: Placements (Multiple Years) */}
-      {step === 5 && (
+      {/* Step 6: Conditional Medical & Hospital Details OR Placements */}
+      {step === 5 && isMedical && (
+        <FormSection
+          title="Step 6: Medical & Attached Hospital Details"
+          description="Medical seats, NEET eligibility, counselling authority, internship, attached hospital, and clinical departments."
+        >
+          <div className="space-y-5">
+            <FormField label="Medical Course Types">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
+                {MEDICAL_COURSE_TYPES.map((courseType) => {
+                  const checked = form.medical_details.medical_course_types.includes(courseType);
+                  return (
+                    <label
+                      key={courseType}
+                      className={cn(
+                        'flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium cursor-pointer transition-colors',
+                        checked
+                          ? 'border-brand-blue bg-brand-light-blue/50 text-brand-navy'
+                          : 'border-brand-border bg-white text-brand-secondary hover:bg-brand-bg'
+                      )}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setForm((prev) => ({
+                            ...prev,
+                            medical_details: {
+                              ...prev.medical_details,
+                              medical_course_types: checked
+                                ? prev.medical_details.medical_course_types.filter((t) => t !== courseType)
+                                : [...prev.medical_details.medical_course_types, courseType],
+                            },
+                          }))
+                        }
+                        className="h-3.5 w-3.5 rounded border-brand-border text-brand-blue focus:ring-brand-blue"
+                      />
+                      {courseType}
+                    </label>
+                  );
+                })}
+              </div>
+            </FormField>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <FormField label="Annual MBBS Intake (Seats)">
+                <input
+                  type="number"
+                  min={0}
+                  value={form.medical_details.mbbs_intake}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, mbbs_intake: e.target.value },
+                    }))
+                  }
+                  placeholder="e.g., 250"
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Postgraduate Seats (MD/MS/DM/M.Ch)">
+                <input
+                  type="number"
+                  min={0}
+                  value={form.medical_details.pg_seats}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, pg_seats: e.target.value },
+                    }))
+                  }
+                  placeholder="e.g., 180"
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Hospital Beds">
+                <input
+                  type="number"
+                  min={0}
+                  value={form.medical_details.hospital_beds}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, hospital_beds: e.target.value },
+                    }))
+                  }
+                  placeholder="e.g., 1200"
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Recognized By / Approval Authority">
+                <input
+                  type="text"
+                  value={form.medical_details.recognized_by}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, recognized_by: e.target.value },
+                    }))
+                  }
+                  placeholder="National Medical Commission (NMC)"
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Attached Teaching Hospital">
+                <input
+                  type="text"
+                  value={form.medical_details.attached_hospital}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, attached_hospital: e.target.value },
+                    }))
+                  }
+                  placeholder="e.g., Lok Nayak Hospital / Sharda Hospital"
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Counselling Authority">
+                <input
+                  type="text"
+                  value={form.medical_details.counselling_authority}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, counselling_authority: e.target.value },
+                    }))
+                  }
+                  placeholder="MCC (15% AIQ) & UP DGME / DU / IPU"
+                  className={inputClass}
+                />
+              </FormField>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField label="NEET Requirement (UG / PG)">
+                <textarea
+                  rows={2}
+                  value={form.medical_details.neet_requirement}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, neet_requirement: e.target.value },
+                    }))
+                  }
+                  placeholder="Qualifying NEET UG score for MBBS; NEET PG / INI-CET for MD/MS."
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Counselling Process Details">
+                <textarea
+                  rows={2}
+                  value={form.medical_details.counselling_process}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, counselling_process: e.target.value },
+                    }))
+                  }
+                  placeholder="15% All India Quota via MCC & 85% State/Institutional Quota."
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Compulsory Internship Details">
+                <textarea
+                  rows={2}
+                  value={form.medical_details.internship_details}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, internship_details: e.target.value },
+                    }))
+                  }
+                  placeholder="1-year Compulsory Rotating Medical Internship (CRMI) at attached teaching hospital."
+                  className={inputClass}
+                />
+              </FormField>
+              <FormField label="Clinical Facilities">
+                <textarea
+                  rows={2}
+                  value={form.medical_details.clinical_facilities}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      medical_details: { ...prev.medical_details, clinical_facilities: e.target.value },
+                    }))
+                  }
+                  placeholder="OPD, ICU, NICU, PICU, Emergency & Trauma Care, Operation Theatres, Blood Bank."
+                  className={inputClass}
+                />
+              </FormField>
+            </div>
+
+            <FormField label="Medical Departments (comma-separated)">
+              <input
+                type="text"
+                value={form.medical_details.medical_departments}
+                onChange={(e) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    medical_details: { ...prev.medical_details, medical_departments: e.target.value },
+                  }))
+                }
+                placeholder="Anatomy, Physiology, General Medicine, General Surgery, Pediatrics, Orthopedics, Cardiology"
+                className={inputClass}
+              />
+            </FormField>
+          </div>
+        </FormSection>
+      )}
+
+      {/* Step 6: Placements (Multiple Years for non-Medical categories) */}
+      {step === 5 && !isMedical && (
         <FormSection title="Step 6: Placements" description="Track verified placement statistics across multiple years.">
           <div className="space-y-4">
             {form.placements.map((plc, idx) => (
@@ -1552,7 +2091,7 @@ export function CollegeForm({
       {step === 7 && (
         <FormSection title="Step 8: Campus Facilities" description="Select all facilities available on campus.">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {FACILITY_OPTIONS.map((facility) => {
+            {facilityChoices.map((facility) => {
               const checked = form.facilities.includes(facility);
               return (
                 <label
@@ -1587,9 +2126,10 @@ export function CollegeForm({
 
       {/* Step 9: Gallery */}
       {step === 8 && (
-        <FormSection title="Step 9: Campus Gallery" description="Upload campus images with titles, descriptions, and display order.">
+        <FormSection title="Step 9: Campus Gallery" description="Upload one or multiple campus images with titles, descriptions, and display order.">
           <ImageUploader
             value=""
+            multiple
             onChange={(url) => {
               if (!url) return;
               setForm((prev) => ({
@@ -1605,9 +2145,24 @@ export function CollegeForm({
                 ],
               }));
             }}
+            onUploadMultiple={(urls) => {
+              if (!urls.length) return;
+              setForm((prev) => ({
+                ...prev,
+                gallery: [
+                  ...prev.gallery,
+                  ...urls.map((url, offset) => ({
+                    image_url: url,
+                    title: '',
+                    caption: '',
+                    sort_order: String(prev.gallery.length + offset),
+                  })),
+                ],
+              }));
+            }}
             bucket="college-gallery"
             folder="gallery"
-            label="Upload Gallery Image"
+            label="Upload Campus Gallery Images"
           />
           {form.gallery.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
@@ -1616,11 +2171,25 @@ export function CollegeForm({
                   key={`${g.image_url}-${idx}`}
                   className="rounded-xl border border-brand-border bg-brand-bg/30 p-3 space-y-2.5"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={g.image_url}
-                    alt={g.title || g.caption || 'Campus gallery'}
-                    className="h-36 w-full rounded-lg object-cover border border-brand-border"
+                  <ImageUploader
+                    value={g.image_url}
+                    onChange={(nextUrl) => {
+                      if (!nextUrl) {
+                        setForm((prev) => ({
+                          ...prev,
+                          gallery: prev.gallery.filter((_, i) => i !== idx),
+                        }));
+                        return;
+                      }
+                      setForm((prev) => ({
+                        ...prev,
+                        gallery: updateListItem(prev.gallery, idx, { image_url: nextUrl }),
+                      }));
+                    }}
+                    bucket="college-gallery"
+                    folder="gallery"
+                    label="Replace Gallery Image"
+                    previewVariant="landscape"
                   />
                   <input
                     type="text"
@@ -1858,8 +2427,8 @@ export function CollegeForm({
           </button>
           <button
             type="button"
-            disabled={step === STEPS.length - 1}
-            onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
+            disabled={step === stepLabels.length - 1}
+            onClick={() => setStep((s) => Math.min(stepLabels.length - 1, s + 1))}
             className="inline-flex items-center gap-1 rounded-lg border border-brand-border bg-white px-3 py-2 text-xs font-medium text-brand-navy hover:bg-brand-bg disabled:opacity-40"
           >
             Next <ChevronRight className="h-4 w-4" />
@@ -1921,6 +2490,25 @@ export function CollegeForm({
                 {form.overview.short_description || 'No short description provided.'}
               </p>
               <div className="grid grid-cols-2 gap-3 rounded-xl bg-brand-bg p-4 text-xs">
+                <div>
+                  <span className="text-brand-secondary">Category / Ownership:</span>{' '}
+                  <strong>{form.basic.category || '—'} • {form.basic.college_type}</strong>
+                </div>
+                {isMedical && (
+                  <>
+                    <div>
+                      <span className="text-brand-secondary">MBBS Intake / Beds:</span>{' '}
+                      <strong>
+                        {form.medical_details.mbbs_intake || '—'} seats /{' '}
+                        {form.medical_details.hospital_beds || '—'} beds
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="text-brand-secondary">Hospital:</span>{' '}
+                      <strong>{form.medical_details.attached_hospital || '—'}</strong>
+                    </div>
+                  </>
+                )}
                 <div>
                   <span className="text-brand-secondary">Established:</span>{' '}
                   <strong>{form.basic.established_year || '—'}</strong>

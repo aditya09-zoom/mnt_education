@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { SearchBar, FilterDropdown } from '@/components/ui/SearchAndFilter';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/ToastNotification';
 import { formatDateShort } from '@shared/utils';
@@ -30,17 +31,27 @@ export default function UsersPage() {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const [statusConfirm, setStatusConfirm] = useState<{
+    row: UserRow;
+    nextStatus: 'INACTIVE' | 'SUSPENDED';
+  } | null>(null);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
 
   const fetchUsers = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams({ page: String(page), limit: '20' });
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
       if (search) params.set('search', search);
       if (status) params.set('status', status);
+      if (fromDate) params.set('from', fromDate);
+      if (toDate) params.set('to', toDate);
       const res = await fetch(`/api/users?${params.toString()}`);
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || 'Failed to load users');
@@ -52,24 +63,30 @@ export default function UsersPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, status]);
+  }, [page, limit, search, status, fromDate, toDate]);
 
   useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
 
   const updateStatus = async (id: string, nextStatus: 'ACTIVE' | 'INACTIVE' | 'SUSPENDED') => {
-    const res = await fetch(`/api/users/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: nextStatus }),
-    });
-    const json = await res.json();
-    if (res.ok && json.success) {
-      toast({ title: `User marked ${nextStatus.toLowerCase()}`, variant: 'success' });
-      fetchUsers();
-    } else {
-      toast({ title: json.error || 'Update failed', variant: 'error' });
+    setUpdatingStatus(true);
+    try {
+      const res = await fetch(`/api/users/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: nextStatus }),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        toast({ title: `User marked ${nextStatus.toLowerCase()}`, variant: 'success' });
+        setStatusConfirm(null);
+        fetchUsers();
+      } else {
+        toast({ title: json.error || 'Update failed', variant: 'error' });
+      }
+    } finally {
+      setUpdatingStatus(false);
     }
   };
 
@@ -97,10 +114,10 @@ export default function UsersPage() {
           <button type="button" onClick={() => updateStatus(r.id, 'ACTIVE')} title="Activate" className="rounded p-1.5 text-brand-secondary hover:bg-green-50 hover:text-brand-success">
             <CheckCircle2 className="h-4 w-4" />
           </button>
-          <button type="button" onClick={() => updateStatus(r.id, 'INACTIVE')} title="Deactivate" className="rounded p-1.5 text-brand-secondary hover:bg-amber-50 hover:text-brand-warning">
+          <button type="button" onClick={() => setStatusConfirm({ row: r, nextStatus: 'INACTIVE' })} title="Deactivate" className="rounded p-1.5 text-brand-secondary hover:bg-amber-50 hover:text-brand-warning">
             <PauseCircle className="h-4 w-4" />
           </button>
-          <button type="button" onClick={() => updateStatus(r.id, 'SUSPENDED')} title="Suspend" className="rounded p-1.5 text-brand-secondary hover:bg-red-50 hover:text-brand-danger">
+          <button type="button" onClick={() => setStatusConfirm({ row: r, nextStatus: 'SUSPENDED' })} title="Suspend" className="rounded p-1.5 text-brand-secondary hover:bg-red-50 hover:text-brand-danger">
             <Ban className="h-4 w-4" />
           </button>
         </div>
@@ -117,17 +134,50 @@ export default function UsersPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-border bg-white p-4 shadow-card">
-        <SearchBar value={search} onChange={setSearch} placeholder="Search students by name, email, or phone..." />
+        <SearchBar
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="Search students by name, email, or phone..."
+        />
         <FilterDropdown
           label="Status"
           value={status}
-          onChange={setStatus}
+          onChange={(v) => {
+            setStatus(v);
+            setPage(1);
+          }}
           options={[
             { label: 'Active', value: 'ACTIVE' },
             { label: 'Inactive', value: 'INACTIVE' },
             { label: 'Suspended', value: 'SUSPENDED' },
           ]}
         />
+        <div className="flex items-center gap-1.5">
+          <input
+            type="date"
+            value={fromDate}
+            onChange={(e) => {
+              setFromDate(e.target.value);
+              setPage(1);
+            }}
+            aria-label="Joined from date"
+            className="rounded-lg border border-brand-border bg-white px-2.5 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
+          />
+          <span className="text-xs text-brand-secondary">to</span>
+          <input
+            type="date"
+            value={toDate}
+            onChange={(e) => {
+              setToDate(e.target.value);
+              setPage(1);
+            }}
+            aria-label="Joined to date"
+            className="rounded-lg border border-brand-border bg-white px-2.5 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
+          />
+        </div>
       </div>
 
       {error ? (
@@ -140,10 +190,25 @@ export default function UsersPage() {
           page={page}
           totalPages={totalPages}
           total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
           onPageChange={setPage}
           emptyTitle="No registered students yet"
         />
       )}
+
+      <ConfirmDialog
+        open={Boolean(statusConfirm)}
+        title={statusConfirm?.nextStatus === 'SUSPENDED' ? 'Suspend User Account' : 'Deactivate User Account'}
+        description={`Change status of "${statusConfirm?.row.full_name || statusConfirm?.row.email}" to ${statusConfirm?.nextStatus}? You can reactivate this account anytime.`}
+        confirmLabel={statusConfirm?.nextStatus === 'SUSPENDED' ? 'Suspend' : 'Deactivate'}
+        loading={updatingStatus}
+        onConfirm={() => statusConfirm && updateStatus(statusConfirm.row.id, statusConfirm.nextStatus)}
+        onCancel={() => setStatusConfirm(null)}
+      />
     </div>
   );
 }

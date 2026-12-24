@@ -10,6 +10,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { FormField } from '@/components/ui/FormSection';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 import { slugify } from '@shared/utils';
 import { PUBLICATION_STATUSES } from '@shared/constants';
 
@@ -41,13 +42,16 @@ export default function CoursesPage() {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<CourseRow | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<CourseRow | null>(null);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [form, setForm] = useState({
     name: '',
@@ -67,7 +71,7 @@ export default function CoursesPage() {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams({ page: String(page), limit: '20' });
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
       if (search) params.set('search', search);
       if (status) params.set('status', status);
       const res = await fetch(`/api/courses?${params.toString()}`);
@@ -82,13 +86,26 @@ export default function CoursesPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, status]);
+  }, [page, limit, search, status]);
 
   useEffect(() => {
     fetchCourses();
   }, [fetchCourses]);
 
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'courses',
+    onAfterMutation: fetchCourses,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
+
   const openCreate = () => {
+    setFormError(null);
     setEditing(null);
     setForm({
       name: '',
@@ -107,6 +124,7 @@ export default function CoursesPage() {
   };
 
   const openEdit = (row: CourseRow) => {
+    setFormError(null);
     setEditing(row);
     setForm({
       name: row.name,
@@ -126,6 +144,7 @@ export default function CoursesPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     setSaving(true);
     try {
       const payload = { ...form, category_id: form.category_id || null };
@@ -140,7 +159,9 @@ export default function CoursesPage() {
       setModalOpen(false);
       fetchCourses();
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Error', variant: 'error' });
+      const msg = err instanceof Error ? err.message : 'Error';
+      setFormError(msg);
+      toast({ title: msg, variant: 'error' });
     } finally {
       setSaving(false);
     }
@@ -159,12 +180,19 @@ export default function CoursesPage() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/courses/${id}`, { method: 'DELETE' });
-    if (res.ok) {
-      toast({ title: 'Course deleted', variant: 'success' });
+  const handleDelete = async (row: CourseRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/courses/${row.id}`,
+      successTitle: 'Course deleted successfully.',
+      undoDescription: `"${row.name}" was removed from active courses.`,
+    });
+    if (ok) {
       setDeleteTarget(null);
-      fetchCourses();
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
     }
   };
 
@@ -240,11 +268,21 @@ export default function CoursesPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-border bg-white p-4 shadow-card">
-        <SearchBar value={search} onChange={setSearch} placeholder="Search courses, degrees, streams..." />
+        <SearchBar
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="Search courses, degrees, streams..."
+        />
         <FilterDropdown
           label="Status"
           value={status}
-          onChange={setStatus}
+          onChange={(v) => {
+            setStatus(v);
+            setPage(1);
+          }}
           options={PUBLICATION_STATUSES.map((s) => ({ label: s, value: s }))}
         />
       </div>
@@ -254,11 +292,16 @@ export default function CoursesPage() {
       ) : (
         <DataTable
           columns={columns}
-          data={rows}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
           loading={loading}
           page={page}
           totalPages={totalPages}
           total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
           onPageChange={setPage}
           emptyTitle="No courses yet"
           emptyDescription="Create courses so colleges can associate them with fee structures."
@@ -277,6 +320,11 @@ export default function CoursesPage() {
               </button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
+              {formError && (
+                <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                  {formError}
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField label="Course Name" required>
                   <input
@@ -366,7 +414,8 @@ export default function CoursesPage() {
         title="Delete Course"
         description={`Delete "${deleteTarget?.name}"?`}
         confirmLabel="Delete"
-        onConfirm={() => deleteTarget && handleDelete(deleteTarget.id)}
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
     </div>

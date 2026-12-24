@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getPublishedBlogSlugsForSitemap } from '@/lib/blogs/queries';
+import { MANAGEMENT_STATES } from '@/lib/colleges/management';
 import { getPublishedCollegeSlugsForSitemap } from '@/lib/colleges/queries';
 import { toCanonicalUrl } from '@/lib/seo/canonical';
 
@@ -50,6 +51,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: toCanonicalUrl('/colleges?state=Uttar%20Pradesh&stream=Medical'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: toCanonicalUrl('/colleges?region=delhi-ncr&stream=Medical'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: toCanonicalUrl('/colleges?state=Delhi&stream=Medical'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: toCanonicalUrl('/colleges?state=Uttar%20Pradesh&city=Lucknow'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: toCanonicalUrl('/colleges?state=Uttar%20Pradesh&city=Lucknow&stream=Medical'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: toCanonicalUrl('/colleges?state=Uttar%20Pradesh&city=Greater%20Noida&stream=Medical'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.75,
+    },
+    {
       url: toCanonicalUrl('/colleges?state=Uttar%20Pradesh&city=Greater%20Noida'),
       lastModified: now,
       changeFrequency: 'weekly',
@@ -79,6 +116,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.85,
     },
+    {
+      url: toCanonicalUrl('/management-colleges'),
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: toCanonicalUrl('/mba-colleges'),
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: toCanonicalUrl('/bba-colleges'),
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    {
+      url: toCanonicalUrl('/executive-mba-colleges'),
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.85,
+    },
+    ...MANAGEMENT_STATES.map((st) => ({
+      url: toCanonicalUrl(`/management-colleges/${st.slug}`),
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
     {
       url: toCanonicalUrl('/colleges?region=delhi-ncr&stream=Law'),
       lastModified: now,

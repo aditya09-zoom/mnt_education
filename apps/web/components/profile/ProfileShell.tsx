@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/colleges/Breadcrumbs';
+import { HeadingType } from '@/components/animations/SplitHeading';
 import { LoadingButton } from '@/components/LoadingButton';
 import { useStudentPortal } from '@/components/student/StudentPortalProvider';
 
@@ -78,21 +79,24 @@ export function ProfileShell({
               ]}
             />
 
-            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4">
+            <div className="mt-4 flex flex-col items-center gap-4 text-center">
+              <div className="flex flex-col items-center gap-3">
                 <div
                   aria-hidden="true"
                   className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-mmt-gold/50 bg-mmt-green text-lg font-extrabold text-mmt-gold-soft shadow-sm"
                 >
                   {initials}
                 </div>
-                <div>
+                <div className="text-center">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-mmt-gold/40 bg-mmt-tint/70 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-mmt-green">
                     Student Dashboard
                   </span>
-                  <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-mmt-black sm:text-3xl">
-                    {title}
-                  </h1>
+                  <HeadingType
+                    as="h1"
+                    immediate
+                    text={title}
+                    className="mt-1.5 text-2xl font-extrabold tracking-tight text-mmt-black sm:text-3xl"
+                  />
                   <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
                 </div>
               </div>

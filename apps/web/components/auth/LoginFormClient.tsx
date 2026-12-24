@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { createClient, isSupabaseBrowserConfigured } from '@/lib/supabase/client';
+import { isSupabaseBrowserConfigured } from '@/lib/supabase/client';
 import { sanitizeRedirectPath } from '@/lib/auth/redirect';
 import {
   getPasswordChecklist,
@@ -38,12 +38,37 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  const [lockSecondsLeft, setLockSecondsLeft] = useState(0);
   const [formError, setFormError] = useState<string | null>(() => {
     if (callbackError === 'verification_failed') {
       return 'Your verification link expired or could not be verified. Please log in or request a fresh verification email.';
     }
     return null;
   });
+
+  useEffect(() => {
+    if (!lockedUntil) {
+      setLockSecondsLeft(0);
+      return;
+    }
+    const tick = () => {
+      const secs = Math.max(0, Math.ceil((lockedUntil - Date.now()) / 1000));
+      setLockSecondsLeft(secs);
+      if (secs <= 0) {
+        setLockedUntil(null);
+        setFormError(null);
+      }
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [lockedUntil]);
+
+  const isLocked = Boolean(lockedUntil && lockSecondsLeft > 0);
+  const formattedCountdown = `${String(Math.floor(lockSecondsLeft / 60)).padStart(2, '0')}:${String(
+    lockSecondsLeft % 60
+  ).padStart(2, '0')}`;
 
   const pwChecks = getPasswordChecklist(password);
 
@@ -58,7 +83,7 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loading || success) return;
+    if (loading || success || isLocked) return;
     setFormError(null);
     if (!validateAll()) return;
 
@@ -69,43 +94,27 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
 
     setLoading(true);
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password,
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+        }),
       });
+      const json = await res.json();
 
-      if (error) {
-        const msg = error.message.toLowerCase();
-        if (msg.includes('email not confirmed')) {
-          setFormError(
-            'Your email address has not been confirmed yet. Please open the verification link sent to your inbox.'
-          );
-        } else if (msg.includes('invalid login credentials')) {
-          setFormError('Invalid email or password. Please check your credentials and try again.');
-        } else {
-          setFormError(error.message);
+      if (!res.ok) {
+        if (json.rateLimited && json.lockedUntil) {
+          setLockedUntil(Number(json.lockedUntil));
+        } else if (res.status === 429 && json.retryAfterSeconds) {
+          setLockedUntil(Date.now() + Number(json.retryAfterSeconds) * 1000);
         }
+        setFormError(json.error || 'Invalid email or password. Please check your credentials and try again.');
         return;
       }
 
-      if (data.user) {
-        const meta = data.user.user_metadata as Record<string, unknown> | undefined;
-        await supabase
-          .from('profiles')
-          .upsert(
-            {
-              id: data.user.id,
-              email: data.user.email ?? email.trim().toLowerCase(),
-              full_name: meta?.full_name ? String(meta.full_name) : null,
-              phone: meta?.phone ? String(meta.phone) : null,
-              email_verified: Boolean(data.user.email_confirmed_at),
-            },
-            { onConflict: 'id' }
-          )
-          .then(() => undefined);
-      }
-
+      setLockedUntil(null);
       setSuccess(true);
       router.replace(safeRedirect);
       router.refresh();
@@ -182,9 +191,14 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
       {formError && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
         >
           <span>{formError}</span>
+          {isLocked && (
+            <p className="mt-1 text-xs font-bold text-red-800">
+              Try again in {formattedCountdown}
+            </p>
+          )}
         </div>
       )}
 
@@ -297,14 +311,15 @@ export function LoginFormClient({ redirectTo, callbackError }: LoginFormClientPr
           type="submit"
           isLoading={loading}
           isSuccess={success}
+          disabled={isLocked}
           loadingText="Logging in..."
           successText="Signed In"
           fullWidth
           rounded="xl"
           size="md"
         >
-          <span>Log In</span>
-          <span className="text-mmt-gold-soft" aria-hidden="true">→</span>
+          <span>{isLocked ? `Locked (${formattedCountdown})` : 'Log In'}</span>
+          {!isLocked && <span className="text-mmt-gold-soft" aria-hidden="true">→</span>}
         </LoadingButton>
       </form>
 

@@ -1,13 +1,15 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Download, Eye, X, Send } from 'lucide-react';
+import { Download, Eye, X, Send, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SearchBar, FilterDropdown } from '@/components/ui/SearchAndFilter';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/ToastNotification';
+import { useUndoDelete } from '@/lib/useUndoDelete';
 import { formatDateShort } from '@shared/utils';
 import { LEAD_STATUSES } from '@shared/constants';
 
@@ -36,21 +38,35 @@ export default function EnquiriesPage() {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [leadStatus, setLeadStatus] = useState('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+  const [deleteTarget, setDeleteTarget] = useState<EnquiryRow | null>(null);
 
   const [selected, setSelected] = useState<EnquiryRow | null>(null);
   const [noteText, setNoteText] = useState('');
   const [followupDate, setFollowupDate] = useState('');
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location.search);
+    const initialLeadStatus = sp.get('leadStatus');
+    if (initialLeadStatus) setLeadStatus(initialLeadStatus);
+  }, []);
+
   const fetchEnquiries = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams({ page: String(page), limit: '20' });
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
       if (search) params.set('search', search);
       if (leadStatus) params.set('leadStatus', leadStatus);
+      if (fromDate) params.set('from', fromDate);
+      if (toDate) params.set('to', toDate);
       const res = await fetch(`/api/enquiries?${params.toString()}`);
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || 'Failed to load enquiries');
@@ -67,12 +83,41 @@ export default function EnquiriesPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, leadStatus, selected]);
+  }, [page, limit, search, leadStatus, fromDate, toDate, selected]);
 
   useEffect(() => {
     fetchEnquiries();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, search, leadStatus]);
+  }, [page, limit, search, leadStatus, fromDate, toDate]);
+
+  const { executeDelete, deleting } = useUndoDelete({
+    module: 'enquiries',
+    onAfterMutation: fetchEnquiries,
+    onPendingHide: (id) => setPendingIds((prev) => new Set(prev).add(id)),
+    onPendingUnhide: (id) =>
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      }),
+  });
+
+  const handleDelete = async (row: EnquiryRow) => {
+    const visibleBefore = rows.filter((r) => !pendingIds.has(r.id)).length;
+    const ok = await executeDelete({
+      ids: [row.id],
+      endpoint: `/api/enquiries/${row.id}`,
+      successTitle: 'Enquiry deleted successfully.',
+      undoDescription: `Enquiry from "${row.student_name}" was removed.`,
+    });
+    if (ok) {
+      if (selected?.id === row.id) setSelected(null);
+      setDeleteTarget(null);
+      if (visibleBefore <= 1 && page > 1) {
+        setPage((p) => Math.max(1, p - 1));
+      }
+    }
+  };
 
   const updateEnquiry = async (id: string, payload: Record<string, unknown>) => {
     const res = await fetch(`/api/enquiries/${id}`, {
@@ -152,13 +197,23 @@ export default function EnquiriesPage() {
       key: 'actions',
       header: 'Actions',
       render: (r) => (
-        <button
-          type="button"
-          onClick={() => setSelected(r)}
-          className="inline-flex items-center gap-1 rounded-lg border border-brand-border px-2.5 py-1 text-xs font-medium text-brand-navy hover:bg-brand-bg"
-        >
-          <Eye className="h-3.5 w-3.5" /> Details
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setSelected(r)}
+            className="inline-flex items-center gap-1 rounded-lg border border-brand-border px-2.5 py-1 text-xs font-medium text-brand-navy hover:bg-brand-bg"
+          >
+            <Eye className="h-3.5 w-3.5" /> Details
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeleteTarget(r)}
+            title="Delete"
+            className="rounded p-1.5 text-brand-secondary hover:bg-red-50 hover:text-brand-danger"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+        </div>
       ),
     },
   ];
@@ -181,13 +236,46 @@ export default function EnquiriesPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-border bg-white p-4 shadow-card">
-        <SearchBar value={search} onChange={setSearch} placeholder="Search student name, email, or phone..." />
+        <SearchBar
+          value={search}
+          onChange={(v) => {
+            setSearch(v);
+            setPage(1);
+          }}
+          placeholder="Search student name, email, or phone..."
+        />
         <FilterDropdown
           label="Status"
           value={leadStatus}
-          onChange={setLeadStatus}
+          onChange={(v) => {
+            setLeadStatus(v);
+            setPage(1);
+          }}
           options={LEAD_STATUSES.map((s) => ({ label: s.replace(/_/g, ' '), value: s }))}
         />
+        <div className="flex items-center gap-1.5">
+          <input
+            type="date"
+            value={fromDate}
+            onChange={(e) => {
+              setFromDate(e.target.value);
+              setPage(1);
+            }}
+            aria-label="Enquiries from date"
+            className="rounded-lg border border-brand-border bg-white px-2.5 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
+          />
+          <span className="text-xs text-brand-secondary">to</span>
+          <input
+            type="date"
+            value={toDate}
+            onChange={(e) => {
+              setToDate(e.target.value);
+              setPage(1);
+            }}
+            aria-label="Enquiries to date"
+            className="rounded-lg border border-brand-border bg-white px-2.5 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
+          />
+        </div>
       </div>
 
       {error ? (
@@ -195,11 +283,16 @@ export default function EnquiriesPage() {
       ) : (
         <DataTable
           columns={columns}
-          data={rows}
+          data={rows.filter((r) => !pendingIds.has(r.id))}
           loading={loading}
           page={page}
           totalPages={totalPages}
           total={total}
+          limit={limit}
+          onLimitChange={(nextLimit) => {
+            setLimit(nextLimit);
+            setPage(1);
+          }}
           onPageChange={setPage}
           emptyTitle="No student enquiries yet"
         />
@@ -315,6 +408,15 @@ export default function EnquiriesPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete Enquiry"
+        description={`Delete counselling enquiry from "${deleteTarget?.student_name}"?`}
+        confirmLabel="Delete"
+        loading={deleting}
+        onConfirm={() => deleteTarget && handleDelete(deleteTarget)}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

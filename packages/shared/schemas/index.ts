@@ -24,6 +24,21 @@ export const collegeBasicSchema = z.object({
   brochure_url: z.string().url('Invalid brochure URL').optional().or(z.literal('')).nullable(),
 });
 
+export const medicalDetailsSchema = z.object({
+  medical_course_types: z.array(z.string()).optional().default([]),
+  mbbs_intake: z.coerce.number().int().min(0).optional().nullable(),
+  pg_seats: z.coerce.number().int().min(0).optional().nullable(),
+  neet_requirement: z.string().optional().nullable(),
+  counselling_authority: z.string().optional().nullable(),
+  counselling_process: z.string().optional().nullable(),
+  internship_details: z.string().optional().nullable(),
+  attached_hospital: z.string().optional().nullable(),
+  hospital_beds: z.coerce.number().int().min(0).optional().nullable(),
+  clinical_facilities: z.string().optional().nullable(),
+  medical_departments: z.array(z.string()).optional().default([]),
+  recognized_by: z.string().optional().nullable(),
+});
+
 export const courseSchema = z.object({
   name: z.string().min(2, 'Course name is required'),
   slug: slugSchema,

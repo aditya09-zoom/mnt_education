@@ -1,7 +1,10 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { createPublicSupabaseClient, isSupabaseServerConfigured } from '@/lib/supabase/server';
 import type { CollegeType, StudyMode } from '@shared/types/database';
+import {
+  resolveCollegeCampusUrl,
+  resolveCollegeGalleryUrl,
+  resolveCollegeLogoUrl,
+} from './media';
 import {
   ALLOWED_CITIES,
   ALLOWED_STATE,
@@ -24,12 +27,43 @@ import type {
   CollegeGalleryItem,
   CollegeListItem,
   CollegeLocationSummary,
+  CollegeMedicalDetailsSummary,
   CollegePlacementSummary,
   CollegeRankingSummary,
   CollegeRatingStats,
   CollegeReviewItem,
   PaginatedCollegesResult,
 } from './types';
+
+function isMissingTableError(error: { code?: string; message?: string } | null | undefined): boolean {
+  if (!error) return false;
+  if (error.code === '42P01' || error.code === 'PGRST205') return true;
+  const msg = (error.message ?? '').toLowerCase();
+  return msg.includes('does not exist') || msg.includes('could not find the table');
+}
+
+function mapMedicalDetails(raw: unknown): CollegeMedicalDetailsSummary | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const row = raw as Record<string, unknown>;
+  return {
+    medical_course_types: Array.isArray(row.medical_course_types)
+      ? row.medical_course_types.map(String).filter(Boolean)
+      : [],
+    mbbs_intake: row.mbbs_intake != null ? Number(row.mbbs_intake) : null,
+    pg_seats: row.pg_seats != null ? Number(row.pg_seats) : null,
+    neet_requirement: row.neet_requirement ? String(row.neet_requirement) : null,
+    counselling_authority: row.counselling_authority ? String(row.counselling_authority) : null,
+    counselling_process: row.counselling_process ? String(row.counselling_process) : null,
+    internship_details: row.internship_details ? String(row.internship_details) : null,
+    attached_hospital: row.attached_hospital ? String(row.attached_hospital) : null,
+    hospital_beds: row.hospital_beds != null ? Number(row.hospital_beds) : null,
+    clinical_facilities: row.clinical_facilities ? String(row.clinical_facilities) : null,
+    medical_departments: Array.isArray(row.medical_departments)
+      ? row.medical_departments.map(String).filter(Boolean)
+      : [],
+    recognized_by: row.recognized_by ? String(row.recognized_by) : null,
+  };
+}
 
 function intersectSets(sets: Set<string>[]): string[] | null {
   if (sets.length === 0) return null;
@@ -43,37 +77,12 @@ function intersectSets(sets: Set<string>[]): string[] | null {
   return result;
 }
 
-function resolveLocalAssetPath(
-  rawUrl: unknown,
-  allowedPrefixes: readonly string[]
-): string | null {
-  if (typeof rawUrl !== 'string') return null;
-  const trimmed = rawUrl.trim();
-  if (!allowedPrefixes.some((p) => trimmed.startsWith(p))) return null;
-
-  const cleanPath = trimmed.split('?')[0].split('#')[0];
-  const relPath = cleanPath.replace(/^\/+/, '');
-  const candidateInWeb = path.join(process.cwd(), 'public', relPath);
-  const candidateFromRoot = path.join(process.cwd(), 'apps', 'web', 'public', relPath);
-
-  if (fs.existsSync(candidateInWeb) || fs.existsSync(candidateFromRoot)) {
-    return cleanPath;
-  }
-  return null;
-}
-
 function resolveLocalCollegeLogo(rawLogo: unknown): string | null {
-  return resolveLocalAssetPath(rawLogo, ['/colleges/logos/', '/images/colleges/logos/']);
+  return resolveCollegeLogoUrl(rawLogo);
 }
 
 function resolveCampusCoverUrl(rawCover: unknown): string | null {
-  if (typeof rawCover !== 'string') return null;
-  const trimmed = rawCover.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith('/')) {
-    return resolveLocalAssetPath(trimmed, ['/images/colleges/campuses/', '/colleges/']);
-  }
-  return isValidHttpUrl(trimmed) ? trimmed : null;
+  return resolveCollegeCampusUrl(rawCover);
 }
 
 function sanitizeIlike(val: string): string {
@@ -173,6 +182,23 @@ function mapCoursesAndFees(
       entrance_exam: cc.entrance_exam ? String(cc.entrance_exam) : null,
       total_seats: cc.total_seats != null ? Number(cc.total_seats) : null,
       study_mode: (cc.study_mode as StudyMode | null) ?? null,
+      program_group: cc.program_group
+        ? String(cc.program_group)
+        : courseObj.slug === 'executive-mba'
+          ? 'Executive MBA'
+          : courseObj.slug === 'mba-pgdm'
+            ? 'MBA'
+            : courseObj.slug === 'bba'
+              ? 'BBA'
+              : null,
+      work_experience_required: cc.work_experience_required
+        ? String(cc.work_experience_required)
+        : null,
+      course_description: cc.course_description ? String(cc.course_description) : null,
+      application_url: isValidHttpUrl(cc.application_url ? String(cc.application_url) : null)
+        ? String(cc.application_url)
+        : null,
+      academic_year: cc.academic_year ? String(cc.academic_year) : null,
       annual_fee: matchedFee?.annual_fee != null ? Number(matchedFee.annual_fee) : null,
       total_fee: matchedFee?.total_fee != null ? Number(matchedFee.total_fee) : null,
       currency: String(matchedFee?.currency ?? 'INR'),
@@ -333,6 +359,8 @@ export async function getCollegeFilterOptions(scope?: {
     streams: [],
     courses: [],
     accreditations: [],
+    studyModes: [],
+    entranceExams: [],
     feeRanges: [],
     placementFilters: [],
     featuredCount: 0,
@@ -348,7 +376,7 @@ export async function getCollegeFilterOptions(scope?: {
         `
         id, college_type, accreditation, is_featured,
         college_locations!inner (state, city),
-        college_courses (course_id, courses (id, name, slug, stream, degree, status, deleted_at)),
+        college_courses (course_id, study_mode, entrance_exam, courses (id, name, slug, stream, degree, status, deleted_at)),
         college_fees (annual_fee),
         college_placements (average_package),
         college_rankings (accreditation, naac_grade)
@@ -363,6 +391,8 @@ export async function getCollegeFilterOptions(scope?: {
     const cityCounts = new Map<string, { count: number; state: string }>();
     const typeCounts = new Map<string, number>();
     const streamCounts = new Map<string, number>();
+    const modeColleges = new Map<string, Set<string>>();
+    const examColleges = new Map<string, Set<string>>();
     const courseMap = new Map<
       string,
       { id: string; slug: string; name: string; stream: string; degree: string; colleges: Set<string> }
@@ -428,6 +458,23 @@ export async function getCollegeFilterOptions(scope?: {
         };
         existingCourse.colleges.add(collegeId);
         courseMap.set(cid, existingCourse);
+
+        const sMode = cc.study_mode ? String(cc.study_mode).trim() : '';
+        if (sMode) {
+          const mSet = modeColleges.get(sMode) ?? new Set<string>();
+          mSet.add(collegeId);
+          modeColleges.set(sMode, mSet);
+        }
+
+        const rawExams = cc.entrance_exam ? String(cc.entrance_exam) : '';
+        for (const token of rawExams.split(/[/,|]+/)) {
+          const cleanExam = token.trim().replace(/\s*\(.*?\)\s*/g, '');
+          if (cleanExam && cleanExam.length >= 2 && cleanExam.length <= 24) {
+            const eSet = examColleges.get(cleanExam) ?? new Set<string>();
+            eSet.add(collegeId);
+            examColleges.set(cleanExam, eSet);
+          }
+        }
       }
       for (const s of collegeStreams) {
         streamCounts.set(s, (streamCounts.get(s) ?? 0) + 1);
@@ -540,6 +587,20 @@ export async function getCollegeFilterOptions(scope?: {
           label: value,
           count,
         })),
+      studyModes: [...modeColleges.entries()]
+        .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))
+        .map(([value, set]) => ({
+          value,
+          label: value,
+          count: set.size,
+        })),
+      entranceExams: [...examColleges.entries()]
+        .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))
+        .map(([value, set]) => ({
+          value,
+          label: value,
+          count: set.size,
+        })),
       feeRanges: FEE_RANGE_DEFS.filter(
         (def) => (feeCollegesPerRange.get(def.value)?.size ?? 0) > 0
       ).map((def) => ({
@@ -623,8 +684,14 @@ export async function queryColleges(
       }
     }
 
-    // 2. Stream / Course filter at DB level
-    if (params.stream || params.course) {
+    // 2. Stream / Course / Mode / Exam / Specialization filter at DB level
+    if (
+      params.stream ||
+      params.course ||
+      params.mode ||
+      params.exam ||
+      params.specialization
+    ) {
       let ccQuery = supabase
         .from('college_courses')
         .select('college_id, courses!inner(id, slug, stream, status, deleted_at)')
@@ -639,6 +706,23 @@ export async function queryColleges(
         ccQuery = ccQuery.or(`slug.eq.${cleanCourse},name.ilike.%${cleanCourse}%`, {
           referencedTable: 'courses',
         });
+      }
+      if (params.mode) {
+        ccQuery = ccQuery.eq('study_mode', params.mode);
+      }
+      if (params.exam) {
+        const cleanExam = sanitizeIlike(params.exam);
+        if (cleanExam) {
+          ccQuery = ccQuery.ilike('entrance_exam', `%${cleanExam}%`);
+        }
+      }
+      if (params.specialization) {
+        const cleanSpec = sanitizeIlike(params.specialization);
+        if (cleanSpec) {
+          ccQuery = ccQuery.or(
+            `specialization.ilike.%${cleanSpec}%,degree.ilike.%${cleanSpec}%`
+          );
+        }
       }
 
       const { data: ccData } = await ccQuery;
@@ -1020,9 +1104,9 @@ export async function getRecommendedColleges(options?: {
       mapped.sort((a, b) => {
         const score = (item: CollegeListItem) => {
           let s = 0;
-          if (prefCity && item.location?.city?.toLowerCase() === prefCity) s += 3;
-          if (prefState && item.location?.state?.toLowerCase() === prefState) s += 2;
-          if (item.courses.some((c) => preferredSet.has(c.stream.toLowerCase()))) s += 1;
+          if (item.courses.some((c) => preferredSet.has(c.stream.toLowerCase()))) s += 4;
+          if (prefCity && item.location?.city?.toLowerCase() === prefCity) s += 2;
+          if (prefState && item.location?.state?.toLowerCase() === prefState) s += 1;
           return s;
         };
         return score(b) - score(a);
@@ -1068,6 +1152,7 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       faqsRes,
       ratingRes,
       seoRes,
+      medicalRes,
     ] = await Promise.all([
       supabase
         .from('college_locations')
@@ -1129,6 +1214,11 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
         .eq('entity_type', 'college')
         .eq('entity_id', collegeId)
         .maybeSingle(),
+      supabase
+        .from('college_medical_details')
+        .select('*')
+        .eq('college_id', collegeId)
+        .maybeSingle(),
     ]);
 
     const location = normalizeLocation(locRes.data);
@@ -1161,13 +1251,19 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       description: f.description ?? null,
     }));
 
-    const gallery: CollegeGalleryItem[] = (galleryRes.data ?? []).map((g) => ({
-      id: String(g.id),
-      image_url: String(g.image_url),
-      title: g.title ?? null,
-      caption: g.caption ?? null,
-      sort_order: Number(g.sort_order ?? 0),
-    }));
+    const gallery: CollegeGalleryItem[] = (galleryRes.data ?? [])
+      .map((g) => {
+        const resolvedUrl = resolveCollegeGalleryUrl(g.image_url);
+        if (!resolvedUrl) return null;
+        return {
+          id: String(g.id),
+          image_url: resolvedUrl,
+          title: g.title ?? null,
+          caption: g.caption ?? null,
+          sort_order: Number(g.sort_order ?? 0),
+        };
+      })
+      .filter((item): item is CollegeGalleryItem => Boolean(item));
 
     const reviews: CollegeReviewItem[] = (reviewsRes.data ?? []).map((rv) => {
       const c = Array.isArray(rv.courses) ? rv.courses[0] : rv.courses;
@@ -1247,6 +1343,10 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDetail | nu
       gallery,
       reviews,
       faqs,
+      medical_details:
+        medicalRes.error && isMissingTableError(medicalRes.error)
+          ? null
+          : mapMedicalDetails(medicalRes.data),
       seo: seoRes.data
         ? {
             meta_title: seoRes.data.meta_title ?? null,
@@ -1367,6 +1467,7 @@ export async function getCollegesForComparison(ids: string[]): Promise<CollegeDe
       rankingsRes,
       facilitiesRes,
       ratingMap,
+      medicalRes,
     ] = await Promise.all([
       supabase.from('college_locations').select('*').in('college_id', foundIds),
       supabase
@@ -1397,7 +1498,17 @@ export async function getCollegesForComparison(ids: string[]): Promise<CollegeDe
         .eq('is_available', true)
         .order('name', { ascending: true }),
       fetchRatingStatsMap(foundIds),
+      supabase.from('college_medical_details').select('*').in('college_id', foundIds),
     ]);
+
+    const medicalByCollege = new Map<string, CollegeMedicalDetailsSummary>();
+    if (!medicalRes.error) {
+      for (const row of (medicalRes.data ?? []) as Array<Record<string, unknown>>) {
+        const cid = String(row.college_id ?? '');
+        const mapped = mapMedicalDetails(row);
+        if (cid && mapped) medicalByCollege.set(cid, mapped);
+      }
+    }
 
     const groupByCollege = (rows: Array<Record<string, unknown>> | null | undefined) => {
       const grouped = new Map<string, Array<Record<string, unknown>>>();
@@ -1520,6 +1631,7 @@ export async function getCollegesForComparison(ids: string[]): Promise<CollegeDe
         gallery: [],
         reviews: [],
         faqs: [],
+        medical_details: medicalByCollege.get(cid) ?? null,
         seo: null,
       });
     }

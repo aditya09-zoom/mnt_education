@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import TextType, { type TextTypeSegment } from "./TextType";
 
 export interface SplitHeadingProps {
   as?: "h1" | "h2" | "h3" | "h4";
@@ -22,190 +23,110 @@ export function SplitHeading({
   greenText,
   blackText = "",
   goldText = "",
-  align = "center",
-  mobileCenter = false,
   showGoldLine = true,
   immediate = false,
-  charLevelOnGold = false,
   className = "",
 }: SplitHeadingProps) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  const [revealState, setRevealState] = useState<"ssr" | "pending" | "visible">(
-    immediate ? "visible" : "ssr"
-  );
+  const segments: TextTypeSegment[] = [
+    ...(greenText.trim()
+      ? [{ text: greenText.trim(), className: "text-mmt-green" }]
+      : []),
+    ...(blackText.trim()
+      ? [{ text: blackText.trim(), className: "text-mmt-black" }]
+      : []),
+    ...(goldText.trim()
+      ? [{ text: goldText.trim(), className: "text-mmt-gold" }]
+      : []),
+  ];
 
-  useEffect(() => {
-    if (immediate) {
-      setRevealState("visible");
-      return;
-    }
-
-    const el = ref.current;
-    if (!el) return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) {
-      setRevealState("visible");
-      return;
-    }
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.94) {
-      setRevealState("visible");
-      return;
-    }
-
-    setRevealState("pending");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setRevealState("visible");
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -6% 0px",
-      }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [immediate]);
-
-  const greenWords = greenText.trim().split(/\s+/).filter(Boolean);
-  const blackWords = blackText.trim().split(/\s+/).filter(Boolean);
-  const goldWords = goldText.trim().split(/\s+/).filter(Boolean);
-
-  const fullText = [greenText.trim(), blackText.trim(), goldText.trim()]
-    .filter(Boolean)
-    .join(" ");
-
-  const totalWords = greenWords.length + blackWords.length + goldWords.length;
+  const fullText = segments.map((s) => s.text).join(" ");
+  const totalWords = fullText.split(/\s+/).filter(Boolean).length;
   const ruleDelayMs = Math.min(480, Math.max(160, totalWords * 42 + 60));
 
-  const stateClass = immediate
-    ? "mmt-heading-immediate"
-    : revealState === "pending"
-      ? "mmt-heading-pending"
-      : revealState === "visible"
-        ? "mmt-heading-visible"
-        : "";
-
-  let wordIdx = 0;
-
-  const mobileAlignClass =
-    align === "center"
-      ? "text-center"
-      : mobileCenter === "sm"
-        ? "text-center sm:text-left"
-        : mobileCenter
-          ? "text-center lg:text-left"
-          : "text-left";
-
-  const mobileRuleClass =
-    align === "center"
-      ? "mmt-gold-rule--center"
-      : mobileCenter === "sm"
-        ? "mx-auto origin-center sm:mx-0 sm:origin-left"
-        : mobileCenter
-          ? "mx-auto origin-center lg:mx-0 lg:origin-left"
-          : "";
-
   return (
-    <div className={`mmt-heading-perspective ${mobileAlignClass} ${stateClass}`}>
+    <div className="mmt-heading-perspective mmt-heading-visible w-full text-center">
       <Tag
-        ref={ref}
         id={id}
         aria-label={fullText}
-        className={`text-balance font-extrabold tracking-tight ${className}`}
+        className={`text-balance text-center font-extrabold tracking-tight ${className}`}
       >
-        <span aria-hidden="true">
-          {greenWords.map((word, idx) => {
-            const currentIdx = wordIdx++;
-            return (
-              <span key={`g-${idx}-${word}`}>
-                <span
-                  className="mmt-word text-mmt-green"
-                  style={{ "--word-index": currentIdx } as CSSProperties}
-                >
-                  {word}
-                </span>
-                {(idx < greenWords.length - 1 ||
-                  blackWords.length > 0 ||
-                  goldWords.length > 0) &&
-                  " "}
-              </span>
-            );
-          })}
-
-          {blackWords.map((word, idx) => {
-            const currentIdx = wordIdx++;
-            return (
-              <span key={`b-${idx}-${word}`}>
-                <span
-                  className="mmt-word text-mmt-black"
-                  style={{ "--word-index": currentIdx } as CSSProperties}
-                >
-                  {word}
-                </span>
-                {(idx < blackWords.length - 1 || goldWords.length > 0) && " "}
-              </span>
-            );
-          })}
-
-          {goldWords.map((word, idx) => {
-            const currentIdx = wordIdx++;
-            if (charLevelOnGold) {
-              return (
-                <span key={`au-${idx}-${word}`}>
-                  <span className="inline-block whitespace-nowrap text-mmt-gold">
-                    {word.split("").map((char, cIdx) => (
-                      <span
-                        key={`c-${cIdx}`}
-                        className="mmt-word mmt-char"
-                        style={
-                          {
-                            "--word-index": currentIdx + cIdx * 0.35,
-                          } as CSSProperties
-                        }
-                      >
-                        {char}
-                      </span>
-                    ))}
-                  </span>
-                  {idx < goldWords.length - 1 && " "}
-                </span>
-              );
-            }
-            return (
-              <span key={`au-${idx}-${word}`}>
-                <span
-                  className="mmt-word text-mmt-gold"
-                  style={{ "--word-index": currentIdx } as CSSProperties}
-                >
-                  {word}
-                </span>
-                {idx < goldWords.length - 1 && " "}
-              </span>
-            );
-          })}
-        </span>
+        <TextType
+          text={[fullText]}
+          segments={segments}
+          typingSpeed={75}
+          pauseDuration={1500}
+          deletingSpeed={50}
+          deleteMode="backspace"
+          typeEffect="none"
+          mistakes={0}
+          cursorStyle="underscore"
+          cursorGlide
+          showCursor
+          cursorColor="currentColor"
+          prefixColor="currentColor"
+          cursorBlinkDuration={0.5}
+          cursorCharacter="_"
+          prefix=""
+          startOnVisible={!immediate}
+          loop
+          reserveSpace
+        />
       </Tag>
 
       {showGoldLine && (
         <span
           aria-hidden="true"
-          className={`mmt-gold-rule mt-3 ${mobileRuleClass}`}
+          className="mmt-gold-rule mmt-gold-rule--center mt-3"
           style={{ "--rule-delay": ruleDelayMs } as CSSProperties}
         />
       )}
     </div>
+  );
+}
+
+export interface HeadingTypeProps {
+  as?: "h1" | "h2" | "h3" | "h4";
+  id?: string;
+  text: string;
+  segments?: TextTypeSegment[];
+  immediate?: boolean;
+  className?: string;
+}
+
+export function HeadingType({
+  as: Tag = "h2",
+  id,
+  text,
+  segments,
+  immediate = false,
+  className = "",
+}: HeadingTypeProps) {
+  return (
+    <Tag
+      id={id}
+      className={`text-balance text-center font-bold tracking-tight ${className}`}
+    >
+      <TextType
+        text={[text]}
+        segments={segments}
+        typingSpeed={75}
+        pauseDuration={1500}
+        deletingSpeed={50}
+        deleteMode="backspace"
+        typeEffect="none"
+        mistakes={0}
+        cursorStyle="underscore"
+        cursorGlide
+        showCursor
+        cursorColor="currentColor"
+        prefixColor="currentColor"
+        cursorBlinkDuration={0.5}
+        cursorCharacter="_"
+        prefix=""
+        startOnVisible={!immediate}
+        loop
+        reserveSpace
+      />
+    </Tag>
   );
 }

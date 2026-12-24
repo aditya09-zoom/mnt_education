@@ -6,6 +6,8 @@ import { requireAdmin } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { AdminCollegeImage } from '@/components/ui/AdminCollegeImage';
+import { isMissingTableError } from '@/lib/colleges/persistence';
 import { formatCurrencyINR, formatDateShort } from '@shared/utils';
 
 export const dynamic = 'force-dynamic';
@@ -43,11 +45,22 @@ export default async function CollegeDetailPage({
     notFound();
   }
 
-  const { data: ratingStats } = await supabase
-    .from('college_rating_stats')
-    .select('average_rating, review_count')
-    .eq('college_id', id)
-    .maybeSingle();
+  const [{ data: ratingStats }, medicalRes] = await Promise.all([
+    supabase
+      .from('college_rating_stats')
+      .select('average_rating, review_count')
+      .eq('college_id', id)
+      .maybeSingle(),
+    supabase
+      .from('college_medical_details')
+      .select('*')
+      .eq('college_id', id)
+      .maybeSingle(),
+  ]);
+  const medicalDetails =
+    medicalRes.error && isMissingTableError(medicalRes.error)
+      ? null
+      : (medicalRes.data ?? null);
 
   const loc = Array.isArray(college.college_locations)
     ? college.college_locations[0]
@@ -102,9 +115,29 @@ export default async function CollegeDetailPage({
       {/* Core Overview Card */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-xl border border-brand-border bg-white p-5 shadow-card space-y-4">
+          <div className="flex items-center gap-3.5 pb-1">
+            <AdminCollegeImage
+              src={college.logo_url}
+              alt={`${college.name} logo`}
+              collegeName={college.name}
+              variant="logo"
+              className="h-14 w-14 rounded-xl"
+            />
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-brand-navy truncate">{college.name}</p>
+              <p className="text-xs text-brand-secondary">
+                {college.logo_url ? 'Official college logo configured' : 'No college logo uploaded yet'}
+              </p>
+            </div>
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={college.status} />
             <StatusBadge status={college.verification_status} />
+            {college.category && (
+              <span className="rounded-full bg-brand-light-blue border border-brand-blue/20 px-2.5 py-0.5 text-xs font-semibold text-brand-blue">
+                {college.category}
+              </span>
+            )}
             {college.is_featured && (
               <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
                 Featured{college.featured_rank != null ? ` #${college.featured_rank}` : ''}
@@ -129,6 +162,15 @@ export default async function CollegeDetailPage({
                 {college.college_type?.replace(/_/g, ' ')}
               </span>
             </div>
+            {medicalDetails?.mbbs_intake != null && (
+              <div>
+                <span className="text-brand-secondary block">MBBS Seats / Hospital</span>
+                <span className="font-semibold text-brand-navy">
+                  {medicalDetails.mbbs_intake} Seats
+                  {medicalDetails.hospital_beds ? ` • ${medicalDetails.hospital_beds} Beds` : ''}
+                </span>
+              </div>
+            )}
             <div>
               <span className="text-brand-secondary block">Established</span>
               <span className="font-semibold text-brand-navy">
@@ -171,11 +213,12 @@ export default async function CollegeDetailPage({
           <div className="pt-2 space-y-2 border-t border-brand-border">
             <span className="text-brand-secondary block font-medium">Campus / Hero Image</span>
             {college.cover_image_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <AdminCollegeImage
                 src={college.cover_image_url}
                 alt={`Campus of ${college.name}`}
-                className="h-28 w-full rounded-lg object-cover border border-brand-border"
+                collegeName={college.name}
+                variant="campus"
+                className="h-28 w-full rounded-lg"
               />
             ) : (
               <div className="rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-3 py-2.5 text-amber-800">
@@ -384,11 +427,12 @@ export default async function CollegeDetailPage({
             <div className="grid grid-cols-3 gap-2">
               {gallery.slice(0, 6).map((g: { id: string; image_url: string; title?: string | null; caption?: string | null }) => (
                 <div key={g.id} className="space-y-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <AdminCollegeImage
                     src={g.image_url}
                     alt={g.title || g.caption || 'Campus image'}
-                    className="h-20 w-full rounded-lg object-cover border border-brand-border"
+                    collegeName={college.name}
+                    variant="gallery"
+                    className="h-20 w-full rounded-lg"
                   />
                   {g.title && (
                     <p className="text-[11px] font-medium text-brand-navy truncate">

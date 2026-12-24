@@ -2,7 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface CoursePayloadItem {
   id?: string;
-  course_id: string;
+  course_id?: string;
+  course_slug?: string;
   degree?: string | null;
   specialization?: string | null;
   duration?: string | null;
@@ -10,6 +11,11 @@ export interface CoursePayloadItem {
   entrance_exam?: string | null;
   total_seats?: string | number | null;
   study_mode?: string | null;
+  program_group?: string | null;
+  work_experience_required?: string | null;
+  course_description?: string | null;
+  application_url?: string | null;
+  academic_year?: string | null;
   annual_fee?: string | number | null;
   total_fee?: string | number | null;
 }
@@ -22,6 +28,7 @@ export interface FeePayloadItem {
   total_fee?: string | number | null;
   currency?: string | null;
   fee_notes?: string | null;
+  academic_year?: string | null;
 }
 
 export interface AdmissionPayloadItem {
@@ -68,6 +75,35 @@ export interface GalleryPayloadItem {
   sort_order?: string | number | null;
 }
 
+export interface MedicalDetailsPayloadItem {
+  medical_course_types?: string[] | string | null;
+  mbbs_intake?: string | number | null;
+  pg_seats?: string | number | null;
+  neet_requirement?: string | null;
+  counselling_authority?: string | null;
+  counselling_process?: string | null;
+  internship_details?: string | null;
+  attached_hospital?: string | null;
+  hospital_beds?: string | number | null;
+  clinical_facilities?: string | null;
+  medical_departments?: string[] | string | null;
+  recognized_by?: string | null;
+}
+
+export function isMissingTableError(error: { code?: string; message?: string } | null | undefined): boolean {
+  if (!error) return false;
+  if (error.code === '42P01' || error.code === 'PGRST205') return true;
+  const msg = (error.message ?? '').toLowerCase();
+  return msg.includes('does not exist') || msg.includes('could not find the table');
+}
+
+export function isMissingColumnError(error: { code?: string; message?: string } | null | undefined): boolean {
+  if (!error) return false;
+  if (error.code === '42703' || error.code === 'PGRST204') return true;
+  const msg = (error.message ?? '').toLowerCase();
+  return msg.includes('column') && (msg.includes('does not exist') || msg.includes('could not find'));
+}
+
 function toNum(v: unknown): number | null {
   if (v === '' || v == null) return null;
   const n = Number(v);
@@ -106,7 +142,26 @@ export async function syncCoursesAndFees(
   const indexToCourseId = new Map<number, string>();
 
   if (Array.isArray(coursesInput)) {
-    const items = (coursesInput as CoursePayloadItem[]).filter((c) => Boolean(c.course_id));
+    const rawItems = coursesInput as CoursePayloadItem[];
+    const slugSet = [...new Set(rawItems.map((c) => c.course_slug).filter(Boolean) as string[])];
+    const slugToCourseId = new Map<string, string>();
+    if (slugSet.length > 0) {
+      const { data: courseLookup } = await supabase
+        .from('courses')
+        .select('id, slug')
+        .in('slug', slugSet);
+      for (const row of courseLookup ?? []) {
+        slugToCourseId.set(String(row.slug), String(row.id));
+      }
+    }
+
+    const items = rawItems
+      .map((c) => ({
+        ...c,
+        course_id: c.course_id || (c.course_slug ? slugToCourseId.get(c.course_slug) || '' : ''),
+      }))
+      .filter((c) => Boolean(c.course_id));
+
     const { data: existingRows, error: fetchErr } = await supabase
       .from('college_courses')
       .select('id')
@@ -119,7 +174,7 @@ export async function syncCoursesAndFees(
 
     for (let idx = 0; idx < items.length; idx++) {
       const item = items[idx];
-      const rowPayload = {
+      const coreCoursePayload = {
         college_id: collegeId,
         course_id: item.course_id,
         degree: item.degree || null,
@@ -130,22 +185,44 @@ export async function syncCoursesAndFees(
         total_seats: toNum(item.total_seats),
         study_mode: item.study_mode || null,
       };
+      const extendedCoursePayload = {
+        ...coreCoursePayload,
+        program_group: item.program_group || null,
+        work_experience_required: item.work_experience_required || null,
+        course_description: item.course_description || null,
+        application_url: item.application_url || null,
+        academic_year: item.academic_year || null,
+      };
 
       if (item.id && existingIds.has(item.id)) {
-        const { error: updErr } = await supabase
+        let { error: updErr } = await supabase
           .from('college_courses')
-          .update(rowPayload)
+          .update(extendedCoursePayload)
           .eq('id', item.id)
           .eq('college_id', collegeId);
+        if (updErr && isMissingColumnError(updErr)) {
+          ({ error: updErr } = await supabase
+            .from('college_courses')
+            .update(coreCoursePayload)
+            .eq('id', item.id)
+            .eq('college_id', collegeId));
+        }
         if (updErr) return updErr.message;
         keptIds.add(item.id);
         indexToCourseId.set(idx, item.id);
       } else {
-        const { data: inserted, error: insErr } = await supabase
+        let { data: inserted, error: insErr } = await supabase
           .from('college_courses')
-          .insert(rowPayload)
+          .insert(extendedCoursePayload)
           .select('id')
           .single();
+        if (insErr && isMissingColumnError(insErr)) {
+          ({ data: inserted, error: insErr } = await supabase
+            .from('college_courses')
+            .insert(coreCoursePayload)
+            .select('id')
+            .single());
+        }
         if (insErr || !inserted) return insErr?.message || 'Failed to save college course';
         keptIds.add(inserted.id);
         indexToCourseId.set(idx, inserted.id);
@@ -218,7 +295,7 @@ export async function syncCoursesAndFees(
         f.college_course_id ||
         (f.course_index != null ? indexToCourseId.get(f.course_index) ?? null : null);
 
-      const feePayload = {
+      const coreFeePayload = {
         college_id: collegeId,
         college_course_id: resolvedCourseId,
         annual_fee: toNum(f.annual_fee),
@@ -226,21 +303,39 @@ export async function syncCoursesAndFees(
         currency: (f.currency || 'INR').trim() || 'INR',
         fee_notes: f.fee_notes || null,
       };
+      const extendedFeePayload = {
+        ...coreFeePayload,
+        academic_year: f.academic_year || null,
+      };
 
       if (f.id && existingFeeIds.has(f.id)) {
-        const { error: updErr } = await supabase
+        let { error: updErr } = await supabase
           .from('college_fees')
-          .update(feePayload)
+          .update(extendedFeePayload)
           .eq('id', f.id)
           .eq('college_id', collegeId);
+        if (updErr && isMissingColumnError(updErr)) {
+          ({ error: updErr } = await supabase
+            .from('college_fees')
+            .update(coreFeePayload)
+            .eq('id', f.id)
+            .eq('college_id', collegeId));
+        }
         if (updErr) return updErr.message;
         keptFeeIds.add(f.id);
       } else {
-        const { data: inserted, error: insErr } = await supabase
+        let { data: inserted, error: insErr } = await supabase
           .from('college_fees')
-          .insert(feePayload)
+          .insert(extendedFeePayload)
           .select('id')
           .single();
+        if (insErr && isMissingColumnError(insErr)) {
+          ({ data: inserted, error: insErr } = await supabase
+            .from('college_fees')
+            .insert(coreFeePayload)
+            .select('id')
+            .single());
+        }
         if (insErr || !inserted) return insErr?.message || 'Failed to save fee record';
         keptFeeIds.add(inserted.id);
       }
@@ -497,6 +592,32 @@ export async function syncCollegeChildRelations(
       { onConflict: 'entity_type,entity_id' }
     );
     if (error) return error.message;
+  }
+
+  // 9. Optional Medical Details (1:1 upsert, safely skipped if migration not yet applied)
+  const med = body.medical_details as MedicalDetailsPayloadItem | undefined;
+  if (med && hasAnyValue(med as unknown as Record<string, unknown>)) {
+    const { error: medErr } = await supabase.from('college_medical_details').upsert(
+      {
+        college_id: collegeId,
+        medical_course_types: toStrArray(med.medical_course_types),
+        mbbs_intake: toNum(med.mbbs_intake),
+        pg_seats: toNum(med.pg_seats),
+        neet_requirement: med.neet_requirement || null,
+        counselling_authority: med.counselling_authority || null,
+        counselling_process: med.counselling_process || null,
+        internship_details: med.internship_details || null,
+        attached_hospital: med.attached_hospital || null,
+        hospital_beds: toNum(med.hospital_beds),
+        clinical_facilities: med.clinical_facilities || null,
+        medical_departments: toStrArray(med.medical_departments),
+        recognized_by: med.recognized_by || null,
+      },
+      { onConflict: 'college_id' }
+    );
+    if (medErr && !isMissingTableError(medErr)) {
+      return medErr.message;
+    }
   }
 
   return null;

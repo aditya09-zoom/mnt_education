@@ -25,6 +25,11 @@ export interface CollegeCourseSummary {
   entrance_exam: string | null;
   total_seats: number | null;
   study_mode: StudyMode | null;
+  program_group?: string | null;
+  work_experience_required?: string | null;
+  course_description?: string | null;
+  application_url?: string | null;
+  academic_year?: string | null;
   annual_fee: number | null;
   total_fee: number | null;
   currency: string;
@@ -113,6 +118,21 @@ export interface CollegeRatingStats {
   review_count: number;
 }
 
+export interface CollegeMedicalDetailsSummary {
+  medical_course_types: string[];
+  mbbs_intake: number | null;
+  pg_seats: number | null;
+  neet_requirement: string | null;
+  counselling_authority: string | null;
+  counselling_process: string | null;
+  internship_details: string | null;
+  attached_hospital: string | null;
+  hospital_beds: number | null;
+  clinical_facilities: string | null;
+  medical_departments: string[];
+  recognized_by: string | null;
+}
+
 export interface CollegeListItem {
   id: string;
   name: string;
@@ -157,6 +177,7 @@ export interface CollegeDetail extends CollegeListItem {
   gallery: CollegeGalleryItem[];
   reviews: CollegeReviewItem[];
   faqs: CollegeFaqSummary[];
+  medical_details: CollegeMedicalDetailsSummary | null;
   seo: {
     meta_title: string | null;
     meta_description: string | null;
@@ -182,6 +203,8 @@ export interface CollegeFilterOptions {
   streams: FilterOptionCount[];
   courses: Array<{ id: string; slug: string; name: string; stream: string; degree: string; count: number }>;
   accreditations: FilterOptionCount[];
+  studyModes: FilterOptionCount[];
+  entranceExams: FilterOptionCount[];
   feeRanges: Array<{ value: string; label: string; min?: number; max?: number; count: number }>;
   placementFilters: Array<{ value: string; label: string; count: number }>;
   featuredCount: number;
@@ -204,6 +227,9 @@ export interface CollegeFilterParams {
   type?: string[];
   stream?: string;
   course?: string;
+  mode?: string;
+  exam?: string;
+  specialization?: string;
   fee?: string;
   accreditation?: string;
   placement?: string;

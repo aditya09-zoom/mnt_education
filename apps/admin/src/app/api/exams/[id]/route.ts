@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminApi, logActivity } from '@/lib/auth/session';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { safeSoftOrPendingDelete } from '@/lib/undo';
+import { findDuplicateByNameOrSlug, isUniqueViolationError } from '@/lib/validation/duplicates';
 
 export async function PATCH(
   req: NextRequest,
@@ -16,6 +18,20 @@ export async function PATCH(
   const { dates, ...examFields } = body;
   const supabase = await createServerSupabaseClient();
 
+  if (examFields.name && examFields.slug) {
+    const duplicateError = await findDuplicateByNameOrSlug(supabase, {
+      table: 'exams',
+      nameColumn: 'name',
+      nameValue: String(examFields.name),
+      slugValue: String(examFields.slug),
+      label: 'Exam',
+      excludeId: id,
+    });
+    if (duplicateError) {
+      return NextResponse.json({ success: false, error: duplicateError }, { status: 409 });
+    }
+  }
+
   const { data, error: updErr } = await supabase
     .from('exams')
     .update(examFields)
@@ -24,6 +40,12 @@ export async function PATCH(
     .single();
 
   if (updErr) {
+    if (isUniqueViolationError(updErr)) {
+      return NextResponse.json(
+        { success: false, error: 'Data already present: Exam with this name or slug already exists.' },
+        { status: 409 }
+      );
+    }
     return NextResponse.json({ success: false, error: updErr.message }, { status: 400 });
   }
 
@@ -63,24 +85,16 @@ export async function DELETE(
 
   const { id } = await params;
   const supabase = await createServerSupabaseClient();
-  const { data, error: delErr } = await supabase
-    .from('exams')
-    .update({ deleted_at: new Date().toISOString() })
-    .eq('id', id)
-    .select('name')
-    .single();
-
-  if (delErr) {
-    return NextResponse.json({ success: false, error: delErr.message }, { status: 400 });
-  }
-
-  await logActivity({
-    adminId: session.userId,
-    action: 'deleted',
+  const res = await safeSoftOrPendingDelete({
+    supabase,
     module: 'exams',
-    entityId: id,
-    entityLabel: data?.name,
+    id,
+    adminId: session.userId,
   });
 
-  return NextResponse.json({ success: true });
+  if (!res.ok) {
+    return NextResponse.json({ success: false, error: res.error }, { status: res.status || 400 });
+  }
+
+  return NextResponse.json({ success: true, mode: res.mode, deleteToken: res.deleteToken });
 }

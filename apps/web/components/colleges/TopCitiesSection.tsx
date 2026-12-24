@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import type { CollegeListItem } from '@/lib/colleges/types';
 import { ALLOWED_STATE, buildCollegesUrl } from '@/lib/colleges/filters';
 import { CollegeCard } from './CollegeCard';
 import { SplitHeading } from '../animations/SplitHeading';
+import { LoadingLinkButton } from '../LoadingButton';
 import { Label } from '../ui';
 
 interface CityBucket {
@@ -25,7 +25,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
       className="border-t border-slate-200/80 bg-white py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
+        <div className="flex flex-col items-center gap-4 text-center">
           <div>
             <Label>Explore by City</Label>
             <SplitHeading
@@ -33,8 +33,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
               id="top-cities-heading"
               greenText="Top Colleges"
               blackText="in Uttar Pradesh"
-              align="left"
-              mobileCenter="sm"
+              align="center"
               className="mt-2.5 text-2xl sm:text-3xl"
             />
           </div>
@@ -43,7 +42,7 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
           <div
             role="tablist"
             aria-label="Top cities in Uttar Pradesh"
-            className="flex justify-center gap-1 overflow-x-auto border-b border-slate-200 pb-0.5 sm:justify-start sm:border-b-0"
+            className="flex justify-center gap-1 overflow-x-auto border-b border-slate-200 pb-0.5 sm:border-b-0"
           >
             {buckets.map((b) => {
               const selected = b.city === selectedCity;
@@ -108,13 +107,17 @@ export function TopCitiesSection({ buckets }: { buckets: CityBucket[] }) {
                         {b.city}, Uttar Pradesh
                       </p>
                     </div>
-                    <Link
+                    <LoadingLinkButton
                       href={viewAllHref}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-mmt-green/35 bg-white px-4 py-2 text-xs font-bold text-mmt-green transition hover:border-mmt-gold hover:bg-mmt-green hover:text-white sm:text-sm"
+                      variant="secondary"
+                      size="sm"
+                      rounded="full"
+                      loadingText="Opening..."
+                      className="text-xs sm:text-sm"
                     >
                       <span>View All Colleges</span>
                       <span aria-hidden="true">→</span>
-                    </Link>
+                    </LoadingLinkButton>
                   </div>
 
                   {b.items.length === 0 ? (

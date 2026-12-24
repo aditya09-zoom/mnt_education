@@ -18,24 +18,31 @@ export async function GET(req: NextRequest) {
   const to = from + limit - 1;
 
   const supabase = await createServerSupabaseClient();
-  let query = supabase
-    .from('college_reviews')
-    .select(
-      '*, colleges(id, name), profiles(id, full_name, email), courses(id, name)',
-      { count: 'exact' }
-    )
-    .order('created_at', { ascending: false })
-    .range(from, to);
+  const buildQuery = (withDeletedFilter: boolean) => {
+    let q = supabase
+      .from('college_reviews')
+      .select(
+        '*, colleges(id, name), profiles(id, full_name, email), courses(id, name)',
+        { count: 'exact' }
+      )
+      .order('created_at', { ascending: false })
+      .range(from, to);
 
-  if (status) query = query.eq('status', status);
-  if (collegeId) query = query.eq('college_id', collegeId);
-  if (search) {
-    query = query.or(
-      `review_title.ilike.%${search}%,review_content.ilike.%${search}%,academic_year.ilike.%${search}%`
-    );
+    if (withDeletedFilter) q = q.is('deleted_at', null);
+    if (status) q = q.eq('status', status);
+    if (collegeId) q = q.eq('college_id', collegeId);
+    if (search) {
+      q = q.or(
+        `review_title.ilike.%${search}%,review_content.ilike.%${search}%,academic_year.ilike.%${search}%`
+      );
+    }
+    return q;
+  };
+
+  let { data, count, error: dbErr } = await buildQuery(true);
+  if (dbErr && /deleted_at/i.test(dbErr.message)) {
+    ({ data, count, error: dbErr } = await buildQuery(false));
   }
-
-  const { data, count, error: dbErr } = await query;
   if (dbErr) {
     return NextResponse.json({ success: false, error: dbErr.message }, { status: 500 });
   }
@@ -47,7 +54,7 @@ export async function GET(req: NextRequest) {
       page,
       limit,
       total: count ?? 0,
-      totalPages: Math.ceil((count ?? 0) / limit),
+      totalPages: Math.max(1, Math.ceil((count ?? 0) / limit)),
     },
   });
 }
